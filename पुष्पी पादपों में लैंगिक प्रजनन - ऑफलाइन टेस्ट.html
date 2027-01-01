@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>अध्याय 1: पुष्पी पादपों में लैंगिक प्रजनन — ऑफलाइन टेस्ट (400 प्रश्न)</title>
+  <!-- ऑनलाइन होने पर Tailwind व Noto Sans Devanagari लोड होगा, ऑफलाइन में नीचे दिया गया कस्टम CSS पूरा डिज़ाइन संभालेगा -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       ऑफलाइन-फर्स्ट CSS डिज़ाइन सिस्टम (लाइट एवं डार्क थीम सहित)
+       ============================================================ */
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #15803d;
+      --primary-hover: #166534;
+      --primary-soft: #dcfce7;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --correct: #16a34a;
+      --correct-bg: #f0fdf4;
+      --wrong: #dc2626;
+      --wrong-bg: #fef2f2;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-soft: #18253d;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #263552;
+      --primary: #22c55e;
+      --primary-hover: #16a34a;
+      --primary-soft: rgba(34, 197, 94, 0.16);
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --correct: #4ade80;
+      --correct-bg: rgba(22, 163, 74, 0.18);
+      --wrong: #f87171;
+      --wrong-bg: rgba(220, 38, 38, 0.18);
+      --warn: #fbbf24;
+      --warn-bg: rgba(217, 119, 6, 0.18);
+      --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover:not(:disabled) {
+      filter: brightness(0.92);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-danger {
+      background: var(--wrong);
+      color: #ffffff;
+    }
+    .btn-danger:hover:not(:disabled) {
+      filter: brightness(0.92);
+    }
+
+    .hidden { display: none !important; }
+
+    /* शीर्ष पट्टी */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+    }
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    /* सांख्यिकी ग्रिड */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* लेवल कार्ड्स ग्रिड */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 768px) {
+      .levels-grid { grid-template-columns: 1fr; }
+    }
+    .level-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .level-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* प्रगति पट्टी */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* टेस्ट लेआउट */
+    .test-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .test-layout { grid-template-columns: 1fr; }
+    }
+
+    .question-box {
+      padding: 22px;
+    }
+    @media (max-width: 600px) {
+      .question-box { padding: 16px; }
+    }
+
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 14px 0 18px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* विकल्प कार्ड्स */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 500;
+      min-height: 54px;
+    }
+    .option-item:hover:not(.locked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .option-item.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .option-item.correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+    }
+    .option-item.wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-bg);
+    }
+    .option-item.locked {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .option-item.selected .opt-letter {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .option-item.correct .opt-letter {
+      background: var(--correct);
+      color: #fff;
+      border-color: var(--correct);
+    }
+    .option-item.wrong .opt-letter {
+      background: var(--wrong);
+      color: #fff;
+      border-color: var(--wrong);
+    }
+
+    /* व्याख्या / हल बॉक्स */
+    .solution-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border-left: 5px solid var(--primary);
+      background: var(--surface-soft);
+      animation: fadeIn 0.25s ease;
+    }
+    .solution-box.is-correct {
+      border-left-color: var(--correct);
+      background: var(--correct-bg);
+    }
+    .solution-box.is-wrong {
+      border-left-color: var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* प्रश्न पैलेट (1 से 100) */
+    .palette-card {
+      padding: 16px;
+      position: sticky;
+      top: 14px;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+    @media (max-width: 960px) {
+      .palette-grid {
+        grid-template-columns: repeat(10, 1fr);
+        max-height: 220px;
+      }
+    }
+    @media (max-width: 520px) {
+      .palette-grid { grid-template-columns: repeat(7, 1fr); }
+    }
+    .pal-btn {
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .pal-btn:hover { border-color: var(--accent); }
+    .pal-btn.current {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .pal-btn.ans-correct {
+      background: var(--correct);
+      color: #fff;
+      border-color: var(--correct);
+    }
+    .pal-btn.ans-wrong {
+      background: var(--wrong);
+      color: #fff;
+      border-color: var(--wrong);
+    }
+    .pal-btn.bookmarked::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+
+    /* मॉडल (Alert/Confirm का सुरक्षित विकल्प) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+      backdrop-filter: blur(3px);
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* समीक्षा सूची */
+    .review-item {
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      margin-bottom: 12px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- ==================== शीर्ष हेडर ==================== -->
+    <header class="card top-header">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:44px;height:44px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">
+          🌺
+        </div>
+        <div>
+          <h1 class="brand-title">पुष्पी पादपों में लैंगिक प्रजनन — ऑफलाइन टेस्ट</h1>
+          <p class="brand-sub">कक्षा 12 जीव विज्ञान (NCERT अध्याय 1) • 4 लेवल • कुल 400 प्रश्न विस्तृत हल सहित</p>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button id="homeNavBtn" class="btn btn-outline hidden" onclick="goHome()">🏠 मुख्य पृष्ठ</button>
+        <button id="themeBtn" class="btn btn-outline" onclick="toggleTheme()" title="थीम बदलें">🌙 डार्क मोड</button>
+      </div>
+    </header>
+
+    <!-- ==================== 1. होम / लेवल चयन स्क्रीन ==================== -->
+    <section id="homeView">
+      <!-- समग्र प्रगति कार्ड्स -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">कुल उपलब्ध प्रश्न</div>
+          <div class="stat-val" style="color:var(--accent);">400</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">हल किए गए प्रश्न</div>
+          <div class="stat-val" id="overallAttempted">0 / 400</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">कुल सही उत्तर</div>
+          <div class="stat-val" id="overallCorrect" style="color:var(--correct);">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">समग्र सटीकता</div>
+          <div class="stat-val" id="overallAccuracy" style="color:var(--primary);">0%</div>
+        </div>
+      </div>
+
+      <!-- निर्देश पट्टी -->
+      <div class="card" style="padding:14px 18px;margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="font-size:0.9rem;color:var(--text-muted);">
+          <strong style="color:var(--text);">टेस्ट के नियम:</strong> किसी भी लेवल को चुनें ➔ 4 विकल्पों में से एक चुनें ➔ <strong>"उत्तर सबमिट करें"</strong> दबाएँ ➔ तुरंत सही उत्तर एवं व्याख्या देखें। आपकी प्रगति इस डिवाइस में ऑफलाइन सुरक्षित रहती है।
+        </div>
+        <button class="btn btn-outline" style="padding:7px 12px;font-size:0.82rem;" onclick="askResetAll()">🔄 सभी लेवल रीसेट करें</button>
+      </div>
+
+      <!-- चारों लेवल के कार्ड्स -->
+      <div id="levelsGrid" class="levels-grid"></div>
+    </section>
+
+    <!-- ==================== 2. लाइव टेस्ट स्क्रीन ==================== -->
+    <section id="testView" class="hidden">
+      <!-- टेस्ट स्टेटस बार -->
+      <div class="card" style="padding:14px 18px;margin-bottom:16px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="activeLevelBadge" class="badge" style="background:var(--primary-soft);color:var(--primary);">लेवल 1</span>
+            <span id="qCounterText" style="font-weight:700;font-size:0.95rem;">प्रश्न 1 / 100</span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:0.9rem;font-weight:700;">
+            <span style="color:var(--correct);">✔ सही: <span id="liveCorrect">0</span></span>
+            <span style="color:var(--wrong);">✘ गलत: <span id="liveWrong">0</span></span>
+            <span style="color:var(--accent);">⏱ <span id="liveTimer">00:00</span></span>
+            <button class="btn btn-accent" style="padding:7px 14px;font-size:0.85rem;" onclick="finishTestPrompt()">📊 परिणाम देखें</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="testProgressFill" class="progress-fill" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="test-layout">
+        <!-- बायाँ भाग: प्रश्न, विकल्प एवं हल -->
+        <div class="card question-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span id="qNumberBadge" class="badge" style="background:var(--accent-soft);color:var(--accent);">प्रश्न #1</span>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button id="bookmarkBtn" class="btn btn-outline" style="padding:6px 12px;font-size:0.82rem;" onclick="toggleBookmark()">☆ चिह्नित करें</button>
+            </div>
+          </div>
+
+          <div id="questionText" class="q-text">प्रश्न लोड हो रहा है...</div>
+
+          <!-- चार विकल्प -->
+          <div id="optionsContainer" class="options-list"></div>
+
+          <!-- सबमिट करने के बाद दिखने वाला उत्तर और व्याख्या बॉक्स -->
+          <div id="solutionContainer" class="solution-box hidden">
+            <div id="resultVerdict" style="font-weight:800;font-size:1rem;margin-bottom:6px;"></div>
+            <div id="correctAnswerLine" style="font-weight:700;font-size:0.94rem;margin-bottom:6px;"></div>
+            <div id="explanationText" style="font-size:0.94rem;color:var(--text);"></div>
+          </div>
+
+          <!-- नियंत्रण बटन -->
+          <div class="action-bar">
+            <button id="prevBtn" class="btn btn-outline" onclick="prevQuestion()">⬅ पिछला</button>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button id="submitBtn" class="btn btn-primary" onclick="submitCurrentAnswer()" disabled>✔ उत्तर सबमिट करें</button>
+              <button id="nextBtn" class="btn btn-accent" onclick="nextQuestion()">अगला प्रश्न ➡</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- दायाँ भाग: 1 से 100 प्रश्न पैलेट -->
+        <aside class="card palette-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <strong style="font-size:0.95rem;">प्रश्न पैलेट (1–100)</strong>
+            <button class="btn btn-outline" style="padding:4px 10px;font-size:0.78rem;" onclick="jumpNextUnanswered()">अगला अनुत्तरित</button>
+          </div>
+
+          <div id="paletteGrid" class="palette-grid"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:0.76rem;color:var(--text-muted);">
+            <span>🟢 सही</span>
+            <span>🔴 गलत</span>
+            <span>⬜ अनुत्तरित</span>
+            <span>🟠 चिह्नित</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. परिणाम एवं समीक्षा स्क्रीन ==================== -->
+    <section id="resultView" class="hidden">
+      <div class="card" style="padding:24px;margin-bottom:18px;text-align:center;">
+        <div id="resultEmoji" style="font-size:3rem;margin-bottom:6px;">🏆</div>
+        <h2 id="resultTitle" style="margin:0 0 6px;font-size:1.45rem;font-weight:800;">परीक्षा परिणाम</h2>
+        <p id="resultSub" style="margin:0 0 18px;color:var(--text-muted);font-size:0.95rem;"></p>
+
+        <div class="stats-grid" style="margin-bottom:18px;">
+          <div class="stat-box">
+            <div class="stat-label">सही उत्तर</div>
+            <div id="resCorrect" class="stat-val" style="color:var(--correct);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">गलत उत्तर</div>
+            <div id="resWrong" class="stat-val" style="color:var(--wrong);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">अनुत्तरित</div>
+            <div id="resSkipped" class="stat-val" style="color:var(--warn);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">प्रतिशत एवं समय</div>
+            <div id="resPercent" class="stat-val" style="color:var(--accent);">0%</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="resumeCurrentLevel()">📝 टेस्ट पर वापस जाएँ</button>
+          <button class="btn btn-outline" onclick="askRestartCurrentLevel()">🔄 यह लेवल पुनः शुरू करें</button>
+          <button class="btn btn-accent" onclick="goHome()">📚 अन्य लेवल चुनें</button>
+        </div>
+      </div>
+
+      <!-- विस्तृत समीक्षा -->
+      <div class="card" style="padding:20px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+          <h3 style="margin:0;font-size:1.1rem;font-weight:800;">सभी प्रश्नों के उत्तर एवं व्याख्या</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-outline review-filter-btn" data-filter="all" onclick="renderReview('all')">सभी (100)</button>
+            <button class="btn btn-outline review-filter-btn" data-filter="correct" onclick="renderReview('correct')">✔ सही</button>
+            <button class="btn btn-outline review-filter-btn" data-filter="wrong" onclick="renderReview('wrong')">✘ गलत</button>
+            <button class="btn btn-outline review-filter-btn" data-filter="skipped" onclick="renderReview('skipped')">⬜ अनुत्तरित</button>
+          </div>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== कस्टम कन्फर्मेशन मॉडल ==================== -->
+  <div id="customModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="modalTitle" style="margin:0 0 8px;font-size:1.12rem;font-weight:800;">पुष्टि करें</h3>
+      <p id="modalMessage" style="margin:0 0 18px;font-size:0.95rem;color:var(--text-muted);"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn btn-outline" onclick="closeModal()">रद्द करें</button>
+        <button id="modalConfirmBtn" class="btn btn-primary">हाँ, आगे बढ़ें</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       अध्याय 1: पुष्पी पादपों में लैंगिक प्रजनन — 400 NCERT प्रश्न डेटाबैंक
+       प्रारूप: [प्रश्न, [विकल्प A, विकल्प B, विकल्प C, विकल्प D], सही_इंडेक्स (0-3), विस्तृत_हल]
+       ========================================================================= */
+
+    const LEVELS_META = [
+      {
+        id: 1,
+        name: "लेवल 1: आधारभूत स्तर",
+        tag: "Basic • 100 प्रश्न",
+        color: "#15803d",
+        bg: "rgba(21,128,61,0.12)",
+        desc: "वैज्ञानिक पंचानन महेश्वरी, पुष्प की संरचना, पुंकेसर, लघुबीजाणुधानी की परतें, लघुबीजाणुजनन, परागकण, एलर्जी एवं पराग बैंक।"
+      },
+      {
+        id: 2,
+        name: "लेवल 2: मध्यम स्तर",
+        tag: "Intermediate • 100 प्रश्न",
+        color: "#2563eb",
+        bg: "rgba(37,99,235,0.12)",
+        desc: "स्त्रीकेसर, बीजांड (गुरुबीजाणुधानी), गुरुबीजाणुजनन, 7-कोशिकीय 8-केंद्रकीय भ्रूणकोष, परागण के प्रकार एवं अजीवीय-जीवीय कारक।"
+      },
+      {
+        id: 3,
+        name: "लेवल 3: उन्नत स्तर",
+        tag: "Advanced • 100 प्रश्न",
+        color: "#9333ea",
+        bg: "rgba(147,51,234,0.12)",
+        desc: "बहिःप्रजनन युक्तियाँ, पराग-स्त्रीकेसर संकर्षण, कृत्रिम संकरीकरण, दोहरा निषेचन, भ्रूणपोष, भ्रूण, बीज, फल, असंगजनन एवं बहुभ्रूणता।"
+      },
+      {
+        id: 4,
+        name: "लेवल 4: बोर्ड एवं NEET मास्टर",
+        tag: "Master • 100 प्रश्न",
+        color: "#d97706",
+        bg: "rgba(217,119,6,0.14)",
+        desc: "सूत्रगुणता (n/2n/3n), संख्यात्मक गणनाएँ, सही विकासीय क्रम, कथन-आधारित, चित्र आधारित एवं NCERT अभ्यास प्रश्न।"
+      }
+    ];
+
+    const QUESTION_BANK = {
+      /* ======================== लेवल 1 (100 प्रश्न) ======================== */
+      1: [
+        // 1-10: इकाई परिचय व पंचानन महेश्वरी
+        ["इकाई छः (जनन) के अंतर्गत अध्याय 1 का शीर्षक क्या है?",["मानव जनन","पुष्पी पादपों में लैंगिक प्रजनन","जनन स्वास्थ्य","आनुवंशिकी"],1,"एनसीईआरटी कक्षा 12 की इकाई छः में अध्याय 1 'पुष्पी पादपों में लैंगिक प्रजनन' है।"],
+        ["लैंगिक जनन की क्रियाविधि प्रजातियों को क्या प्रमुख लाभ प्रदान करती है?",["नए रूपभेद एवं उत्तरजीविता लाभ","क्लोन का निर्माण","ऊर्जा की पूर्ण बचत","विलुप्ति में वृद्धि"],0,"लैंगिक जनन नए रूपभेद (विविधता) विकसित करने में सहायक होता है, जिससे उत्तरजीविता लाभ बढ़ता है।"],
+        ["प्रसिद्ध भारतीय वनस्पतिविद् पंचानन महेश्वरी का जन्म कब हुआ था?",["नवंबर 1904","अक्टूबर 1906","दिसंबर 1910","जनवरी 1902"],0,"पंचानन महेश्वरी का जन्म नवंबर 1904 में हुआ था और उनका जीवनकाल 1904–1966 रहा।"],
+        ["पंचानन महेश्वरी का जन्म किस शहर में हुआ था?",["इलाहाबाद","दिल्ली","जयपुर","वाराणसी"],2,"उनका जन्म जयपुर (राजस्थान) में हुआ था।"],
+        ["पंचानन महेश्वरी ने 'डॉक्टर ऑफ साइंस' (D.Sc.) की उपाधि कहाँ से प्राप्त की थी?",["दिल्ली विश्वविद्यालय","इलाहाबाद","जयपुर","लंदन"],1,"उच्च शिक्षा के लिए वे इलाहाबाद गए, जहाँ से उन्होंने डॉक्टर ऑफ साइंस की उपाधि प्राप्त की।"],
+        ["पंचानन महेश्वरी को वनस्पति विज्ञान की आकारिकी में रुचि किस अध्यापक से प्रेरित होकर हुई?",["डॉ. डब्ल्यू. जिऑन","प्रो. बीरबल साहनी","चार्ल्स डार्विन","ग्रेगर मेंडल"],0,"कॉलेज के दिनों में अमरीकन मिशनरी अध्यापक डॉ. डब्ल्यू. जिऑन से प्रेरणा लेकर उन्होंने आकारिकी का अध्ययन शुरू किया।"],
+        ["पंचानन महेश्वरी ने किस विश्वविद्यालय में वनस्पति विज्ञान विभाग की स्थापना की थी?",["बनारस हिंदू विश्वविद्यालय","दिल्ली विश्वविद्यालय","राजस्थान विश्वविद्यालय","कलकत्ता विश्वविद्यालय"],1,"उन्होंने दिल्ली विश्वविद्यालय में वनस्पति विज्ञान विभाग की स्थापना की, जो आज ऊतक संवर्धन व भ्रूण विज्ञान का प्रमुख केंद्र है।"],
+        ["पंचानन महेश्वरी को विश्वभर में प्रसिद्धि किस शोध कार्य के कारण मिली?",["परखनली निषेचन एवं अंतः अंडाशयी परागण","प्रकाश संश्लेषण","डीएनए प्रतिकृति","प्रतिजैविक खोज"],0,"टेस्ट ट्यूब (परखनली) निषेचन तथा अंतः अंडाशयी परागण पर उनके कार्य की विश्वभर में सराहना हुई।"],
+        ["रॉयल सोसाइटी ऑफ लंदन ने पंचानन महेश्वरी को किस सम्मान से सम्मानित किया था?",["नोबेल पुरस्कार","FRS फैलोशिप","पद्म विभूषण","भारत रत्न"],1,"रॉयल सोसाइटी ऑफ लंदन ने उन्हें FRS (Fellow of Royal Society) फैलोशिप से सम्मानित किया।"],
+        ["एनसीईआरटी ने हायर सैकेंडरी स्कूल के लिए जीव विज्ञान की पहली पुस्तक पंचानन महेश्वरी के नेतृत्व में किस वर्ष प्रकाशित की?",["1954","1960","1964","1972"],2,"एनसीईआरटी ने वर्ष 1964 में हायर सैकेंडरी स्कूल के लिए पहली जीव विज्ञान पुस्तक उनके नेतृत्व में प्रकाशित की।"],
+        // 11-20: पुष्प व निषेचन-पूर्व घटनाएँ
+        ["पंचानन महेश्वरी ने वर्गिकी में किन लक्षणों के उपयोग को लोकप्रिय बनाया?",["भ्रूण विज्ञानीय लक्षण","केवल पर्ण लक्षण","केवल जड़ लक्षण","जीवाश्म लक्षण"],0,"उन्होंने भ्रूण विज्ञानीय पहलुओं पर कार्य किया तथा वर्गिकी में भ्रूण विज्ञानीय लक्षणों के उपयोग को लोकप्रिय किया।"],
+        ["पुष्पों की खेती को विज्ञान की भाषा में क्या कहा जाता है?",["एग्रीकल्चर","फ्लोरीकल्चर (पुष्पकृषि)","सेरीकल्चर","एपीकल्चर"],1,"पुष्पों की खेती को फ्लोरीकल्चर या पुष्पकृषि कहते हैं।"],
+        ["सभी पुष्पी पादप (आवृतबीजी) मुख्य रूप से किस प्रकार का जनन प्रदर्शित करते हैं?",["लैंगिक प्रजनन","केवल मुकुलन","केवल विखंडन","केवल बीजाणुजनन"],0,"सभी पुष्पी पादप (आवृतबीजी) लैंगिक प्रजनन प्रदर्शित करते हैं।"],
+        ["आवृतबीजियों में लैंगिक जनन के अंतिम उत्पाद क्या होते हैं?",["जड़ और तना","फल और बीज","केवल पत्तियाँ","परागकोश और तंतु"],1,"पुष्पों की संरचनात्मक विविधता का उद्देश्य लैंगिक जनन के अंतिम उत्पाद फल और बीज की रचना सुनिश्चित करना है।"],
+        ["एक जीव वैज्ञानिक के लिए पुष्प क्या है?",["केवल सजावट की वस्तु","आकारिकीय एवं भ्रूणीय आश्चर्य तथा लैंगिक जनन स्थल","केवल प्रकाश संश्लेषी अंग","जल संवहन अंग"],1,"जीव वैज्ञानिक के लिए पुष्प आकारिकीय एवं भ्रौणिकीय आश्चर्य तथा लैंगिक जनन का स्थल है।"],
+        ["पादप में पुष्प विकसित होने से पूर्व होने वाले परिवर्तनों के फलस्वरूप सर्वप्रथम क्या बनता है?",["पुष्पीय आद्यक (फ्लोरल प्राइमॉर्डियम)","फलभित्ति","बीजावरण","भ्रूणपोष"],0,"अनेक हार्मोनल एवं संरचनात्मक परिवर्तनों से पुष्पीय आद्यक का विभेदन और विकास प्रारंभ होता है।"],
+        ["पुष्पी कलिकाओं और बाद में पुष्पों को धारण करने वाली संरचना क्या कहलाती है?",["पुष्पक्रम","बीजांडवृंत","भ्रूणकोष","अध्यावरण"],0,"पुष्पीय आद्यक से पुष्पक्रम की रचना होती है, जो पुष्पी कलिकाएँ और पुष्प धारण करता है।"],
+        ["पुष्प में नर जनन अंग का प्रतिनिधित्व कौन करता है?",["जायांग","पुमंग","बाह्य दल","अंडाशय"],1,"पुंकेसरों का चक्र अर्थात् पुमंग पुष्प के नर जनन अंग का प्रतिनिधित्व करता है।"],
+        ["पुष्प में मादा (स्त्री) जनन अंग का प्रतिनिधित्व कौन करता है?",["पुमंग","परागकोश","जायांग","पुष्पदल"],2,"जायांग (स्त्रीकेसरों का समूह) पुष्प के मादा जनन अंग का प्रतिनिधित्व करता है।"],
+        ["पुष्प के एल.एस. (चित्र 1.1) में निम्नलिखित में से कौन-सा भाग स्त्रीकेसर का हिस्सा नहीं है?",["वर्तिकाग्र","वर्तिका","अंडाशय","परागकोश"],3,"परागकोश पुंकेसर (नर जनन अंग) का भाग है, जबकि वर्तिकाग्र, वर्तिका व अंडाशय स्त्रीकेसर के भाग हैं।"],
+        // 21-35: पुंकेसर एवं परागकोश
+        ["एक प्रारूपी पुंकेसर कितने मुख्य भागों में विभक्त होता है?",["एक","दो","तीन","चार"],1,"प्रारूपी पुंकेसर के दो भाग होते हैं—लंबा पतला डंठल (तंतु) और अंतिम द्विपालित सिरा (परागकोश)।"],
+        ["पुंकेसर का लंबा एवं पतला डंठल क्या कहलाता है?",["तंतु (फिलामेंट)","वर्तिका","बीजांडवृंत","योजी"],0,"पुंकेसर का लंबा एवं पतला डंठल तंतु (फिलामेंट) कहलाता है।"],
+        ["तंतु (फिलामेंट) का समीपस्थ छोर पुष्प के किस भाग से जुड़ा होता है?",["वर्तिकाग्र से","पुष्पासन या पुष्पदल से","अंडाशय गुहा से","बीजांड से"],1,"तंतु का समीपस्थ छोर पुष्प के पुष्पासन या पुष्पदल (पंखुड़ी) से जुड़ा होता है।"],
+        ["एक प्रारूपिक आवृतबीजी परागकोश संरचनात्मक रूप से कैसा होता है?",["एकपालित व एककोष्ठी","द्विपालित व द्विकोष्ठी","त्रिपालित व एककोष्ठी","चतुष्पालित व अकोष्ठी"],1,"प्रारूपिक आवृतबीजी परागकोश द्विपालित (2 पाली) होता है और प्रत्येक पाली में 2 कोष्ठ (द्विकोष्ठी) होते हैं।"],
+        ["एक प्रारूपिक द्विपालित परागकोश में कुल कितनी लघुबीजाणुधानियाँ होती हैं?",["एक","दो","तीन","चार"],3,"प्रत्येक पाली में दो कोष्ठ होने के कारण चार कोनों पर कुल चार लघुबीजाणुधानियाँ होती हैं।"],
+        ["परागकोश के अनुप्रस्थ काट में उसकी आकृति कैसी दिखाई देती है?",["त्रिभुजाकार","चतुष्कोणीय (चार दिशीय)","बेलनाकार","रैखिक"],1,"परागकोश एक चार दिशीय (चतुष्कोणीय) संरचना होती है जिसके चारों कोनों पर लघुबीजाणुधानी होती है।"],
+        ["परागकोश में दोनों कोष्ठों को अलग करने वाली खांच किस दिशा में गुजरती है?",["अनुलंबवत् (लंबवत्)","क्षैतिज","तिरछी","वृत्ताकार"],0,"प्रायः एक अनुलंब खांच कोष्ठों को अलग करते हुए लंबवत् गुजरती है।"],
+        ["लघुबीजाणुधानी आगे विकसित होकर क्या बन जाती है?",["बीजांड","परागपुटी (पोलेन सैक)","भ्रूणकोष","अंडाशय"],1,"लघुबीजाणुधानी आगे विकसित होकर परागपुटी बन जाती है जो परागकणों से भरी होती है।"],
+        ["परागकोश के जिस स्थान से वह फटकर परागकण मुक्त करता है, उसे क्या कहते हैं?",["लाइन ऑफ डेहीसेन्स (स्फुटन रेखा)","नाभिका","बीजांडद्वार","निभाग"],0,"चित्र 1.2 (ब) के अनुसार परागकोश स्फुटन रेखा (लाइन ऑफ डेहीसेन्स) से फटकर परागकण मुक्त करता है।"],
+        ["परागकोश के दोनों पालियों को आपस में जोड़ने वाला ऊतक चित्र 1.3 में क्या कहलाता है?",["संयोजी","टेपीटम","अंतःचोल","अपरा"],0,"परागकोश के अनुप्रस्थ काट में दोनों पालियों के बीच संयोजी ऊतक स्थित होता है।"],
+        // 31-45: लघुबीजाणुधानी की भित्ति परतें
+        ["एक प्रारूपी लघुबीजाणुधानी अनुप्रस्थ काट में बाह्य रूपरेखा से कैसी दिखती है?",["लगभग गोलाई में","चपटी","त्रिकोणीय","तारे जैसी"],0,"अनुप्रस्थ काट में एक प्रारूपी लघुबीजाणुधानी लगभग गोलाकार दिखाई देती है।"],
+        ["एक प्रारूपी लघुबीजाणुधानी सामान्यतः कितनी भित्ति परतों से आवृत होती है?",["दो","तीन","चार","पाँच"],2,"लघुबीजाणुधानी चार भित्ति परतों—बाह्यत्वचा, अंतस्थीसियम, मध्यपर्त तथा टेपीटम से आवृत होती है।"],
+        ["लघुबीजाणुधानी की सबसे बाहरी भित्ति परत कौन-सी है?",["टेपीटम","मध्यपर्त","अंतस्थीसियम","बाह्यत्वचा (एपीडर्मिस)"],3,"बाहर से अंदर की ओर सबसे पहली परत बाह्यत्वचा (एपीडर्मिस) होती है।"],
+        ["लघुबीजाणुधानी की सबसे आंतरिक भित्ति परत का नाम क्या है?",["बाह्यत्वचा","अंतस्थीसियम","मध्यपर्त","टेपीटम"],3,"लघुबीजाणुधानी की सबसे भीतरी परत टेपीटम होती है।"],
+        ["बाह्यत्वचा और मध्यपर्त के बीच कौन-सी परत स्थित होती है?",["टेपीटम","अंतस्थीसियम (एंडोथेसियम)","बीजाणुजन ऊतक","बाह्यचोल"],1,"परतों का क्रम बाहर से अंदर: बाह्यत्वचा ➔ अंतस्थीसियम ➔ मध्यपर्त ➔ टेपीटम है।"],
+        ["लघुबीजाणुधानी की बाहरी तीन परतों का मुख्य कार्य क्या है?",["भोजन बनाना","संरक्षण एवं परागकोश के स्फुटन में मदद","निषेचन कराना","बीज निर्माण"],1,"बाह्यत्वचा, अंतस्थीसियम तथा मध्यपर्त संरक्षण करती हैं और परागकोश के स्फुटन में मदद करती हैं।"],
+        ["विकासशील परागकणों को पोषण प्रदान करने का कार्य कौन-सी परत करती है?",["बाह्यत्वचा","अंतस्थीसियम","मध्यपर्त","टेपीटम"],3,"सबसे आंतरिक परत टेपीटम विकासशील परागकणों को पोषण देती है।"],
+        ["टेपीटम की कोशिकाओं की प्रमुख विशेषता क्या होती है?",["रिक्तिका युक्त व केंद्रक रहित","सघन जीवद्रव्य व एक से अधिक केंद्रक","मृत व कठोर","हरितलवक युक्त"],1,"टेपीटम की कोशिकाएँ सघन जीवद्रव्य से भरी होती हैं और सामान्यतः एक से अधिक केंद्रकों से युक्त होती हैं।"],
+        ["टेपीटम की कोशिकाएँ बहुकेंद्रकीय या द्विकेंद्रकीय किस कारण बनती हैं?",["मुक्त केंद्रकीय विभाजन (अंतःसमसूत्री विभाजन)","अर्धसूत्री विभाजन","कोशिका मृत्यु","परागण"],0,"केंद्रक विभाजन के बाद कोशिकाद्रव्य विभाजन न होने से टेपीटम कोशिकाएँ द्विकेंद्रकीय/बहुकेंद्रकीय बन जाती हैं।"],
+        ["अपरिपक्व परागकोश में लघुबीजाणुधानी के केंद्र में स्थित सजातीय कोशिकाओं के घने समूह को क्या कहते हैं?",["बीजाणुजन ऊतक","भ्रूणपोष","बीजांडकाय","संयोजी ऊतक"],0,"अपरिपक्व परागकोश के केंद्र में घने सुसंबद्ध सजातीय कोशिकाओं के समूह को बीजाणुजन ऊतक कहते हैं।"],
+        // 41-55: लघुबीजाणुजनन
+        ["बीजाणुजन ऊतक की प्रत्येक कोशिका किसके रूप में कार्य करने में सक्षम होती है?",["अंड कोशिका","पराग मातृकोशिका (PMC)","सहाय कोशिका","प्रतिव्यासांत कोशिका"],1,"बीजाणुजन ऊतक की प्रत्येक कोशिका एक सक्षम पराग मातृकोशिका (PMC) होती है।"],
+        ["पराग मातृकोशिका से अर्धसूत्री विभाजन द्वारा लघुबीजाणु के निर्माण की प्रक्रिया को क्या कहते हैं?",["गुरुबीजाणुजनन","लघुबीजाणुजनन","युग्मक संलयन","असंगजनन"],1,"पराग मातृकोशिका (PMC) से अर्धसूत्री विभाजन द्वारा लघुबीजाणु बनने की प्रक्रिया लघुबीजाणुजनन कहलाती है।"],
+        ["लघुबीजाणुजनन में किस प्रकार का कोशिका विभाजन होता है?",["समसूत्री विभाजन","अर्धसूत्री विभाजन","असूत्री विभाजन","द्विखंडन"],1,"बीजाणुजन ऊतक की कोशिकाएँ अर्धसूत्री विभाजन द्वारा लघुबीजाणु चतुष्क बनाती हैं।"],
+        ["रचना के समय चार लघुबीजाणुओं के समूह को क्या कहते हैं?",["लघुबीजाणु चतुष्क (टेट्राड)","अंड समुच्चय","भ्रूणकोष","द्वितीयक केंद्रक"],0,"निर्माण के समय चार लघुबीजाणु एक समूह में व्यवस्थित रहते हैं जिसे लघुबीजाणु चतुष्क कहते हैं।"],
+        ["परागकोश के परिपक्व एवं निर्जलित (स्फुटित) होने पर लघुबीजाणु किस रूप में विकसित हो जाते हैं?",["बीजांड","परागकण","भ्रूण","फल"],1,"परागकोश के परिपक्व होने पर लघुबीजाणु एक-दूसरे से अलग होकर परागकण के रूप में विकसित हो जाते हैं।"],
+        ["प्रत्येक लघुबीजाणुधानी के अंदर कितने परागकण निर्मित होते हैं?",["केवल एक","केवल चार","कई हजार","दस"],2,"प्रत्येक लघुबीजाणुधानी के अंदर कई हजार लघुबीजाणु और परागकण निर्मित होते हैं।"],
+        ["लघुबीजाणु चतुष्क की कोशिकाओं की सूत्रगुणता क्या होती है?",["द्विगुणित (2n)","अगुणित (n)","त्रिगुणित (3n)","चतुर्गुणित (4n)"],1,"अर्धसूत्री विभाजन से बनने के कारण लघुबीजाणु चतुष्क की प्रत्येक कोशिका अगुणित (n) होती है।"],
+        ["परागकोश के स्फुटन के समय क्या मुक्त होता है?",["परागकण","अंड कोशिका","बीजांड","भ्रूण"],0,"परागकोश के स्फुटन के साथ हजारों परागकण मुक्त होते हैं।"],
+        ["गुड़हल (हिबिसकस) के खुले परागकोश को छूने पर अंगुलियों पर पीले पाउडर जैसा क्या चिपकता है?",["बीजांड","परागकण","मकरंद","बीज"],1,"हिबिसकस या अन्य पुष्प के खुले परागकोश से पीले पाउडर जैसे परागकण अंगुलियों पर लग जाते हैं।"],
+        ["पुंकेसरों की संख्या एवं लंबाई विभिन्न प्रजाति के पुष्पों में कैसी होती है?",["सदैव समान","भिन्न-भिन्न","केवल एक समान संख्या में","शून्य"],1,"पुंकेसरों की संख्या, लंबाई और आकार विभिन्न प्रजाति के पुष्पों में बहुत भिन्न होते हैं।"],
+        // 51-75: परागकण की संरचना
+        ["परागकण आवृतबीजी पादपों में किसका प्रतिनिधित्व करता है?",["मादा युग्मकोद्भिद्","नर युग्मकोद्भिद्","बीजाणुद्भिद्","भ्रूणपोष"],1,"परागकण नर युग्मकोद्भिद् पीढ़ी का प्रतिनिधित्व करता है।"],
+        ["परागकण सामान्यतः किस आकार के होते हैं?",["गोलाकार (गोलीय)","घनाकार","छड़ाकार","त्रिभुजाकार"],0,"परागकण सामान्यतः गोलाकार (गोलीय) होते हैं।"],
+        ["एक प्रारूपी परागकण का व्यास लगभग कितना होता है?",["5–10 माइक्रोमीटर","25–50 माइक्रोमीटर","100–200 माइक्रोमीटर","1–2 मिलीमीटर"],1,"परागकणों का व्यास लगभग 25–50 माइक्रोमीटर होता है।"],
+        ["परागकण की भित्ति कितनी परतों की बनी होती है?",["एक","दो","तीन","चार"],1,"परागकण में सुस्पष्ट रूप से दो परतों वाली भित्ति—बाह्यचोल और अंतःचोल होती है।"],
+        ["परागकण की कठोर बाहरी भित्ति को क्या कहते हैं?",["अंतःचोल","बाह्यचोल (एक्साइन)","प्लाज्मा झिल्ली","अध्यावरण"],1,"परागकण की कठोर बाहरी परत को बाह्यचोल कहते हैं।"],
+        ["परागकण का बाह्यचोल किस प्रतिरोधक कार्बनिक पदार्थ से बना होता है?",["सेलूलोज","पेक्टिन","स्पोरोपोलेनिन","काइटिन"],2,"बाह्यचोल स्पोरोपोलेनिन से बना होता है, जो सर्वाधिक ज्ञात प्रतिरोधक कार्बनिक सामग्री है।"],
+        ["स्पोरोपोलेनिन के संबंध में कौन-सा कथन सत्य है?",["यह अम्ल में घुल जाता है","यह उच्च ताप, सुदृढ़ अम्ल व क्षार के सामने टिक सकता है","एंजाइम इसे तुरंत पचा देते हैं","यह जल में घुलनशील है"],1,"स्पोरोपोलेनिन उच्च ताप, सुदृढ़ अम्लों एवं क्षारों का सामना कर सकता है और कोई ज्ञात एंजाइम इसे निम्नीकृत नहीं कर सकता।"],
+        ["परागकण जीवाश्मों की भाँति लाखों वर्षों तक अच्छी तरह संरक्षित क्यों रहते हैं?",["सेलूलोज के कारण","पेक्टिन के कारण","स्पोरोपोलेनिन की उपस्थिति के कारण","स्टार्च के कारण"],2,"बाह्यचोल में अत्यंत प्रतिरोधी स्पोरोपोलेनिन की उपस्थिति के कारण परागकण जीवाश्म रूप में सुरक्षित रहते हैं।"],
+        ["परागकण के बाह्यचोल में जहाँ स्पोरोपोलेनिन अनुपस्थित होता है, उन द्वारकों को क्या कहते हैं?",["बीजांडद्वार","जनन छिद्र (जर्म पोर)","रंध्र","नाभिका"],1,"बाह्यचोल में जहाँ स्पोरोपोलेनिन अनुपस्थित होता है, वहाँ सुस्पष्ट छिद्र होते हैं जिन्हें जनन छिद्र कहते हैं।"],
+        ["परागकण में जनन छिद्र का मुख्य कार्य क्या है?",["जल का वाष्पोत्सर्जन","परागनलिका का बाहर निकलना","प्रकाश संश्लेषण","भोजन संग्रह"],1,"अंकुरण के समय जनन छिद्र के माध्यम से ही परागनलिका बाहर निकलती है।"],
+        ["परागकण की आंतरिक भित्ति को क्या कहा जाता है?",["बाह्यचोल","अंतःचोल (इंटाइन)","टेपीटम","बीजावरण"],1,"परागकण की पतली एवं सतत् आंतरिक भित्ति को अंतःचोल कहते हैं।"],
+        ["परागकण का अंतःचोल किन पदार्थों से बना होता है?",["स्पोरोपोलेनिन व लिग्निन","सेलूलोज एवं पेक्टिन","प्रोटीन व वसा","काइटिन व सुबेरिन"],1,"अंतःचोल एक पतली तथा सतत् परत होती है जो सेलूलोज एवं पेक्टिन की बनी होती है।"],
+        ["परागकण का जीवद्रव्य किससे आवृत होता है?",["प्लाज्मा भित्ति (झिल्ली)","केंद्रक कला","अध्यावरण","फलभित्ति"],0,"परागकण का जीवद्रव्य एक प्लाज्मा भित्ति (झिल्ली) से आवृत होता है।"],
+        ["लघुबीजाणु से परिपक्व परागकण बनते समय चित्र 1.5 (ब) में कौन-सा विशिष्ट तंतु बनता है?",["ऐसीमेट्रिक (असममित) तंतु","स्पोरोपोलेनिन तंतु","जड़ तंतु","अंड तंतु"],0,"असममित समसूत्री विभाजन हेतु ऐसीमेट्रिक तंतु बनता है जिससे बड़ी कायिक व छोटी जनन कोशिका बनती है।"],
+        ["परिपक्व परागकण में सामान्यतः कौन-सी दो कोशिकाएँ होती हैं?",["अंड व सहाय कोशिका","कायिक कोशिका तथा जनन कोशिका","दो नर युग्मक","प्रतिव्यासांत व केंद्रीय कोशिका"],1,"परिपक्व परागकण में एक बड़ी कायिक कोशिका तथा एक छोटी जनन कोशिका समाहित होती है।"],
+        ["परागकण की कौन-सी कोशिका बड़ी होती है और प्रचुर खाद्य भंडार रखती है?",["जनन कोशिका","कायिक कोशिका","नर युग्मक","सहाय कोशिका"],1,"कायिक कोशिका बड़ी होती है, इसमें प्रचुर खाद्य भंडार व विशाल अनियमित केंद्रक होता है।"],
+        ["कायिक कोशिका के केंद्रक की आकृति कैसी होती है?",["गोलाकार व छोटा","विशाल एवं अनियमित","तर्कु आकृति","अनुपस्थित"],1,"कायिक कोशिका में एक विशाल अनियमित आकृति का केंद्रक होता है।"],
+        ["परागकण की जनन कोशिका की आकृति कैसी होती है?",["तर्कु (स्पिंडल) आकृति","घनाकार","चपटी","तारे जैसी"],0,"जनन कोशिका छोटी, तर्कु आकृति, घने जीवद्रव्य व एक केंद्रक वाली होती है।"],
+        ["जनन कोशिका परागकण में कहाँ स्थित रहती है?",["बाह्यचोल के बाहर","कायिक कोशिका के जीवद्रव्य में तैरती हुई","जनन छिद्र पर","रसधानी के भीतर"],1,"छोटी जनन कोशिका कायिक कोशिका के जीवद्रव्य में तैरती रहती है।"],
+        ["कितने प्रतिशत से अधिक आवृतबीजी पादपों में परागकण दो-कोशीय चरण में झड़ते हैं?",["20 प्रतिशत","40 प्रतिशत","60 प्रतिशत","90 प्रतिशत"],2,"60 प्रतिशत से अधिक आवृतबीजी पादपों के परागकण दो-कोशीय अवस्था (कायिक + जनन कोशिका) में झड़ते हैं।"],
+        ["शेष (~40%) आवृतबीजी प्रजातियों में परागकण किस अवस्था में झड़ते हैं?",["एक-कोशीय","तीन-कोशीय","चार-कोशीय","सात-कोशीय"],1,"शेष प्रजातियों में जनन कोशिका समसूत्री विभाजन से 2 नर युग्मक बना लेती है, अतः परागकण 3-कोशीय चरण में झड़ते हैं।"],
+        ["परागकण की जनन कोशिका किस विभाजन द्वारा दो नर युग्मक बनाती है?",["अर्धसूत्री विभाजन","समसूत्री विभाजन","असूत्री विभाजन","पुनरुद्भवन"],1,"जनन कोशिका अगुणित होती है और समसूत्री विभाजन द्वारा विभक्त होकर दो नर युग्मक बनाती है।"],
+        ["बाह्यचोल की सतह पर क्या दिखाई देते हैं?",["आकर्षक प्रतिमान एवं डिज़ाइन","हरितलवक","मूलरोम","पर्णरंध्र"],0,"इलेक्ट्रॉन सूक्ष्मदर्शी (चित्र 1.4) में बाह्यचोल पर प्रतिमानों एवं डिज़ाइनों की आकर्षक सारणी दिखती है।"],
+        ["परागकण की कौन-सी परत पतली और सतत् (निरंतर) होती है?",["बाह्यचोल","अंतःचोल","टेपीटम","अंतस्थीसियम"],1,"अंतःचोल एक पतली तथा सतत् परत होती है, जबकि बाह्यचोल जनन छिद्रों पर असतत् होता है।"],
+        ["अपरिपक्व परागकण में विभाजन से पूर्व कौन-सी कोशिकांग संरचना बड़ी होकर केंद्रक को किनारे धकेलती है?",["रसधानी","माइटोकॉन्ड्रिया","राइबोसोम","गॉल्जीकाय"],0,"चित्र 1.5 (ब) में बड़ी रसधानी विकसित होकर केंद्रक को एक ओर कर देती है जिससे असममित विभाजन होता है।"],
+        // 76-100: पराग एलर्जी, पराग उत्पाद, जीवनक्षमता एवं पराग बैंक
+        ["अनेक प्रजातियों के परागकण कुछ मनुष्यों में कौन-से श्वसन विकार पैदा कर सकते हैं?",["दमा एवं श्वसनी शोथ (ब्रोंकाइटिस)","मलेरिया","पीलिया","मधुमेह"],0,"परागकण गंभीर एलर्जी एवं श्वसनी वेदना पैदा करते हैं जो चिरकालिक दमा व श्वसनी शोथ बन सकती है।"],
+        ["भारत में आयातित गेहूँ के साथ आने वाली कौन-सी खरपतवार परागकण एलर्जी का प्रमुख कारक है?",["गाजर-घास (पार्थेनियम)","दूब घास","जलकुंभी","मटर"],0,"गाजर-घास या पार्थेनियम भारत में आयातित गेहूँ के साथ आई और अब सर्वव्यापक पराग एलर्जी कारक है।"],
+        ["पार्थेनियम को सामान्य भाषा में किस नाम से जाना जाता है?",["जलकुंभी","गाजर-घास","कनकौआ","सदाबहार"],1,"पार्थेनियम को गाजर-घास कहा जाता है।"],
+        ["परागकणों का उपयोग आहार संपूरक के रूप में क्यों किया जाता है?",["वे पोषणों से भरपूर होते हैं","वे जहरीले होते हैं","उनमें केवल जल होता है","वे सस्ते होते हैं"],0,"परागकण पोषणों से भरपूर होते हैं, इसलिए आहार संपूरक के रूप में इनका प्रचलन बढ़ा है।"],
+        ["पश्चिमी देशों में पराग उत्पाद बाजारों में मुख्यतः किन रूपों में उपलब्ध हैं?",["केवल इंजेक्शन","गोलियों (टैबलेट्स) एवं सिरप के रूप में","केवल गैस के रूप में","केवल तेल के रूप में"],1,"पश्चिमी देशों में भारी मात्रा में पराग उत्पाद गोलियों एवं सिरप के रूप में उपलब्ध हैं।"],
+        ["पराग उत्पादों की खपत से किनकी कार्यदक्षता में वृद्धि का दावा किया जाता है?",["केवल बच्चों की","खिलाड़ियों एवं धावक अश्वों (घोड़ों) की","केवल पक्षियों की","केवल जलीय जीवों की"],1,"पराग खपत से खिलाड़ियों एवं धावक अश्वों की कार्यदक्षता में वृद्धि होने का दावा किया जाता है।"],
+        ["परागकणों के झड़ने के बाद उनकी अंकुरण क्षमता को क्या कहा जाता है?",["प्रसुप्ति","जीवनक्षमता (वाएबिलिटी)","असंगजनन","बहुभ्रूणता"],1,"परागकण कितने समय तक अंकुरण व निषेचन करने योग्य रहते हैं, इसे जीवनक्षमता कहते हैं।"],
+        ["परागकण की जीवनक्षमता मुख्य रूप से किन वातावरणीय कारकों पर निर्भर करती है?",["केवल प्रकाश पर","विद्यमान तापमान एवं आर्द्रता पर","केवल मिट्टी के pH पर","केवल ध्वनि पर"],1,"परागकणों की जीवनक्षमता बहुत हद तक विद्यमान तापमान एवं आर्द्रता पर निर्भर करती है।"],
+        ["धान तथा गेहूँ जैसे अनाजों में परागकण अपनी जीवनक्षमता लगभग कितने समय में खो देते हैं?",["30 सेकंड","30 मिनट","30 घंटे","30 दिन"],1,"धान एवं गेहूँ में परागकण झड़ने के लगभग 30 मिनट में ही अपनी जीवनक्षमता खो देते हैं।"],
+        ["निम्नलिखित में से किस कुल के सदस्यों में परागकणों की जीवनक्षमता महीनों तक बनी रहती है?",["केवल पोएसी (घास)","रोजेसी, लेग्यूमिनोसी तथा सोलैनेसी","केवल धान व गेहूँ","किसी में नहीं"],1,"गुलाबवत् (रोजेसी), लेग्यूमिनोसी तथा सोलैनेसी कुल के सदस्यों में परागकण महीनों तक जीवनक्षम रहते हैं।"],
+        ["परागकणों को कई वर्षों तक भंडारित करने के लिए किस माध्यम का उपयोग किया जाता है?",["साधारण बर्फ (0°C)","द्रव नाइट्रोजन (-196°C)","गर्म जल (100°C)","अल्कोहल"],1,"अनेक प्रजातियों के परागकणों को द्रव नाइट्रोजन (-196°C) में कई वर्षों तक भंडारित किया जा सकता है।"],
+        ["द्रव नाइट्रोजन में भंडारण का तापमान कितना होता है?",["-10°C","-80°C","-196°C","-273°C"],2,"पराग भंडारण के लिए द्रव नाइट्रोजन का तापमान -196°C होता है।"],
+        ["द्रव नाइट्रोजन में संरक्षित परागकणों के भंडार को क्या कहा जाता है?",["पराग भंडार (पराग बैंक)","जीन तालाब","परागकोश","अंडाशय बैंक"],0,"बीज बैंक की भाँति इन्हें पराग भंडार (पराग बैंक) कहा जाता है।"],
+        ["पराग बैंकों का मुख्य उपयोग किस क्षेत्र में किया जाता है?",["फसल प्रजनन कार्यक्रम में","ईंधन बनाने में","कागज उद्योग में","वस्त्र रंगने में"],0,"भंडारित पराग का उपयोग फसल प्रजनन कार्यक्रमों में किया जाता है।"],
+        ["कृत्रिम गर्भाधान के लिए जंतुओं के किस भाग का भंडारण पराग बैंक की तरह किया जाता है?",["रक्त","वीर्य / शुक्राणु","त्वचा","अस्थि"],1,"मानव सहित अनेक जानवरों के वीर्य/शुक्राणुओं को भी इसी प्रकार निम्न ताप पर भंडारित किया जाता है।"],
+        ["लघुबीजाणुधानी की कौन-सी परत परागकोश के स्फुटन में सहायता नहीं करती?",["बाह्यत्वचा","अंतस्थीसियम","मध्यपर्त","टेपीटम"],3,"बाहरी तीन परतें संरक्षण व स्फुटन में सहायक हैं, जबकि टेपीटम पोषण प्रदान करती है।"],
+        ["चित्र 1.3 (स) किस संरचना को प्रदर्शित करता है?",["अपरिपक्व परागकोश","स्फुटित परागकोश","बीजांड","भ्रूणकोष"],1,"चित्र 1.3 (स) एक स्फुटित परागकोश को दर्शाता है जिससे परागकण मुक्त हो रहे हैं।"],
+        ["परागकण का अध्ययन सूक्ष्मदर्शी में करने हेतु स्लाइड पर क्या डाला जाता है?",["एक बूँद पानी","तेजाब","तेल","मिट्टी"],0,"काँच की स्लाइड पर एक बूँद पानी डालकर परागकण छिड़ककर सूक्ष्मदर्शी में देखा जाता है।"],
+        ["एक प्रारूपी परागकोश में कितनी पालियाँ और कुल कितने कोष्ठ होते हैं?",["1 पाली, 2 कोष्ठ","2 पाली, 4 कोष्ठ","4 पाली, 2 कोष्ठ","2 पाली, 2 कोष्ठ"],1,"द्विपालित परागकोश में 2 पालियाँ होती हैं और प्रत्येक पाली में 2 कोष्ठ अर्थात् कुल 4 कोष्ठ होते हैं।"],
+        ["'बी पोलन' (Bee Pollen) उत्पाद किस रूप में प्रचारित किए जाते हैं?",["ऊर्जा एवं पोषण संपूरक","कीटनाशक","खरपतवारनाशी","रंजक"],0,"चित्र 1.6 में बी पोलन क्रीम, एनर्जी शेक और टैबलेट्स पोषण संपूरक के रूप में दिखाए गए हैं।"],
+        ["सोलैनेसी कुल के पादपों में परागकणों की जीवनक्षमता कितनी होती है?",["30 मिनट","कुछ सेकंड","महीनों तक","एक दिन"],2,"रोजेसी, लेग्यूमिनोसी और सोलैनेसी के सदस्यों में परागकण महीनों तक जीवनक्षम रहते हैं।"],
+        ["निम्नलिखित में से किसमें परागकण की जीवनक्षमता केवल लगभग 30 मिनट होती है?",["गुलाब","मटर","गेहूँ","आलू"],2,"गेहूँ और धान जैसे अनाजों में परागकण लगभग 30 मिनट में अपनी जीवनक्षमता खो देते हैं।"],
+        ["पुष्पी पादपों में नर युग्मक कहाँ उत्पन्न होते हैं?",["भ्रूणकोष में","परागकण में","अंडाशय भित्ति में","बाह्य दल में"],1,"नर युग्मक परागकण में तथा मादा युग्मक भ्रूणकोष में उत्पन्न होते हैं।"],
+        ["बाह्यचोल को निम्नीकृत करने वाले कितने एंजाइम अभी तक ज्ञात हैं?",["एक","पाँच","अनेक","एक भी नहीं"],3,"अभी तक ऐसा कोई एंजाइम पता नहीं चला है जो स्पोरोपोलेनिन को निम्नीकृत कर सके।"],
+        ["लेवल 1 का अंतिम प्रश्न: परागकण में स्पोरोपोलेनिन की अनुपस्थिति वाले छिद्र को क्या कहते हैं?",["बीजांडद्वार","जनन छिद्र","नाभिका","निभाग"],1,"बाह्यचोल पर जहाँ स्पोरोपोलेनिन नहीं होता, उस छिद्र को जनन छिद्र कहते हैं।"]
+      ],
+
+      /* ======================== लेवल 2 (100 प्रश्न) ======================== */
+      2: [
+        // 1-18: स्त्रीकेसर एवं अंडप
+        ["पुष्प के मादा जनन अंग जायांग की इकाई क्या कहलाती है?",["पुंकेसर","स्त्रीकेसर (अंडप)","परागकोश","पंखुड़ी"],1,"जायांग एक या अनेक स्त्रीकेसरों (अंडपों) से बना होता है।"],
+        ["जब जायांग में केवल एक स्त्रीकेसर होता है, तो उसे क्या कहते हैं?",["बहुअंडपी","एकांडपी","युक्तांडपी","वियुक्तांडपी"],1,"एक स्त्रीकेसर युक्त जायांग को एकांडपी कहते हैं।"],
+        ["जब जायांग में एक से अधिक स्त्रीकेसर आपस में संगलित (जुड़े) होते हैं, तो उसे क्या कहते हैं?",["वियुक्तांडपी","युक्तांडपी (सिनकार्पस)","एकांडपी","एकलिंगी"],1,"आपस में संगलित बहुअंडपी स्त्रीकेसर को युक्तांडपी कहते हैं।"],
+        ["बहुअंडपी, युक्तांडपी स्त्रीकेसर का एनसीईआरटी में दिया गया उदाहरण कौन-सा है?",["माइचेलिया","पैपावर (अफीम)","गेहूँ","आम"],1,"चित्र 1.7 (ब) में पैपावर के बहुअंडपी, युक्तांडपी स्त्रीकेसर को दर्शाया गया है।"],
+        ["जब बहुअंडपी जायांग में स्त्रीकेसर आपस में स्वतंत्र होते हैं, तो उसे क्या कहते हैं?",["युक्तांडपी","वियुक्तांडपी (एपोकार्पस)","एकांडपी","द्विपालित"],1,"स्वतंत्र स्त्रीकेसरों वाले जायांग को वियुक्तांडपी कहते हैं।"],
+        ["बहुअंडपी, वियुक्तांडपी स्त्रीकेसर का उदाहरण कौन-सा पादप है?",["पैपावर","माइचेलिया","गुड़हल","पपीता"],1,"चित्र 1.7 (स) में माइचेलिया के बहुअंडपी, वियुक्तांडपी स्त्रीकेसर को दर्शाया गया है।"],
+        ["प्रत्येक स्त्रीकेसर में कितने मुख्य भाग होते हैं?",["दो","तीन","चार","पाँच"],1,"प्रत्येक स्त्रीकेसर के तीन भाग होते हैं—वर्तिकाग्र, वर्तिका तथा अंडाशय।"],
+        ["स्त्रीकेसर का कौन-सा भाग परागकणों के अवतरण मंच का कार्य करता है?",["अंडाशय","वर्तिका","वर्तिकाग्र","पुष्पासन"],2,"वर्तिकाग्र (स्टिग्मा) परागकणों के अवतरण मंच के रूप में कार्य करता है।"],
+        ["वर्तिकाग्र के नीचे स्थित दीर्धीकृत पतला भाग क्या कहलाता है?",["तंतु","वर्तिका","अंडाशय","बीजांडवृंत"],1,"वर्तिकाग्र के नीचे स्थित लंबा पतला भाग वर्तिका (स्टाइल) कहलाता है।"],
+        ["स्त्रीकेसर के आधार पर उभरा (फूला) हुआ भाग क्या कहलाता है?",["अंडाशय","वर्तिकाग्र","परागकोश","निभाग"],0,"स्त्रीकेसर के आधार पर स्थित फूला हुआ भाग अंडाशय होता है।"],
+        ["अंडाशय के भीतर स्थित कोष्ठक को क्या कहते हैं?",["परागपुटी","गर्भाशयी गुहा (अंडाशयी कोष्ठक)","जनन छिद्र","रसधानी"],1,"अंडाशय के अंदर एक गर्भाशयी गुहा (कोष्ठक) होती है जिसमें अपरा स्थित होती है।"],
+        ["अंडाशय की गुहा के अंदर स्थित वह ऊतक जिससे बीजांड उत्पन्न होते हैं, क्या कहलाता है?",["अपरा (नाड़)","टेपीटम","संयोजी","स्कुटेलम"],0,"गर्भाशयी गुहा के अंदर अपरा स्थित होती है, जिससे दीर्घ बीजाणुधानी (बीजांड) उत्पन्न होते हैं।"],
+        ["दीर्घ बीजाणुधानी या गुरुबीजाणुधानी को सामान्यतः क्या कहा जाता है?",["परागकण","बीजांड (ओव्यूल)","भ्रूणपोष","फल"],1,"अपरा से उत्पन्न होने वाली गुरुबीजाणुधानी सामान्यतः बीजांड कहलाती है।"],
+        ["निम्नलिखित में से किस पादप के अंडाशय में केवल एक बीजांड होता है?",["पपीता","तरबूज","आर्किड","आम"],3,"गेहूँ, धान और आम के अंडाशय में केवल एक बीजांड होता है।"],
+        ["निम्नलिखित में से किस समूह के पादपों में एक अंडाशय में अनेक बीजांड होते हैं?",["गेहूँ, धान, आम","पपीता, तरबूज, आर्किड","केवल गेहूँ व आम","केवल धान"],1,"पपीता, तरबूज तथा आर्किड के अंडाशय में अनेक बीजांड उपस्थित होते हैं।"],
+        ["चित्र 1.7 (अ) में किस पुष्प का विच्छेदित स्त्रीकेसर दिखाया गया है?",["गुड़हल","गुलाब","सूरजमुखी","कमल"],0,"चित्र 1.7 (अ) में गुड़हल के विच्छेदित पुष्प का स्त्रीकेसर दिखाया गया है।"],
+        ["धान के अंडाशय में बीजांडों की संख्या कितनी होती है?",["एक","दस","सौ","हजार"],0,"गेहूँ, धान एवं आम के प्रत्येक अंडाशय में एक ही बीजांड होता है।"],
+        ["आर्किड के अंडाशय में बीजांडों की संख्या कैसी होती है?",["केवल एक","केवल दो","अनेक","शून्य"],2,"आर्किड, पपीता और तरबूज में एक अंडाशय के भीतर अनेक बीजांड होते हैं।"],
+        // 19-38: बीजांड (गुरुबीजाणुधानी) की संरचना
+        ["चित्र 1.7 (द) में किस प्रकार का प्रारूपी बीजांड दर्शाया गया है?",["प्रतीप (एनाट्रोपस) बीजांड","ऋजु बीजांड","वक्र बीजांड","चपटा बीजांड"],0,"चित्र 1.7 (द) एक प्रारूपी प्रतीप (उल्टे) बीजांड का चित्रात्मक दृश्य दर्शाता है।"],
+        ["बीजांड जिस छोटे डंठल (वृंत) द्वारा अपरा से जुड़ा रहता है, उसे क्या कहते हैं?",["तंतु","बीजांडवृंत (फनीकल)","वर्तिका","निलंबक"],1,"बीजांड एक वृंत द्वारा अपरा से जुड़ा होता है जिसे बीजांडवृंत (फनीकल) कहते हैं।"],
+        ["बीजांड की काया बीजांडवृंत के साथ किस क्षेत्र में संगलित होती है?",["नाभिका (हाइलम)","निभाग","बीजांडद्वार","अध्यावरण"],0,"नाभिका (हाइलम) बीजांड एवं बीजांडवृंत के संधि बिंदु का प्रतिनिधित्व करती है।"],
+        ["बीजांड को चारों ओर से घेरने वाले एक या दो संरक्षात्मक आवरण क्या कहलाते हैं?",["बाह्यचोल","अध्यावरण (इंटेग्यूमेंट)","फलभित्ति","टेपीटम"],1,"प्रत्येक बीजांड में एक या दो संरक्षक आवरण होते हैं जिन्हें अध्यावरण कहते हैं।"],
+        ["बीजांड के शीर्ष पर जहाँ अध्यावरण अनुपस्थित होता है, उस छोटे रंध्र को क्या कहते हैं?",["जनन छिद्र","बीजांडद्वार (माइक्रोपाइल)","नाभिका","पर्णरंध्र"],1,"अध्यावरण बीजांड को चारों ओर से घेरे रहता है, केवल बीजांडद्वार नामक छोटे रंध्र को छोड़कर।"],
+        ["बीजांडद्वारी सिरे के ठीक विपरीत स्थित बीजांड के आधारी भाग को क्या कहते हैं?",["नाभिका","निभाग (कैलाजा)","बीजांडवृंत","अंड उपकरण"],1,"बीजांडद्वारी सिरे के ठीक विपरीत निभाग (कैलाजा) होता है जो बीजांड के आधारी भाग का प्रतिनिधित्व करता है।"],
+        ["अध्यावरणों से घिरे हुए कोशिकाओं के पुंज को क्या कहते हैं?",["बीजांडकाय (न्यूसैलस)","बीजाणुजन ऊतक","भ्रूणपोष","परिदल"],0,"अध्यावरण से घिरा कोशिकाओं का पुंज बीजांडकाय कहलाता है।"],
+        ["बीजांडकाय की कोशिकाओं की प्रमुख विशेषता क्या होती है?",["वे मृत होती हैं","उनमें प्रचुरता से आरक्षित आहार सामग्री होती है","वे अगुणित होती हैं","उनमें केंद्रक नहीं होता"],1,"बीजांडकाय की कोशिकाओं में प्रचुर मात्रा में आरक्षित आहार सामग्री संचित रहती है।"],
+        ["भ्रूणकोष या मादा युग्मकोद्भिद् बीजांड के किस भाग में स्थित होता है?",["बीजांडवृंत में","बीजांडकाय में","बाह्य अध्यावरण में","अपरा में"],1,"भ्रूणकोष (मादा युग्मकोद्भिद्) बीजांडकाय के भीतर स्थित होता है।"],
+        ["एक बीजांड में सामान्यतः कितने भ्रूणकोष होते हैं?",["एक","दो","चार","आठ"],0,"एक बीजांड में सामान्यतः एक अकेला भ्रूणकोष होता है जो एक गुरुबीजाणु से निर्मित होता है।"],
+        ["बीजांड का बाहरी संरक्षक आवरण क्या कहलाता है?",["बाह्य आवरण","अंतःचोल","बाह्यत्वचा","अंतस्थीसियम"],0,"बीजांड में बाह्य आवरण और अंतः आवरण नामक दो अध्यावरण होते हैं।"],
+        ["गुरुबीजाणु मातृकोशिका (MMC) बीजांडकाय के किस क्षेत्र में विलग होती है?",["निभागीय क्षेत्र","बीजांडद्वारी क्षेत्र","बीजांडवृंत में","नाभिका पर"],1,"बीजांड प्रायः एक अकेली गुरुबीजाणु मातृकोशिका से बीजांडकाय के बीजांडद्वारी क्षेत्र में विलग होता है।"],
+        // 31-58: गुरुबीजाणुजनन एवं भ्रूणकोष (मादा युग्मकोद्भिद्)
+        ["गुरुबीजाणु मातृकोशिका से गुरुबीजाणुओं के निर्माण के प्रक्रम को क्या कहते हैं?",["लघुबीजाणुजनन","गुरुबीजाणुजनन","युग्मक संलयन","परागण"],1,"गुरुबीजाणु मातृकोशिकाओं से गुरुबीजाणु बनने की प्रक्रिया गुरुबीजाणुजनन कहलाती है।"],
+        ["गुरुबीजाणु मातृकोशिका (MMC) के अर्धसूत्री विभाजन से कितने गुरुबीजाणु बनते हैं?",["एक","दो","तीन","चार"],3,"एक गुरुबीजाणु मातृकोशिका के अर्धसूत्री विभाजन के परिणामस्वरूप चार गुरुबीजाणु (चतुष्क) बनते हैं।"],
+        ["गुरुबीजाणु मातृकोशिका कैसी कोशिका होती है?",["छोटी व केंद्रक विहीन","बड़ी, सघन जीवद्रव्य व सुस्पष्ट केंद्रक युक्त","मृत कोशिका","अगुणित कोशिका"],1,"MMC एक बड़ी कोशिका है जो सघन जीवद्रव्य व एक सुस्पष्ट केंद्रक से युक्त होती है।"],
+        ["अधिकांश पुष्पी पादपों में चार गुरुबीजाणुओं में से कितने कार्यशील होते हैं?",["एक","दो","तीन","चारों"],0,"चार गुरुबीजाणुओं में से केवल एक कार्यशील होता है जबकि अन्य तीन अपभ्रष्ट (नष्ट) हो जाते हैं।"],
+        ["एक अकेले कार्यशील गुरुबीजाणु से भ्रूणकोष के निर्माण की विधि क्या कहलाती है?",["द्वि-बीजाणुज विकास","एक-बीजाणुज विकास","चतुर्बीजाणुज विकास","असंगजनन"],1,"एक अकेले गुरुबीजाणु से भ्रूणकोष बनने को एक-बीजाणुज (मोनोस्पोरिक) विकास कहते हैं।"],
+        ["क्रियाशील गुरुबीजाणु से परिपक्व भ्रूणकोष बनने में कितने क्रमिक समसूत्री केंद्रकीय विभाजन होते हैं?",["एक","दो","तीन","चार"],2,"1 ➔ 2 ➔ 4 ➔ 8 केंद्रक बनने में कुल 3 क्रमिक मुक्त केंद्रकीय समसूत्री विभाजन होते हैं।"],
+        ["भ्रूणकोष निर्माण के दौरान होने वाले समसूत्री विभाजन किस प्रकार के होते हैं?",["मुक्त केंद्रकीय (फ्री न्यूक्लियर)","कोशिका भित्ति सहित","अर्धसूत्री","असूत्री"],0,"ये मुक्त केंद्रकीय विभाजन होते हैं जिनमें केंद्रक विभाजन के तुरंत बाद कोशिका भित्ति नहीं बनती।"],
+        ["भ्रूणकोष में कोशिका भित्ति का निर्माण किस चरण के पश्चात् होता है?",["2-केंद्रकीय चरण","4-केंद्रकीय चरण","8-केंद्रकीय चरण","16-केंद्रकीय चरण"],2,"8-केंद्रकीय चरण के पश्चात् कोशिका भित्ति की नींव पड़ती है जिससे 7-कोशिकीय संरचना बनती है।"],
+        ["8 केंद्रकों में से कितने केंद्रक कोशिका भित्ति से घिरकर कोशिकाओं में संयोजित होते हैं?",["चार","पाँच","छह","आठ"],2,"आठ में से छह केंद्रक भित्ति कोशिकाओं से घिरते हैं और शेष दो ध्रुवीय केंद्रक केंद्रीय कोशिका में रहते हैं।"],
+        ["भ्रूणकोष के बीजांडद्वारी सिरे पर तीन कोशिकाओं के समूह को क्या कहते हैं?",["प्रतिव्यासांत समूह","अंड उपकरण (अंड समुच्चय)","केंद्रीय कोशिका","गुरुबीजाणु चतुष्क"],1,"बीजांडद्वारी सिरे पर 2 सहाय कोशिकाएँ और 1 अंड कोशिका मिलकर अंड उपकरण बनाती हैं।"],
+        ["अंड उपकरण (एग एपरेटस) में कौन-सी कोशिकाएँ सम्मिलित होती हैं?",["तीन अंड कोशिकाएँ","दो सहाय कोशिकाएँ तथा एक अंड कोशिका","तीन प्रतिव्यासांत कोशिकाएँ","दो ध्रुवीय केंद्रक"],1,"अंड उपकरण में दो सहाय कोशिकाएँ और एक अंड कोशिका होती है।"],
+        ["सहाय कोशिकाओं के बीजांडद्वारी छोर पर पाया जाने वाला विशेष कोशिकीय स्थूलन क्या कहलाता है?",["तंतुरूप समुच्चय (फिलीफॉर्म एपरेटस)","स्कुटेलम","प्रांकुर चोल","बाह्यचोल"],0,"सहाय कोशिका के बीजांडद्वारी छोर पर विशेष स्थूलन को तंतुरूप समुच्चय कहते हैं।"],
+        ["तंतुरूप समुच्चय का प्रमुख कार्य क्या है?",["भोजन संग्रह","पराग नलिका को सहाय कोशिका में प्रवेश का दिशा-निर्देश देना","बीज का प्रकीर्णन","जल अवशोषण"],1,"तंतुरूप समुच्चय सहाय कोशिका में पराग नलिकाओं के प्रवेश को दिशा-निर्देशित करता है।"],
+        ["भ्रूणकोष के निभागीय (कैलाजल) छोर पर स्थित तीन कोशिकाएँ क्या कहलाती हैं?",["सहाय कोशिकाएँ","प्रतिव्यासांत (एंटीपोडल) कोशिकाएँ","अंड कोशिकाएँ","कायिक कोशिकाएँ"],1,"निभागीय छोर पर स्थित तीन कोशिकाएँ प्रतिव्यासांत (एंटीपोडल) कहलाती हैं।"],
+        ["भ्रूणकोष की सबसे बड़ी कोशिका कौन-सी होती है?",["अंड कोशिका","सहाय कोशिका","वृहद् केंद्रीय कोशिका","प्रतिव्यासांत कोशिका"],2,"केंद्र में स्थित वृहद् केंद्रीय कोशिका सबसे बड़ी होती है जिसमें दो ध्रुवीय केंद्रक होते हैं।"],
+        ["दो ध्रुवीय केंद्रक भ्रूणकोष की किस कोशिका में स्थित होते हैं?",["अंड कोशिका में","सहाय कोशिका में","वृहद् केंद्रीय कोशिका में","प्रतिव्यासांत कोशिका में"],2,"दो ध्रुवीय केंद्रक अंड उपकरण के नीचे वृहद् केंद्रीय कोशिका में स्थित होते हैं।"],
+        ["एक प्रारूपी परिपक्व आवृतबीजी भ्रूणकोष कैसा होता है?",["8-कोशिकीय एवं 7-केंद्रकीय","7-कोशिकीय एवं 8-केंद्रकीय","7-कोशिकीय एवं 7-केंद्रकीय","8-कोशिकीय एवं 8-केंद्रकीय"],1,"एक प्रारूपी परिपक्व आवृतबीजी भ्रूणकोष 7-कोशिकीय तथा 8-केंद्रकीय होता है।"],
+        ["भ्रूणकोष को अन्य किस नाम से जाना जाता है?",["नर युग्मकोद्भिद्","मादा युग्मकोद्भिद्","बीजाणुद्भिद्","भ्रूणपोष"],1,"भ्रूणकोष आवृतबीजियों में मादा युग्मकोद्भिद् का प्रतिनिधित्व करता है।"],
+        ["अर्धसूत्री विभाजन से पहले गुरुबीजाणु मातृकोशिका विभाजित होकर पहले कौन-सी दो-कोशीय अवस्था बनाती है?",["गुरुबीजाणु द्वितीयक (डायड)","चतुष्क","भ्रूणपोष","युग्मनज"],0,"चित्र 1.8 (अ) में पहले गुरुबीजाणु द्वितीयक (डायड) तथा फिर गुरुबीजाणु चतुष्क बनता है।"],
+        ["परिपक्व भ्रूणकोष में कुल कितनी अंड कोशिकाएँ होती हैं?",["एक","दो","तीन","आठ"],0,"एक भ्रूणकोष में केवल एक अंड कोशिका होती है।"],
+        // 51-75: परागण एवं उसके प्रकार
+        ["पुष्पी पादपों में नर एवं मादा युग्मक किस प्रकृति के होते हैं?",["दोनों चल","दोनों अचल","नर चल व मादा अचल","मादा चल व नर अचल"],1,"पुष्पी पादपों में नर एवं मादा दोनों ही युग्मक अचल होते हैं, अतः उन्हें साथ लाने हेतु परागण आवश्यक है।"],
+        ["परागकणों का परागकोश से स्त्रीकेसर के वर्तिकाग्र तक स्थानांतरण क्या कहलाता है?",["निषेचन","परागण","अंकुरण","बीजाणुजनन"],1,"परागकणों का परागकोश से वर्तिकाग्र तक पहुँचना परागण कहलाता है।"],
+        ["पराग के स्रोत को ध्यान में रखते हुए परागण को कितने प्रकारों में बाँटा गया है?",["दो","तीन","चार","पाँच"],1,"पराग के स्रोत के आधार पर परागण तीन प्रकार का होता है—स्वयुग्मन, सजातपुष्पी परागण तथा परनिषेचन।"],
+        ["एक ही पुष्प में परागकोश से उसी पुष्प के वर्तिकाग्र तक परागकणों का स्थानांतरण क्या कहलाता है?",["स्वयुग्मन (ऑटोगैमी)","सजातपुष्पी परागण","परनिषेचन","कृत्रिम संकरण"],0,"उसी पुष्प के भीतर होने वाला परागण स्वयुग्मन (ऑटोगैमी) कहलाता है।"],
+        ["खुले पुष्प में स्वयुग्मन संपन्न होने के लिए क्या आवश्यक है?",["पराग अवमुक्ति व वर्तिकाग्र ग्राह्यता में समकालिकता तथा निकटता","दूरस्थ स्थिति","विभिन्न पौधे","जल की उपस्थिति"],0,"सामान्य खुले पुष्प में स्वयुग्मन हेतु पराग व वर्तिकाग्र की समकालिकता तथा उनका एक-दूसरे के पास होना आवश्यक है।"],
+        ["वायोला (सामान्य पानसी), ऑक्जैलिस तथा कोमेलीना में कितने प्रकार के पुष्प पाए जाते हैं?",["एक प्रकार के","दो प्रकार के","तीन प्रकार के","चार प्रकार के"],1,"इन पादपों में दो प्रकार के पुष्प होते हैं—उन्मील परागणी और अनुन्मील्य परागणी।"],
+        ["जिन पुष्पों के परागकोश एवं वर्तिकाग्र खुले (अनावृत) रहते हैं, उन्हें क्या कहते हैं?",["अनुन्मील्य परागणी","उन्मील परागणी (कैज्मोगैमस)","अनिषेकजनित","बंध्य"],1,"उन्मील परागणी पुष्प सामान्य पुष्पों की तरह खुलते हैं और उनके जननांग अनावृत होते हैं।"],
+        ["जो पुष्प कभी भी नहीं खुलते (अनावृत नहीं होते), उन्हें क्या कहते हैं?",["उन्मील परागणी","अनुन्मील्य परागणी (क्लीस्टोगैमस)","परपरागित","वायु परागित"],1,"अनुन्मील्य परागणी पुष्प कभी नहीं खुलते; इनमें परागकोश व वर्तिकाग्र बिल्कुल पास स्थित होते हैं।"],
+        ["अनुन्मील्य परागणी पुष्प सदैव किस प्रकार का परागण करते हैं?",["परनिषेचन","स्वयुग्मन","सजातपुष्पी परागण","कीट परागण"],1,"चूँकि ये कभी खुलते नहीं, अतः इनमें पर-परागण की संभावना नहीं होती और ये सदैव स्वयुग्मक होते हैं।"],
+        ["परागणकों की अनुपस्थिति में भी सुनिश्चित बीज निर्माण किन पुष्पों में होता है?",["अनुन्मील्य परागणी पुष्पों में","केवल कीट परागित पुष्पों में","एकलिंगाश्रयी पुष्पों में","केवल वायु परागित पुष्पों में"],0,"अनुन्मील्य पुष्पों में परागण कारकों के बिना भी निश्चित रूप से स्व-परागण होकर बीज बनते हैं।"],
+        ["एक ही पादप के एक पुष्प के परागकणों का उसी पादप के दूसरे पुष्प के वर्तिकाग्र तक पहुँचना क्या कहलाता है?",["स्वयुग्मन","सजातपुष्पी परागण (गिटोनोगैमी)","परनिषेचन","असंगजनन"],1,"एक ही पादप के दो भिन्न पुष्पों के बीच परागण सजातपुष्पी परागण कहलाता है।"],
+        ["सजातपुष्पी परागण क्रियात्मक रूप से तथा आनुवंशिक रूप से क्रमशः कैसा होता है?",["क्रियात्मक पर-परागण, आनुवंशिक स्वयुग्मन","क्रियात्मक स्वयुग्मन, आनुवंशिक पर-परागण","दोनों पर-परागण","दोनों स्वयुग्मन"],0,"इसमें परागण कारक शामिल होने से यह क्रियात्मक रूप से पर-परागण है, पर पराग उसी पादप से आने से आनुवंशिकतः स्वयुग्मन जैसा है।"],
+        ["भिन्न पादपों के परागकोश से भिन्न पादपों के वर्तिकाग्र तक परागकणों का स्थानांतरण क्या कहलाता है?",["स्वयुग्मन","सजातपुष्पी परागण","परनिषेचन (जीनोगैमी)","अनुन्मील्यता"],2,"दो भिन्न पादपों के पुष्पों के बीच होने वाला परागण परनिषेचन कहलाता है।"],
+        ["किस एकमात्र परागण प्रकार में वर्तिकाग्र पर आनुवंशिकतः भिन्न परागकण आते हैं?",["स्वयुग्मन","सजातपुष्पी परागण","परनिषेचन","अनुन्मील्य परागण"],2,"केवल परनिषेचन में ही आनुवंशिक रूप से भिन्न प्रकार के परागकणों का आगमन होता है।"],
+        ["कोमेलीना (कनकौआ) में भूमिगत या निचले भाग में कौन-से पुष्प पाए जाते हैं?",["अनुन्मील्य परागणी पुष्प","वायु परागित पुष्प","जल परागित पुष्प","केवल नर पुष्प"],0,"चित्र 1.9 (स) के अनुसार कोमेलीना में ऊपर उन्मील व नीचे अनुन्मील्य परागणी पुष्प होते हैं।"],
+        // 66-85: अजीवीय परागण कारक (वायु व जल)
+        ["परागण के अजीवीय कारक कौन-कौन से हैं?",["वायु एवं जल","कीट एवं पक्षी","चमगादड़ एवं घोंघा","मनुष्य एवं पशु"],0,"पौधे दो अजीवीय कारकों (वायु एवं जल) तथा एक जीवीय कारक (प्राणि) का उपयोग करते हैं।"],
+        ["अधिकतर पुष्पी पादप परागण के लिए किस कारक का उपयोग करते हैं?",["जल","वायु","जीवीय कारक (प्राणि)","गुरुत्वाकर्षण"],2,"अधिकतर पौधे परागण के लिए जीवीय कारकों का और बहुत कम पौधे अजीवीय कारकों का उपयोग करते हैं।"],
+        ["अजीवीय परागण में सबसे सामान्य परागण किसके द्वारा होता है?",["जल द्वारा","वायु द्वारा","बर्फ द्वारा","मिट्टी द्वारा"],1,"अजीवीय कारकों में वायु द्वारा परागण सर्वाधिक सामान्य है।"],
+        ["वायु परागित पादपों के परागकण कैसे होते हैं?",["भारी व चिपचिपे","हल्के तथा चिपचिपाहट रहित","लंबे फीते जैसे","श्लेष्मक आवरण युक्त"],1,"वायु परागण हेतु परागकण हल्के और चिपचिपाहट रहित होते हैं ताकि हवा के साथ उड़ सकें।"],
+        ["वायु परागित पुष्पों के वर्तिकाग्र कैसे होते हैं?",["छोटे व बंद","वृहद एवं प्रायः पिच्छ (पंख जैसे)","चिकने व छोटे","अनुपस्थित"],1,"हवा में उड़ते परागकणों को आसानी से पकड़ने के लिए इनका वर्तिकाग्र वृहद एवं पिच्छ होता है।"],
+        ["वायु परागित पुष्पों में प्रत्येक अंडाशय में प्रायः कितने बीजांड होते हैं?",["अनेक","एक अकेला बीजांड","दस बीजांड","पचास बीजांड"],1,"वायु परागित पुष्पों के प्रत्येक अंडाशय में प्रायः एक अकेला बीजांड व पुष्पक्रम में असंख्य पुष्प होते हैं।"],
+        ["भुट्टे (मक्का/कोर्नकॉब) में हवा में झूमने वाले फुंदने (टैसेल) वास्तव में क्या होते हैं?",["पंखुड़ियाँ","वर्तिकाग्र और वर्तिका","बाह्य दल","जड़ें"],1,"भुट्टे के फुंदने वास्तव में वर्तिकाग्र और वर्तिका हैं जो हवा से परागकण पकड़ने के लिए झूमते हैं।"],
+        ["निम्नलिखित में से किस पादप समूह में वायु परागण सर्वथा सामान्य है?",["घासों में","समुद्री शैवाल में","आर्किड में","वाटरलिली में"],0,"घासों (जैसे मक्का आदि) में वायु परागण अत्यंत सामान्य है।"],
+        ["वायु एवं जल परागित पादप बीजांडों की तुलना में असंख्य परागकण क्यों बनाते हैं?",["क्योंकि परागकण का वर्तिकाग्र से मिलना संयोगात्मक है और ह्रास अधिक होता है","भोजन बनाने के लिए","रंग देने के लिए","मकरंद बनाने के लिए"],0,"अनिश्चितता व परागकणों के ह्रास की क्षतिपूर्ति हेतु वे असंख्य परागकण उत्पन्न करते हैं।"],
+        ["पुष्पी पादपों में जल द्वारा परागण लगभग कितने वंशों तक सीमित है?",["लगभग 30 वंश","लगभग 300 वंश","लगभग 3000 वंश","केवल 2 वंश"],0,"जल द्वारा परागण काफी दुर्लभ है और लगभग 30 वंशों (अधिकतर एकबीजपत्री) तक सीमित है।"],
+        ["जल द्वारा परागण मुख्यतः किन आवृतबीजी पादपों में देखा जाता है?",["अधिकतर एकबीजपत्री","केवल द्विबीजपत्री","केवल वृक्षों में","मरुद्भिद् पादपों में"],0,"जल परागण लगभग 30 वंशों तक सीमित है, वह भी अधिकतर एकबीजपत्री पौधों में।"],
+        ["निम्न पादप समूहों (शैवाल, ब्रायोफाइट्स, टेरिडोफाइट्स) में नर युग्मकों के परिवहन का नियमित साधन क्या है?",["वायु","जल","कीट","पक्षी"],1,"शैवाल, ब्रायोफाइट्स और टेरिडोफाइट्स में नर युग्मकों के परिवहन एवं निषेचन हेतु जल आवश्यक है।"],
+        ["ताजे पानी में उगने वाले जल परागित पादपों के उदाहरण कौन-से हैं?",["वैलिसनेरिया तथा हाइड्रिला","जोस्टेरा तथा आम","वाटरलिली तथा गेहूँ","मक्का तथा धान"],0,"वैलिसनेरिया और हाइड्रिला ताजे पानी में उगने वाले जल परागित पादप हैं।"],
+        ["समुद्री जल में पाया जाने वाला जल परागित घास कौन-सा है?",["वैलिसनेरिया","हाइड्रिला","जोस्टेरा","वाटर हायसिंथ"],2,"जोस्टेरा समुद्री जलीय घास है जिसमें जल के भीतर परागण होता है।"],
+        ["वाटर हायसिंथ (जलकुंभी) एवं वाटरलिली (कुमुदिनी) में परागण किसके द्वारा होता है?",["जल द्वारा","कीटों एवं वायु द्वारा","चमगादड़ द्वारा","छिपकली द्वारा"],1,"इनके पुष्प पानी की सतह से ऊपर आते हैं, अतः इनका परागण जल से नहीं बल्कि कीटों एवं वायु से होता है।"],
+        ["वैलिसनेरिया में मादा पुष्प परागण के लिए कहाँ आ जाता है?",["जल के तल पर","लंबे डंठल द्वारा जल की सतह पर","मिट्टी के अंदर","हवा में 6 फुट ऊपर"],1,"वैलिसनेरिया में मादा पुष्प लंबे कुंडलित डंठल द्वारा जल की सतह पर आ जाता है जहाँ नर पुष्प/परागकण बहकर पहुँचते हैं।"],
+        ["समुद्री घासों (जैसे जोस्टेरा) में परागकणों की आकृति कैसी होती है?",["गोलाकार व काँटेदार","लंबे, फीते जैसे","तारे जैसे","घनाकार"],1,"समुद्री घासों में मादा पुष्प जल में डूबा रहता है और परागकण लंबे, फीते जैसे होकर जल के भीतर बहते हैं।"],
+        ["जल परागित प्रजातियों में परागकणों को पानी में सड़ने/भीगने से बचाने के लिए उन पर क्या होता है?",["मोटी छाल","श्लेष्मक (म्यूसिलेज) आवरण","काँटे","मकरंद"],1,"जल परागित अधिकतर प्रजातियों में परागकण गीले श्लेष्मक आवरण द्वारा संरक्षित रहते हैं।"],
+        ["वायु एवं जल परागित पुष्पों में सामान्यतः क्या अनुपस्थित होता है?",["चमकीला रंग एवं मकरंद","परागकण","बीजांड","वर्तिकाग्र"],0,"इनमें प्राणियों को आकर्षित करने की आवश्यकता नहीं होती, अतः ये रंगीन नहीं होते और मकरंद नहीं बनाते।"],
+        ["ब्रायोफाइट्स एवं टेरिडोफाइट्स का भौगोलिक विस्तार सीमित होने का प्रमुख कारण क्या माना जाता है?",["निषेचन हेतु जल की आवश्यकता","सूर्य के प्रकाश की कमी","कीटों की कमी","वायु की अधिकता"],0,"नर युग्मकों के परिवहन एवं निषेचन हेतु जल की आवश्यकता के कारण इनका विस्तार सीमित माना जाता है।"],
+        // 86-100: जीवीय परागण कारक (प्राणि परागण)
+        ["प्राणियों में कौन-सा कीट प्रधान जीवीय परागण कर्मक है?",["चींटी","मधुमक्खी","मक्खी","मच्छर"],1,"प्राणियों में कीट-पतंग और विशेष रूप से मधुमक्खियाँ प्रधान जीवीय परागण कर्मक हैं।"],
+        ["निम्नलिखित में से कौन-से पक्षी सामान्य परागण अभिकर्मक के रूप में कार्य करते हैं?",["कौआ व चील","शकरखोरा (सनबर्ड) तथा गुंजनपक्षी (हमिंगबर्ड)","शुतुरमुर्ग व पेंगुइन","बत्तख व हंस"],1,"एनसीईआरटी के अनुसार शकरखोरा तथा गुंजनपक्षी सामान्य परागणीय पक्षी हैं।"],
+        ["निम्नलिखित में से कौन-से सरीसृप भी कुछ पादपों के परागण में सक्रिय पाए गए हैं?",["साँप व मगरमच्छ","गीको छिपकली तथा उपवन छिपकली","कछुआ","अजगर"],1,"सरीसृप वर्ग में गीको छिपकली तथा उपवन छिपकली भी परागण में सक्रिय पाए गए हैं।"],
+        ["बड़े नर वानरगण का कौन-सा प्राणि परागण कारक के रूप में जाना जाता है?",["लीमर (लेम्यूर)","शेर","हाथी","हिरण"],0,"लीमर तथा वृक्षवासी कृंतक भी कुछ पादप प्रजातियों के परागण में भाग लेते हैं।"],
+        ["अधिकतर कीट परागित पुष्पों की विशेषता क्या होती है?",["छोटे व गंधहीन","बड़े, रंगीन, सुगंध युक्त तथा मकरंद से भरपूर","जल में डूबे हुए","रंगहीन व शुष्क"],1,"कीटों को आकर्षित करने हेतु ये पुष्प बड़े, रंगीन, सुगंधित तथा मकरंद युक्त होते हैं।"],
+        ["जब कीट परागित पुष्प आकार में छोटे होते हैं, तो वे दिखने हेतु क्या अनुकूलन करते हैं?",["एक पुष्पवृंत में समूहबद्ध हो जाते हैं","जमीन के नीचे चले जाते हैं","पत्ते गिरा देते हैं","रंग खो देते हैं"],0,"छोटे होने पर अनेक पुष्प एक पुष्पवृंत (पुष्पक्रम) में समूहबद्ध होकर अधिक उभर आते हैं।"],
+        ["मक्खियों एवं बीटलों (भृंगों) से परागित होने वाले पुष्प कैसी गंध स्रावित करते हैं?",["मीठी सुगंध","मलिन (दुर्गंधयुक्त) गंध","गंधहीन","नींबू जैसी गंध"],1,"मक्खियों एवं बीटलों को आकर्षित करने के लिए ऐसे पुष्प मलिन गंध स्रावित करते हैं।"],
+        ["पुष्पों द्वारा परागणकारी प्राणियों को दिए जाने वाले सामान्य पारितोषिक (पुरस्कार) क्या हैं?",["मकरंद और परागकण","केवल पानी","केवल काँटे","केवल पत्तियाँ"],0,"मकरंद और परागकण फूलों द्वारा प्रदत्त आम पारितोषिक हैं।"],
+        ["प्राणि परागित फूलों के परागकण सामान्यतः कैसे होते हैं?",["शुष्क व हल्के","चिपचिपे","फीते जैसे","पंखयुक्त"],1,"प्राणि के शरीर पर चिपकने के लिए इनके परागकण प्रायः चिपचिपे होते हैं।"],
+        ["कौन-सा पादप लगभग 6 फुट ऊँचा पुष्प बनाता है और प्राणियों को अंडे देने की सुरक्षित जगह देता है?",["गुलाब","एमोरफोफेलस","वायोला","हाइड्रिला"],1,"एमोरफोफेलस का लंबोतर पुष्प लगभग 6 फुट ऊँचा होता है और अंडे देने हेतु सुरक्षित स्थान प्रदान करता है।"],
+        ["युका पादप का किस प्राणि के साथ अनिवार्य सह-संबंध (सहजीविता) होता है?",["मधुमक्खी","शलभ (मॉथ) की एक प्रजाति","तितली","चमगादड़"],1,"शलभ और युका पादप एक-दूसरे के बिना अपना जीवन चक्र पूरा नहीं कर सकते।"],
+        ["शलभ अपने अंडे युका पुष्प के किस भाग में देती है?",["परागकोश में","अंडाशय के कोष्ठक में","बाह्य दल में","तंतु में"],1,"शलभ अपने अंडे युका पुष्प के अंडाशय के कोष्ठक में देती है और बदले में पुष्प को परागित करती है।"],
+        ["युका पुष्प में शलभ का लार्वा अंडे से बाहर कब आता है?",["पुष्प खिलने से पहले","जब बीज विकसित होना प्रारंभ होता है","फल गिरने के बाद","परागण से पहले"],1,"शलभ का लार्वा अंडे से तब बाहर आता है जब बीज विकसित होना प्रारंभ होता है।"],
+        ["जो कीट बिना परागण किए ही पराग या मकरंद का भक्षण कर लेते हैं, उन्हें क्या कहते हैं?",["पराग/मकरंद दस्यु (लुटेरे)","सहाय परागणक","स्वयुग्मक","सहजीवी"],0,"बिना परागण किए मकरंद या पराग खाने वाले आगंतुकों को पराग/मकरंद दस्यु कहते हैं।"],
+        ["लेवल 2 का अंतिम प्रश्न: निम्नलिखित में से कौन-सा पादप कीट परागित है यद्यपि वह जल में उगता है?",["हाइड्रिला","वैलिसनेरिया","जोस्टेरा","वाटरलिली"],3,"वाटरलिली और वाटर हायसिंथ जलीय पौधे होते हुए भी जल की सतह से ऊपर खिलकर कीटों या वायु द्वारा परागित होते हैं।"]
+      ],
+
+      /* ======================== लेवल 3 (100 प्रश्न) ======================== */
+      3: [
+        // 1-16: बहिःप्रजनन युक्तियाँ
+        ["निरंतर स्व-परागण के परिणामस्वरूप पादपों में क्या दुष्प्रभाव उत्पन्न होता है?",["संकर ओज","अंतःप्रजनन अवनमन (इनब्रीडिंग डिप्रेशन)","बहुभ्रूणता","अनिषेकफलन"],1,"लगातार स्व-परागण से आनुवंशिक विविधता घटती है और अंतःप्रजनन अवनमन उत्पन्न होता है।"],
+        ["स्व-परागण को हतोत्साहित एवं पर-परागण को प्रोत्साहित करने वाले उपायों को क्या कहते हैं?",["बहिःप्रजनन युक्तियाँ","स्वयुग्मन युक्तियाँ","असंगजनन","प्रसुप्ति"],0,"पुष्पी पादपों द्वारा स्व-परागण रोकने व पर-परागण बढ़ाने हेतु विकसित उपाय बहिःप्रजनन युक्तियाँ कहलाते हैं।"],
+        ["पराग अवमुक्ति और वर्तिकाग्र ग्राह्यता का समकालिक न होना किस परागण को रोकता है?",["स्वयुग्मन को","परनिषेचन को","वायु परागण को","कीट परागण को"],0,"अलग-अलग समय पर परिपक्व होने से उसी पुष्प में स्वयुग्मन रुक जाता है।"],
+        ["परागकोश और वर्तिकाग्र का पुष्प में भिन्न स्थानों पर अवस्थित होना किसे रोकता है?",["स्वयुग्मन","परनिषेचन","निषेचन","बीज निर्माण"],0,"दोनों के भिन्न स्थानों पर होने से उसी पुष्प के परागकण वर्तिकाग्र के संपर्क में नहीं आ पाते, जिससे स्वयुग्मन रुकता है।"],
+        ["अंतःप्रजनन रोकने का वंशानुगत (आनुवंशिक) प्रक्रम क्या कहलाता है?",["स्व-असामंजस्य (स्व-अयोग्यता)","विपुंसन","बैगिंग","बहुभ्रूणता"],0,"स्व-असामंजस्य एक वंशानुगत प्रक्रम है जो उसी पुष्प या उसी पादप के पराग द्वारा निषेचन को रोकता है।"],
+        ["स्व-असामंजस्य में निषेचन को किस प्रकार रोका जाता है?",["परागकोश गिराकर","वर्तिकाग्र पर पराग अंकुरण या वर्तिका में परागनलिका वृद्धि रोककर","बीजांड नष्ट करके","अंडाशय सुखाकर"],1,"स्व-असामंजस्य में स्त्रीकेसर स्व-पराग के अंकुरण या परागनलिका की वृद्धि को रोक देता है।"],
+        ["यदि एक ही पौधे पर नर एवं मादा दोनों एकलिंगीय पुष्प पाए जाएँ, तो ऐसे पादप को क्या कहते हैं?",["एकलिंगाश्रयी","उभयलिंगाश्रयी (मोनोएशियस)","द्विलिंगी पुष्प","बंध्य"],1,"एक ही पौधे पर नर व मादा पुष्प अलग-अलग उपस्थित होने को उभयलिंगाश्रयी (जैसे एरंड, मक्का) कहते हैं।"],
+        ["एरंड तथा मक्का में एकलिंगीय पुष्पों की उपस्थिति किस परागण को रोकती है?",["स्वयुग्मन को, किंतु सजातपुष्पी परागण को नहीं","स्वयुग्मन व सजातपुष्पी दोनों को","केवल परनिषेचन को","किसी को नहीं"],0,"उभयलिंगाश्रयी पादप (एरंड, मक्का) स्वयुग्मन को रोकते हैं, पर एक ही पौधे के दूसरे पुष्प से सजातपुष्पी परागण हो सकता है।"],
+        ["पपीता किस प्रकार का पादप है?",["उभयलिंगाश्रयी","एकलिंगाश्रयी (डायोएशियस)","अनुन्मील्य","द्विलिंगी"],1,"पपीते में नर एवं मादा पुष्प भिन्न-भिन्न पादपों पर होते हैं, अर्थात् यह एकलिंगाश्रयी है।"],
+        ["पपीता (एकलिंगाश्रयी) में कौन-से परागण पूर्णतः अवरोधित हो जाते हैं?",["केवल स्वयुग्मन","केवल सजातपुष्पी","स्वयुग्मन तथा सजातपुष्पी परागण दोनों","केवल परनिषेचन"],2,"नर व मादा पादप अलग होने से पपीते में स्वयुग्मन और सजातपुष्पी दोनों ही असंभव हो जाते हैं।"],
+        // 11-28: पराग-स्त्रीकेसर संकर्षण व कृत्रिम संकरीकरण
+        ["स्त्रीकेसर द्वारा सही (सुयोग्य) या गलत (अयोग्य) पराग की पहचान किसकी मध्यस्थता से होती है?",["प्रकाश के द्वारा","स्त्रीकेसर व पराग के रासायनिक घटकों के संकर्षण द्वारा","ध्वनि तरंगों द्वारा","गुरुत्वाकर्षण द्वारा"],1,"पराग और स्त्रीकेसर के बीच रासायनिक घटकों के निरंतर संवाद से स्वीकृति या अस्वीकृति तय होती है।"],
+        ["वर्तिकाग्र पर पराग अवस्थित होने से लेकर बीजांड में परागनलिका के प्रविष्ट होने तक की सभी घटनाएँ क्या कहलाती हैं?",["दोहरा निषेचन","पराग-स्त्रीकेसर संकर्षण","लघुबीजाणुजनन","भ्रूणोद्भव"],1,"पराग के वर्तिकाग्र पर गिरने से लेकर बीजांड में परागनलिका प्रवेश तक की सभी घटनाएँ पराग-स्त्रीकेसर संकर्षण कहलाती हैं।"],
+        ["सुयोग्य परागण के बाद परागकण वर्तिकाग्र पर अंकुरित होकर किसके माध्यम से परागनलिका बनाता है?",["बाह्यचोल फटने से","जनन छिद्र के माध्यम से","बीजांडद्वार से","नाभिका से"],1,"सुयोग्य परागकण के जनन छिद्र से परागनलिका निकलती है।"],
+        ["जिन पादपों में परागकण दो-कोशीय अवस्था में झड़ते हैं, उनमें दो नर युग्मक कब बनते हैं?",["परागकोश के अंदर","वर्तिका में परागनलिका की वृद्धि के दौरान","भ्रूणकोष के भीतर","बीज अंकुरण पर"],1,"दो-कोशीय परागकण में जनन कोशिका वर्तिका में परागनलिका की वृद्धि के दौरान विभाजित होकर 2 नर युग्मक बनाती है।"],
+        ["तीन-कोशीय अवस्था में झड़ने वाले परागकण की परागनलिका में प्रारंभ से ही क्या होते हैं?",["एक जनन कोशिका","दो नर युग्मक","चार लघुबीजाणु","दो अंड कोशिकाएँ"],1,"तीन-कोशीय परागकण में परागनलिका शुरू से ही दो नर युग्मकों को ले जाती है।"],
+        ["परागनलिका अंडाशय में पहुँचकर सामान्यतः किस मार्ग से बीजांड में प्रविष्ट करती है?",["निभाग से","बीजांडद्वार से","बीजांडवृंत से","अध्यावरण चीरकर"],1,"परागनलिका अंडाशय में पहुँचने के बाद बीजांडद्वार के माध्यम से बीजांड में प्रवेश करती है।"],
+        ["बीजांड में प्रवेश के पश्चात् परागनलिका भ्रूणकोष की किस कोशिका में प्रवेश करती है?",["अंड कोशिका में","एक सहाय कोशिका में","प्रतिव्यासांत कोशिका में","केंद्रीय कोशिका में"],1,"तंतुरूप समुच्चय के निर्देशन में परागनलिका एक सहाय कोशिका में प्रवेश करती है।"],
+        ["प्रयोगशाला में स्लाइड पर पराग अंकुरण देखने हेतु शर्करा का कितने प्रतिशत घोल प्रयोग किया जाता है?",["1 प्रतिशत","10 प्रतिशत","50 प्रतिशत","80 प्रतिशत"],1,"काँच की स्लाइड पर 10 प्रतिशत शर्करा घोल की एक बूँद पर परागकण रखकर 15–30 मिनट में परागनलिका देखी जा सकती है।"],
+        ["एनसीईआरटी के अनुसार 10% शर्करा घोल में पराग जनन के अध्ययन हेतु किन पुष्पों के पराग प्रयुक्त होते हैं?",["मटर, चना, क्रोटालेरिया, बालसम व विनका","केवल जोस्टेरा","केवल पार्थेनियम","केवल केला"],0,"मटर, चना, क्रोटालेरिया, बालसम (गुलमेंहदी) तथा विनका (सदाबहार) के पराग से आसानी से पराग जनन देखा जा सकता है।"],
+        ["स्लाइड पर शर्करा घोल में रखने के कितने समय बाद परागनलिका निकलती दिखाई देती है?",["1–2 सेकंड","15–30 मिनट","12 घंटे","3 दिन"],1,"15 से 30 मिनट के बाद कम शक्ति के सूक्ष्मदर्शी में परागनलिका निकलती दिखाई देती है।"],
+        ["फसल उन्नति कार्यक्रम में अपेक्षित गुणों वाली संकर किस्में प्राप्त करने की प्रमुख विधि क्या है?",["कृत्रिम संकरीकरण","स्वयुग्मन","अनुन्मील्यता","अनिषेकफलन"],0,"कृत्रिम संकरीकरण फसल की उन्नति हेतु एक प्रमुख उपागम है।"],
+        ["द्विलिंगी पुष्प कलिका से पराग प्रस्फुटन से पहले चिमटी द्वारा परागकोश निकालने की क्रिया क्या कहलाती है?",["बैगिंग","विपुंसन (इमैस्कुलेशन)","परागण","निषेचन"],1,"परागकोश के स्फुटन से पूर्व चिमटी से उन्हें हटाना विपुंसन कहलाता है।"],
+        ["विपुंसित पुष्प को अवांछित परागों से बचाने हेतु उपयुक्त थैली से ढकना क्या कहलाता है?",["विपुंसन","बैगिंग (बोरा-वस्त्रावरण)","संकर्षण","प्रसुप्ति"],1,"वर्तिकाग्र को अवांछित पराग से बचाने हेतु थैली से ढकना बैगिंग कहलाता है।"],
+        ["बैगिंग तकनीक में प्रयुक्त थैली सामान्यतः किसकी बनी होती है?",["धातु की","बटर पेपर (पतले कागज) की","काँच की","रबड़ की"],1,"बैगिंग हेतु सामान्यतः बटर पेपर की बनी थैली का उपयोग किया जाता है।"],
+        ["यदि मादा जनक एकलिंगीय पुष्प उत्पन्न करता है, तो कृत्रिम संकरीकरण में किस चरण की आवश्यकता नहीं होती?",["बैगिंग की","विपुंसन की","परागण की","पुनः बैगिंग की"],1,"एकलिंगीय मादा पुष्प में पुंकेसर नहीं होते, अतः विपुंसन की आवश्यकता नहीं होती; केवल बैगिंग की जाती है।"],
+        ["एकलिंगीय मादा पुष्प की बैगिंग कब की जाती है?",["फल बनने के बाद","पुष्पों के खिलने से पूर्व","पुष्प मुरझाने पर","बीज गिरने पर"],1,"संदूषण रोकने के लिए पुष्पों के खिलने से पूर्व ही उन्हें आवृत (बैग) कर दिया जाता है।"],
+        ["विपुंसित एवं बैगिंग किए गए पुष्प पर अपेक्षित पराग कब छिटका जाता है?",["तुरंत कलिका अवस्था में","जब वर्तिकाग्र सुग्राह्यता प्राप्त कर ले","पंखुड़ी गिरने के बाद","फल पकने पर"],1,"जब बैगिंग किए गए पुष्प का वर्तिकाग्र सुग्राह्य हो जाता है, तब नर जनक के पराग छिटककर पुनः आवृत कर देते हैं।"],
+        ["पराग-स्त्रीकेसर संकर्षण का ज्ञान पादप प्रजनकों को किसमें सहायता करता है?",["अयोग्य परागण से भी अपेक्षित संकर प्राप्त करने में","पुष्प का रंग बदलने में","जलवायु बदलने में","मिट्टी बनाने में"],0,"इस संकर्षण के हेर-फेर से अयोग्य परागण से भी वांछित संकर जाति प्राप्त की जा सकती है।"],
+        // 29-46: दोहरा निषेचन (द्वि-निषेचन)
+        ["परागनलिका दोनों नर युग्मकों को कहाँ अवमुक्त करती है?",["अंड कोशिका के बाहर","सहाय कोशिका के जीवद्रव्य में","प्रतिव्यासांत में","बीजांडवृंत में"],1,"सहाय कोशिका में प्रवेश के बाद परागनलिका उसके जीवद्रव्य में दो नर युग्मक अवमुक्त करती है।"],
+        ["एक नर युग्मक का अंड कोशिका के केंद्रक से संलयन क्या कहलाता है?",["त्रिसंलयन","युग्मक संलयन (सिनगैमी)","परागण","असंगजनन"],1,"एक नर युग्मक और अंड कोशिका का संलयन युग्मक संलयन कहलाता है।"],
+        ["युग्मक संलयन के परिणामस्वरूप किस द्विगुणित कोशिका की रचना होती है?",["प्राथमिक भ्रूणपोष केंद्रक","युग्मनज (जाइगोट)","लघुबीजाणु","गुरुबीजाणु"],1,"युग्मक संलयन से द्विगुणित युग्मनज (2n) बनता है जो आगे भ्रूण में विकसित होता है।"],
+        ["दूसरा नर युग्मक भ्रूणकोष में किनसे संगलित होता है?",["सहाय कोशिका से","प्रतिव्यासांत कोशिका से","केंद्रीय कोशिका के दो ध्रुवीय केंद्रकों से","बीजांडकाय से"],2,"दूसरा नर युग्मक केंद्रीय कोशिका में स्थित दो ध्रुवीय केंद्रकों से संगलित होता है।"],
+        ["दूसरे नर युग्मक और दो ध्रुवीय केंद्रकों के संलयन को क्या कहते हैं?",["युग्मक संलयन","त्रिसंलयन","द्विखंडन","स्वयुग्मन"],1,"चूँकि इसमें तीन अगुणित केंद्रक सम्मिलित होते हैं, अतः इसे त्रिसंलयन कहते हैं।"],
+        ["त्रिसंलयन के परिणामस्वरूप क्या निर्मित होता है?",["द्विगुणित युग्मनज","त्रिगुणित प्राथमिक भ्रूणपोष केंद्रक (PEN)","अगुणित भ्रूण","बीजावरण"],1,"त्रिसंलयन से त्रिगुणित (3n) प्राथमिक भ्रूणपोष केंद्रक बनता है।"],
+        ["त्रिसंलयन के पश्चात् वृहद् केंद्रीय कोशिका क्या बन जाती है?",["युग्मनज","प्राथमिक भ्रूणपोष कोशिका (PEC)","सहाय कोशिका","अंड कोशिका"],1,"त्रिसंलयन के बाद केंद्रीय कोशिका प्राथमिक भ्रूणपोष कोशिका (PEC) बन जाती है।"],
+        ["एक ही भ्रूणकोष में युग्मक संलयन एवं त्रिसंलयन दोनों का संपन्न होना क्या कहलाता है?",["एकल निषेचन","दोहरा निषेचन (द्वि-निषेचन)","अनिषेकजनन","बहुभ्रूणता"],1,"दोनों संलयनों के एक साथ होने की परिघटना को दोहरा निषेचन कहते हैं।"],
+        ["दोहरा निषेचन किस पादप वर्ग की अनूठी (विशिष्ट) घटना है?",["शैवाल","ब्रायोफाइट्स","अनावृतबीजी","पुष्पी पादप (आवृतबीजी)"],3,"दोहरा निषेचन पुष्पी पादपों (आवृतबीजियों) की एक अनूठी घटना है।"],
+        ["निषेचन के पश्चात् सहाय कोशिकाओं तथा प्रतिव्यासांत कोशिकाओं का क्या होता है?",["वे भ्रूण बनाती हैं","वे अपभ्रष्ट (नष्ट) हो जाती हैं","वे फलभित्ति बनाती हैं","वे बीजपत्र बनाती हैं"],1,"चित्र 1.13 (अ) के अनुसार निषेचन के बाद सहाय एवं प्रतिव्यासांत कोशिकाएँ अपभ्रष्ट हो जाती हैं।"],
+        ["निषेचन के पश्चात् प्राथमिक भ्रूणपोष कोशिका किस रूप में विकसित होती है?",["भ्रूण","भ्रूणपोष","बीजावरण","फल"],1,"प्राथमिक भ्रूणपोष कोशिका बार-बार विभाजित होकर त्रिगुणित भ्रूणपोष ऊतक बनाती है।"],
+        ["निषेचन के पश्चात् युग्मनज किस रूप में विकसित होता है?",["भ्रूणपोष","भ्रूण","फलभित्ति","परिभ्रूणपोष"],1,"द्विगुणित युग्मनज विभाजित होकर भ्रूण के रूप में विकसित होता है।"],
+        ["दोहरे निषेचन में कुल कितने अगुणित केंद्रक भाग लेते हैं?",["दो","तीन","चार","पाँच"],3,"युग्मक संलयन में 2 (1 नर युग्मक + 1 अंड) तथा त्रिसंलयन में 3 (1 नर युग्मक + 2 ध्रुवीय केंद्रक) = कुल 5 केंद्रक।"],
+        ["निषेचन-पश्च घटनाओं में निम्नलिखित में से कौन सम्मिलित है?",["भ्रूणपोष एवं भ्रूण विकास","बीजांड से बीज बनना","अंडाशय से फल बनना","उपरोक्त सभी"],3,"भ्रूणपोष विकास, भ्रूण विकास, बीज तथा फल निर्माण सभी निषेचन-पश्च घटनाएँ हैं।"],
+        // 43-60: भ्रूणपोष (1.4.1)
+        ["आवृतबीजियों में भ्रूणपोष का विकास भ्रूण विकास से पहले क्यों होता है?",["विकासशील भ्रूण को सुनिश्चित पोषण प्रदान करने हेतु","परागण हेतु","बीज सुखाने हेतु","रंग बनाने हेतु"],0,"भ्रूणपोष की कोशिकाएँ खाद्य सामग्री से भरी होती हैं जो विकासशील भ्रूण को पोषण देती हैं।"],
+        ["प्राथमिक भ्रूणपोष केंद्रक के बार-बार मुक्त केंद्रकीय विभाजन से बनने वाला भ्रूणपोष क्या कहलाता है?",["कोशिकीय भ्रूणपोष","मुक्त केंद्रकी भ्रूणपोष","परिभ्रूणपोष","अल्पभ्रूणपोष"],1,"उत्तरोत्तर केंद्रकीय विभाजन से बिना तुरंत भित्ति बने मुक्त केंद्रकी भ्रूणपोष बनता है।"],
+        ["कच्चे नारियल का पानी वास्तव में क्या होता है?",["कोशिकीय भ्रूणपोष","मुक्त केंद्रकी भ्रूणपोष","परिभ्रूणपोष","फलभित्ति"],1,"कच्चे नारियल का पानी हजारों केंद्रकों से बना मुक्त केंद्रकी भ्रूणपोष होता है।"],
+        ["नारियल के अंदर का सफेद गूदा (गिरी) क्या है?",["मुक्त केंद्रकी भ्रूणपोष","कोशिकीय भ्रूणपोष","अध्यावरण","बीजपत्र"],1,"कच्चे नारियल के पानी के चारों ओर स्थित सफेद गूदा (गिरी) कोशिकीय भ्रूणपोष होता है।"],
+        ["किन पादपों में बीज परिपक्व होने से पहले भ्रूणपोष विकासशील भ्रूण द्वारा पूर्णतः उपभोग कर लिया जाता है?",["अरंडी और नारियल","मटर, मूँगफली तथा सेम","गेहूँ और मक्का","काली मिर्च और चुकंदर"],1,"मटर, मूँगफली और सेम में भ्रूण विकास के दौरान संपूर्ण भ्रूणपोष उपभोग कर लिया जाता है।"],
+        ["किन पादपों के परिपक्व बीज में भ्रूणपोष विद्यमान रहता है और अंकुरण के समय काम आता है?",["मटर और सेम","अरंडी और नारियल","मूँगफली और चना","केवल मटर"],1,"अरंडी, नारियल तथा अनाजों (गेहूँ, चावल, मक्का) के परिपक्व बीजों में भ्रूणपोष शेष रहता है।"],
+        ["भ्रूणपोष ऊतक की सूत्रगुणता आवृतबीजियों में सामान्यतः कैसी होती है?",["अगुणित (n)","द्विगुणित (2n)","त्रिगुणित (3n)","चतुर्गुणित (4n)"],2,"त्रिसंलयन से बनने के कारण भ्रूणपोष ऊतक त्रिगुणित (3n) होता है।"],
+        // 50-68: भ्रूण का विकास (1.4.2)
+        ["भ्रूण का विकास भ्रूणकोष के किस सिरे पर होता है?",["निभागीय सिरे पर","बीजांडद्वारी सिरे पर","केंद्र में","बाहरी भित्ति पर"],1,"भ्रूण भ्रूणकोष के बीजांडद्वारी सिरे पर विकसित होता है जहाँ युग्मनज स्थित होता है।"],
+        ["युग्मनज से भ्रूण बनने की प्रारंभिक अवस्थाएँ किनमें समान होती हैं?",["एकबीजपत्री एवं द्विबीजपत्री दोनों में","केवल द्विबीजपत्री में","केवल एकबीजपत्री में","केवल अनावृतबीजी में"],0,"भ्रूणोद्भव की प्रारंभिक अवस्थाएँ एकबीजपत्री और द्विबीजपत्री दोनों में समान होती हैं।"],
+        ["द्विबीजपत्री भ्रूण के विकास के प्रमुख चरणों का सही क्रम क्या है?",["युग्मनज ➔ प्राक्भ्रूण ➔ गोलाकार ➔ हृदयाकार ➔ परिपक्व भ्रूण","युग्मनज ➔ हृदयाकार ➔ गोलाकार ➔ परिपक्व","परिपक्व ➔ गोलाकार ➔ युग्मनज","प्राक्भ्रूण ➔ परिपक्व ➔ गोलाकार"],0,"चित्र 1.13 (ब) के अनुसार युग्मनज से प्राक्भ्रूण, फिर गोलाकार, फिर हृदयाकार और अंततः परिपक्व भ्रूण बनता है।"],
+        ["एक प्रारूपी द्विबीजपत्री भ्रूण में कितने बीजपत्र होते हैं?",["एक","दो","तीन","चार"],1,"प्रारूपी द्विबीजपत्री भ्रूण में एक भ्रूणीय अक्ष तथा दो बीजपत्र होते हैं।"],
+        ["द्विबीजपत्री भ्रूण में बीजपत्र के स्तर से ऊपर का भ्रूणीय अक्ष क्या कहलाता है?",["बीजपत्राधार (हाइपोकोटिल)","बीजपत्रोपरिक (एपिकोटिल)","मूलांकुर","मूलगोप"],1,"बीजपत्र के स्तर से ऊपर का भाग बीजपत्रोपरिक कहलाता है जो प्रांकुर पर समाप्त होता है।"],
+        ["बीजपत्रोपरिक (एपिकोटिल) किस सिरे पर समाप्त होता है?",["मूलांकुर पर","प्रांकुर या स्तंभ सिरे पर","मूलगोप पर","स्कुटेलम पर"],1,"बीजपत्रोपरिक प्रांकुर या स्तंभ शीर्ष पर समाप्त होता है।"],
+        ["बीजपत्रों के स्तर से नीचे स्थित बेलनाकार भाग क्या कहलाता है?",["बीजपत्रोपरिक","बीजपत्राधार (हाइपोकोटिल)","प्रांकुर चोल","अधिकोरक"],1,"बीजपत्र के स्तर से नीचे का भाग बीजपत्राधार कहलाता है जो मूलांकुर पर समाप्त होता है।"],
+        ["मूलांकुर के शीर्ष को ढकने वाला ढक्कन क्या कहलाता है?",["प्रांकुर चोल","मूलगोप (रूट कैप)","बीजावरण","अध्यावरण"],1,"मूलशीर्ष एक ढक्कन द्वारा आवृत होता है जिसे मूलगोप कहते हैं।"],
+        ["एकबीजपत्री (घास परिवार) के भ्रूण में एकल बीजपत्र को क्या कहा जाता है?",["बीजपत्राधार","स्कुटेलम (प्रशल्क)","प्रांकुर","निलंबक"],1,"घास परिवार में एकल बीजपत्र को स्कुटेलम कहते हैं, जो भ्रूणीय अक्ष के पार्श्व में स्थित होता है।"],
+        ["घास के भ्रूण में मूलांकुर तथा मूलगोप को घेरने वाली अविभेदित परत क्या कहलाती है?",["प्रांकुर चोल (कोलियोप्टाइल)","मूलांकुर चोल (कोलियोराइजा)","स्कुटेलम","अधिकोरक"],1,"निचले सिरे पर मूलांकुर व मूलगोप एक अविभेदित आवरण से घिरे होते हैं जिसे मूलांकुर चोल कहते हैं।"],
+        ["घास के भ्रूण में प्ररोह शीर्ष व आद्य पर्णों को घेरने वाली खोखली पर्णीय संरचना क्या कहलाती है?",["मूलांकुर चोल","प्रांकुर चोल (कोलियोप्टाइल)","मूलगोप","बीजावरण"],1,"बीजपत्रोपरिक में प्ररोह शीर्ष व आद्य पर्ण एक खोखली पर्णीय संरचना से घिरे होते हैं जिसे प्रांकुर चोल कहते हैं।"],
+        ["चित्र 1.14 (ब) में घास के भ्रूण में स्कुटेलम के विपरीत दिशा में छोटा अवशेषी उभार क्या कहलाता है?",["अधिकोरक (एपीब्लास्ट)","निलंबक","नाभिका","निभाग"],0,"घास के भ्रूण के अनुप्रस्थ काट (चित्र 1.14 ब) में छोटा पार्श्व उभार अधिकोरक कहलाता है।"],
+        ["चित्र 1.13 (ब) में गोलाकार व हृदयाकार भ्रूण को पोषक ऊतक की ओर धकेलने वाली डंठलनुमा संरचना क्या है?",["निलंबक (सस्पेंसर)","बीजांडवृंत","तंतु","वर्तिका"],0,"भ्रूण विकास में कोशिकाओं की कतारनुमा संरचना निलंबक कहलाती है।"],
+        // 63-88: बीज एवं फल (1.4.3)
+        ["आवृतबीजियों में बीज को प्रायः किस रूप में वर्णित किया जाता है?",["निषेचित अंडाशय","निषेचित बीजांड","अनिषेचित अंड","परिपक्व परागकण"],1,"बीज लैंगिक जनन का अंतिम परिणाम है जिसे निषेचित बीजांड के रूप में वर्णित किया जाता है।"],
+        ["जिन परिपक्व बीजों में अवशिष्ट भ्रूणपोष नहीं होता, उन्हें क्या कहते हैं?",["एल्बुमिनस बीज","गैर-एल्बुमिनस (अभ्रूणपोषी) बीज","परिभ्रूणपोषी बीज","असंगजनित बीज"],1,"गैर-एल्बुमिनस बीजों में भ्रूण विकास के दौरान भ्रूणपोष पूर्णतः उपभोग कर लिया जाता है।"],
+        ["गैर-एल्बुमिनस बीज का सही उदाहरण युग्म कौन-सा है?",["गेहूँ व मक्का","मटर व मूँगफली","अरंडी व बाजरा","नारियल व गेहूँ"],1,"मटर और मूँगफली गैर-एल्बुमिनस (भ्रूणपोष रहित) बीज हैं।"],
+        ["जिन परिपक्व बीजों में भ्रूणपोष का कुछ भाग शेष रह जाता है, उन्हें क्या कहते हैं?",["गैर-एल्बुमिनस बीज","एल्बुमिनस (भ्रूणपोषी) बीज","बीजरहित फल","आभासी फल"],1,"एल्बुमिनस बीजों में भ्रूणपोष शेष रहता है, जैसे गेहूँ, मक्का, बाजरा और अरंडी।"],
+        ["एल्बुमिनस बीजों के उदाहरण कौन-से हैं?",["गेहूँ, मक्का, बाजरा, अरंडी","केवल मटर व सेम","केवल मूँगफली","केवल केला"],0,"गेहूँ, मक्का, बाजरा तथा अरंडी एल्बुमिनस बीजों के प्रमुख उदाहरण हैं।"],
+        ["कुछ बीजों में बीजांडकाय (न्यूसैलस) का अवशिष्ट भाग शेष रह जाता है, उसे क्या कहते हैं?",["भ्रूणपोष","परिभ्रूणपोष (पेरीस्पर्म)","फलभित्ति","बीजपत्र"],1,"अवशिष्ट उपस्थित बीजांडकाय को परिभ्रूणपोष कहते हैं।"],
+        ["परिभ्रूणपोष किन पादपों के बीजों में पाया जाता है?",["मटर और चना","काली मिर्च तथा चुकंदर","गेहूँ और धान","आम और अमरूद"],1,"काली मिर्च तथा चुकंदर के बीजों में बीजांडकाय परिभ्रूणपोष के रूप में शेष रह जाता है।"],
+        ["बीजांड के अध्यावरण निषेचन के बाद किसमें बदल जाते हैं?",["फलभित्ति में","बीजावरण (बीज के सख्त संरक्षात्मक आवरण) में","भ्रूणपोष में","बीजपत्र में"],1,"बीजांड के अध्यावरण बीज के ऊपर कठोर संरक्षात्मक बीजावरण बनाते हैं।"],
+        ["बीजावरण में बीजांडद्वार एक छोटे छिद्र के रूप में क्यों बना रहता है?",["प्रकाश प्रवेश हेतु","अंकुरण के समय ऑक्सीजन एवं जल के प्रवेश को सुगम बनाने हेतु","परागण हेतु","निषेचन हेतु"],1,"बीज अंकुरण के समय बीजांडद्वार छिद्र से जल और ऑक्सीजन का प्रवेश आसानी से होता है।"],
+        ["बीज के परिपक्व होने पर जल की मात्रा घटने से भ्रूण की निष्क्रिय दशा क्या कहलाती है?",["अंकुरण","प्रसुप्ति (डॉर्मेंसी)","असंगजनन","परागण"],1,"जल घटने और चयापचय धीमा पड़ने पर भ्रूण निष्क्रिय दशा में चला जाता है जिसे प्रसुप्ति कहते हैं।"],
+        ["बीज के अंकुरण के लिए कौन-सी अनुकूल परिस्थितियाँ आवश्यक हैं?",["पर्याप्त नमी, ऑक्सीजन तथा उपयुक्त तापमान","केवल अंधकार","केवल कार्बन डाइऑक्साइड","शून्य तापमान"],0,"अनुकूल नमी, आर्द्रता, ऑक्सीजन और उपयुक्त तापमान मिलने पर प्रसुप्त बीज अंकुरित हो जाते हैं।"],
+        ["निषेचन के बाद अंडाशय तथा अंडाशय की दीवार क्रमशः किसमें विकसित होते हैं?",["बीज तथा बीजावरण","फल तथा फलभित्ति","भ्रूण तथा भ्रूणपोष","पुष्पासन तथा बीजपत्र"],1,"अंडाशय फल के रूप में तथा अंडाशय की दीवार फलभित्ति (छिलके) के रूप में विकसित होती है।"],
+        ["अमरूद, आम तथा संतरा किस प्रकार के फल हैं?",["शुष्क फल","गूदेदार (मांसल) फल","आभासी फल","अनिषेकजनित फल"],1,"अमरूद, आम और संतरे गूदेदार फल होते हैं।"],
+        ["मूँगफली तथा सरसों किस प्रकार के फल हैं?",["गूदेदार फल","शुष्क फल","आभासी फल","अनिषेकजनित फल"],1,"मूँगफली और सरसों शुष्क फलों के उदाहरण हैं।"],
+        ["जिन फलों की रचना में अंडाशय के साथ पुष्पासन भी महत्त्वपूर्ण भागीदारी निभाता है, उन्हें क्या कहते हैं?",["वास्तविक फल","आभासी (मिथ्या) फल","अनिषेकजनित फल","शुष्क फल"],1,"जिन फलों के निर्माण में पुष्पासन भाग लेता है, उन्हें आभासी या मिथ्या फल कहते हैं।"],
+        ["एनसीईआरटी के अनुसार आभासी फलों के उदाहरण कौन-से हैं?",["आम, संतरा, अमरूद","सेब, स्ट्राबेरी, अखरोट","केला, अंगूर, पपीता","मटर, सरसों, मूँगफली"],1,"सेब, स्ट्राबेरी (रसभरी) तथा अखरोट (काजू) आभासी फल हैं जिनमें पुष्पासन फल रचना में भाग लेता है।"],
+        ["केवल अंडाशय से विकसित होने वाले फल क्या कहलाते हैं?",["आभासी फल","यथार्थ या वास्तविक फल","अनिषेकजनित फल","मिथ्या फल"],1,"अधिकतर फल केवल अंडाशय से बनते हैं और इन्हें यथार्थ या वास्तविक फल कहते हैं।"],
+        ["बिना निषेचन के विकसित होने वाले फलों को क्या कहते हैं?",["वास्तविक फल","अनिषेकजनित फल (पार्थेनोकार्पिक)","आभासी फल","बहुभ्रूण फल"],1,"बिना निषेचन के बनने वाले फल अनिषेकजनित फल कहलाते हैं और ये सामान्यतः बीजरहित होते हैं।"],
+        ["अनिषेकजनित फल का एनसीईआरटी में दिया गया उदाहरण क्या है?",["सेब","आम","केला","स्ट्राबेरी"],2,"केला अनिषेकजनित (बीजरहित) फल का प्रमुख उदाहरण है।"],
+        ["अनिषेकफलन को कृत्रिम रूप से किसके प्रयोग द्वारा प्रेरित किया जा सकता है?",["वृद्धि हार्मोन्स के प्रयोग से","कीटनाशक से","लवण से","उच्च ताप से"],0,"वृद्धि हार्मोन्स के प्रयोग से अनिषेकफलन प्रेरित किया जा सकता है और ऐसे फल बीजरहित होते हैं।"],
+        ["बीज के भंडारण हेतु कौन-सी दो प्रक्रियाएँ अत्यंत महत्त्वपूर्ण हैं?",["निर्जलीकरण एवं प्रसुप्ति","अंकुरण एवं निषेचन","परागण एवं स्फुटन","प्रकाश संश्लेषण एवं श्वसन"],0,"परिपक्व बीज का निर्जलीकरण और प्रसुप्ति उसके दीर्घकालिक भंडारण व कृषि हेतु आवश्यक है।"],
+        ["आर्कटिक टुंड्रा से खनित किस प्राचीन बीज के 10,000 वर्ष की प्रसुप्ति के बाद अंकुरित होने का रिकॉर्ड है?",["खजूर (फोयेनिक्स)","ल्यूपाइन (ल्युपिनस आर्कटिकस)","गेहूँ","आर्किड"],1,"ल्युपिनस आर्कटिकस का बीज लगभग 10,000 वर्ष की प्रसुप्ति के बाद अंकुरित एवं पुष्पित हुआ था।"],
+        ["मृत सागर के पास किंग हैराल्ड के महल की खुदाई से प्राप्त 2,000 वर्ष पुराना जीवनक्षम बीज किसका था?",["ल्यूपाइन","खजूर (फोयेनिक्स डैक्टाइलीफेरा)","आम","अंजीर"],1,"2,000 वर्ष पुराना जीवनक्षम बीज खजूर (फोयेनिक्स डैक्टाइलीफेरा) का था।"],
+        ["निम्नलिखित में से किन पादपों के प्रत्येक फल में हजारों लघु बीज पाए जाते हैं?",["आर्किड, ओरोबैंकी तथा स्ट्राइगा","आम व गेहूँ","धान व नारियल","मटर व चना"],0,"आर्किड तथा परजीवी पादप ओरोबैंकी व स्ट्राइगा के फलों में अत्यंत भारी संख्या में लघु बीज होते हैं।"],
+        ["किस वृक्ष के एक अत्यंत सूक्ष्म बीज से विशाल पादप तैयार होता है और वह लाखों बीज पैदा करता है?",["फाइकस (अंजीर)","गेहूँ","मटर","सरसों"],0,"फाइकस (अंजीर) के छोटे से बीज से विशाल वृक्ष बनता है जो लाखों बीज पैदा करता है।"],
+        ["स्ट्राबेरी के आभासी फल में पुष्पासन की सतह पर लगे छोटे वास्तविक फल चित्र 1.15 (ब) में क्या कहलाते हैं?",["ऐकीन","अंडबीज","स्कुटेलम","प्रांकुर"],0,"चित्र 1.15 (ब) में स्ट्राबेरी के मांसल पुष्पासन पर ऐकीन दर्शाए गए हैं।"],
+        // 89-100: असंगजनन एवं बहुभ्रूणता (1.5)
+        ["बिना निषेचन के ही बीज पैदा करने की प्रक्रिया क्या कहलाती है?",["अनिषेकफलन","असंगजनन (एपोमिक्सिस)","द्वि-निषेचन","संकरीकरण"],1,"कुछ पुष्पी पादपों में बिना निषेचन के बीज बनने की प्रक्रिया को असंगजनन कहते हैं।"],
+        ["असंगजनन मुख्य रूप से किन पादप कुलों में देखा जाता है?",["एस्टेरेसी (एस्ट्रेर्सिया) तथा घासों में","केवल सेब में","केवल पपीते में","केवल मटर में"],0,"एस्टेरेसी तथा घासों ने बिना निषेचन के बीज निर्माण (असंगजनन) की प्रक्रिया विकसित की है।"],
+        ["असंगजनन वास्तव में किस प्रकार का प्रजनन है?",["अलैंगिक प्रजनन जो लैंगिक प्रजनन का अनुहारक है","पूर्णतः लैंगिक प्रजनन","केवल कायिक प्रवर्धन","परनिषेचन"],0,"असंगजनन एक प्रकार का अलैंगिक प्रजनन है जो लैंगिक प्रजनन की नकल (अनुहारक) करता है।"],
+        ["कुछ असंगजनित प्रजातियों में द्विगुणित अंडकोशिका कैसे बनती है?",["अर्धसूत्री विभाजन द्वारा","बिना अर्धसूत्री विभाजन के","त्रिसंलयन द्वारा","परागण द्वारा"],1,"बिना अर्धसूत्री विभाजन के बनी द्विगुणित अंडकोशिका बिना निषेचन के ही भ्रूण में विकसित हो जाती है।"],
+        ["एक बीज में एक से अधिक भ्रूण की उपस्थिति को क्या कहते हैं?",["असंगजनन","बहुभ्रूणता (पॉलीएम्ब्रियोनी)","अनिषेकफलन","प्रसुप्ति"],1,"एक ही बीज में अनेक भ्रूणों की उपस्थिति बहुभ्रूणता कहलाती है।"],
+        ["बहुभ्रूणता के प्रमुख उदाहरण कौन-से पादप हैं?",["नींबू वंश (सिट्रस) तथा आम","गेहूँ तथा धान","मटर तथा सेम","पपीता तथा तरबूज"],0,"नींबू वंश (संतरा आदि) तथा आम की अनेक किस्मों में बहुभ्रूणता पाई जाती है।"],
+        ["नींबू वंश (सिट्रस) व आम में अतिरिक्त भ्रूण किसकी कोशिकाओं के विभाजन से बनते हैं?",["बीजांडकाय की कोशिकाओं से","परागकण से","प्रतिव्यासांत कोशिकाओं से","फलभित्ति से"],0,"भ्रूणकोष के आसपास की बीजांडकायिक कोशिकाएँ विभाजित होकर भ्रूणकोष में प्रविष्ट हो भ्रूण बनाती हैं।"],
+        ["असंगजनन द्वारा उत्पन्न भ्रूण आनुवंशिक रूप से कैसे होते हैं?",["मातृ पादप के क्लोन (एकपूर्वजक)","पूर्णतः भिन्न","अगुणित","त्रिगुणित"],0,"बिना अर्धसूत्री विभाजन व निषेचन के बनने के कारण असंगजनित भ्रूण मातृ पादप के क्लोन होते हैं।"],
+        ["संकर फसलों के बीजों की एक प्रमुख व्यावहारिक समस्या क्या है?",["वे अंकुरित नहीं होते","किसानों को हर साल नए संकर बीज खरीदने पड़ते हैं क्योंकि संतति में लक्षण पृथक्कृत हो जाते हैं","उनमें पोषण नहीं होता","वे पानी में नहीं उगते"],1,"संकर फसल के बीजों को अगली बार बोने पर संतति में लक्षण पृथक्कृत हो जाते हैं और संकर गुण नष्ट हो जाते हैं।"],
+        ["यदि संकर किस्मों में असंगजनित जीन स्थानांतरित कर दिए जाएँ, तो किसानों को क्या लाभ होगा?",["संकर संतति में लक्षणों का पृथक्करण नहीं होगा और किसान हर वर्ष वही बीज बो सकेंगे","फसल बिना पानी के उगेगी","बीज नहीं बनेंगे","फल खट्टे हो जाएँगे"],0,"असंगजनन से संकर गुण पीढ़ी-दर-पीढ़ी सुरक्षित रहेंगे और किसानों को प्रतिवर्ष महँगे संकर बीज नहीं खरीदने पड़ेंगे।"],
+        ["ओरोबैंकी तथा स्ट्राइगा किस प्रकार के पादप हैं?",["जलीय पादप","परजीवी पादप","कीटभक्षी पादप","मरुद्भिद्"],1,"ओरोबैंकी तथा स्ट्राइगा परजीवी प्रजातियाँ हैं जिनके फलों में अत्यधिक संख्या में सूक्ष्म बीज होते हैं।"],
+        ["लेवल 3 का अंतिम प्रश्न: संकर बीज उद्योग में असंगजनन पर विश्वभर में शोध क्यों चल रहा है?",["असंगजनित जीनों को संकर किस्मों में स्थानांतरित करने हेतु","परागण रोकने हेतु","एलर्जी बढ़ाने हेतु","बीजों को नष्ट करने हेतु"],0,"वैज्ञानिक असंगजनन की आनुवंशिकता समझकर उसे संकर फसलों में स्थानांतरित करने का प्रयास कर रहे हैं।"]
+      ],
+
+      /* ======================== लेवल 4 (100 प्रश्न — बोर्ड एवं NEET मास्टर) ======================== */
+      4: [
+        // 1-25: सूत्रगुणता (Ploidy: n, 2n, 3n) आधारित प्रश्न
+        ["बीजांडकाय की कोशिकाओं, गुरुबीजाणु मातृकोशिका, क्रियाशील गुरुबीजाणु तथा मादा युग्मकोद्भिद् की सूत्रगुणता क्रमशः क्या होगी?",["2n, 2n, n, n","n, 2n, n, 2n","2n, n, n, 2n","3n, 2n, n, n"],0,"बीजांडकाय (2n) व MMC (2n) द्विगुणित हैं; अर्धसूत्री विभाजन के बाद क्रियाशील गुरुबीजाणु (n) व भ्रूणकोष (n) अगुणित होते हैं।"],
+        ["परागकण की कायिक कोशिका, जनन कोशिका तथा नर युग्मक की सूत्रगुणता क्रमशः क्या होती है?",["2n, n, n","n, n, n","2n, 2n, n","n, 2n, n"],1,"लघुबीजाणु (n) से समसूत्री विभाजन द्वारा बनी कायिक कोशिका, जनन कोशिका और नर युग्मक तीनों अगुणित (n) होते हैं।"],
+        ["निम्नलिखित में से किस संरचना की सूत्रगुणता त्रिगुणित (3n) होती है?",["युग्मनज","प्राथमिक भ्रूणपोष केंद्रक (PEN)","परिभ्रूणपोष","स्कुटेलम"],1,"त्रिसंलयन (n + n + n) से निर्मित प्राथमिक भ्रूणपोष केंद्रक त्रिगुणित (3n) होता है।"],
+        ["काली मिर्च के बीज में पाए जाने वाले परिभ्रूणपोष की सूत्रगुणता क्या होती है?",["n","2n","3n","4n"],1,"परिभ्रूणपोष अवशिष्ट बीजांडकाय है, जो मातृ बीजाणुद्भिद् ऊतक होने से द्विगुणित (2n) होता है।"],
+        ["मक्का के बीज में स्कुटेलम तथा भ्रूणपोष की सूत्रगुणता क्रमशः क्या होती है?",["2n तथा 3n","n तथा 3n","3n तथा 2n","2n तथा 2n"],0,"स्कुटेलम भ्रूण का बीजपत्र (2n) है जबकि भ्रूणपोष त्रिगुणित (3n) होता है।"],
+        ["एक परिपक्व भ्रूणकोष में सहाय कोशिका, अंड कोशिका तथा प्रतिव्यासांत कोशिका की सूत्रगुणता क्या होती है?",["सभी 2n","सभी n","n, 2n, n","सभी 3n"],1,"भ्रूणकोष की सभी कोशिकाएँ अगुणित गुरुबीजाणु के समसूत्री विभाजन से बनी हैं, अतः ये अगुणित (n) होती हैं।"],
+        ["यदि किसी आवृतबीजी पादप की पत्ती की कोशिका में 2n = 24 गुणसूत्र हैं, तो उसके भ्रूणपोष में कितने गुणसूत्र होंगे?",["12","24","36","48"],2,"2n = 24 ➔ n = 12; अतः त्रिगुणित भ्रूणपोष (3n) में 3 × 12 = 36 गुणसूत्र होंगे।"],
+        ["यदि किसी पादप के परागकण में 14 गुणसूत्र हैं, तो उसके बीजांडकाय तथा भ्रूणपोष में क्रमशः कितने गुणसूत्र होंगे?",["28 तथा 42","14 तथा 28","28 तथा 28","7 तथा 21"],0,"परागकण (n) = 14 ➔ बीजांडकाय (2n) = 28 तथा भ्रूणपोष (3n) = 42 गुणसूत्र।"],
+        ["यदि किसी द्विबीजपत्री पादप के भ्रूणपोष में 24 गुणसूत्र हैं, तो उसकी मूल (जड़) कोशिका में कितने गुणसूत्र होंगे?",["8","16","24","32"],1,"भ्रूणपोष 3n = 24 ➔ n = 8; अतः जड़ की कोशिका (2n) = 16 गुणसूत्र।"],
+        ["यदि नर पादप चतुर्गुणित (4n) तथा मादा पादप द्विगुणित (2n) हो, तो संकरण से बने भ्रूणपोष की सूत्रगुणता क्या होगी?",["3n","4n","5n","6n"],1,"नर युग्मक = 2n, मादा के दो ध्रुवीय केंद्रक = n + n = 2n; कुल PEN = 2n + n + n = 4n।"],
+        ["यदि मादा पादप चतुर्गुणित (4n) तथा नर पादप द्विगुणित (2n) हो, तो संकरण से बने भ्रूणपोष की सूत्रगुणता क्या होगी?",["3n","4n","5n","6n"],2,"मादा के दो ध्रुवीय केंद्रक = 2n + 2n = 4n तथा नर युग्मक = n; कुल PEN = 4n + n = 5n।"],
+        ["उपरोक्त संकरण (मादा 4n × नर 2n) में बनने वाले युग्मनज (भ्रूण) की सूत्रगुणता क्या होगी?",["2n","3n","4n","5n"],1,"मादा अंड (2n) + नर युग्मक (n) = 3n युग्मनज बनेगा।"],
+        ["सिट्रस (संतरा) में बीजांडकाय की कोशिकाओं से बने अतिरिक्त भ्रूणों की सूत्रगुणता क्या होती है?",["अगुणित (n)","द्विगुणित (2n)","त्रिगुणित (3n)","पञ्चगुणित (5n)"],1,"बीजांडकाय की कोशिकाएँ द्विगुणित (2n) होती हैं, अतः उनसे बने अपस्थानिक भ्रूण भी 2n होते हैं।"],
+        ["निम्नलिखित में से किस समूह की सभी संरचनाएँ अगुणित (n) हैं?",["परागकण, अंड कोशिका, प्रतिव्यासांत, सहाय कोशिका","बीजांडकाय, युग्मनज, अध्यावरण, टेपीटम","भ्रूणपोष, अंड, लघुबीजाणु, PMC","स्कुटेलम, प्रांकुर, परागकण, MMC"],0,"परागकण, अंड, प्रतिव्यासांत और सहाय कोशिकाएँ सभी युग्मकोद्भिद् संरचनाएँ (n) हैं।"],
+        ["निम्नलिखित में से किस समूह की सभी संरचनाएँ द्विगुणित (2n) हैं?",["बीजाणुजन ऊतक, PMC, MMC, बीजांडकाय","परागकण, ध्रुवीय केंद्रक, युग्मनज, अंड","भ्रूणपोष, परिभ्रूणपोष, युग्मनज, सहाय कोशिका","लघुबीजाणु, गुरुबीजाणु, तंतुरूप समुच्चय, नर युग्मक"],0,"बीजाणुजन ऊतक, PMC, MMC तथा बीजांडकाय सभी बीजाणुद्भिद् ऊतक (2n) हैं।"],
+        ["द्वितीयक केंद्रक (दो ध्रुवीय केंद्रकों के संलयन के बाद) की सूत्रगुणता क्या होती है?",["n","2n","3n","4n"],1,"दो अगुणित ध्रुवीय केंद्रकों (n + n) के संलयन से द्विगुणित (2n) द्वितीयक केंद्रक बनता है।"],
+        ["लघुबीजाणुधानी की बाह्यत्वचा, अंतस्थीसियम तथा मध्यपर्त की कोशिकाएँ कैसी होती हैं?",["अगुणित (n)","द्विगुणित (2n)","त्रिगुणित (3n)","केंद्रक रहित"],1,"परागकोश की ये भित्ति परतें बीजाणुद्भिद् का भाग होने से द्विगुणित (2n) होती हैं।"],
+        ["एक आवृतबीजी के प्रांकुरचोल, मूलांकुरचोल और बीजावरण की सूत्रगुणता क्या होगी?",["सभी n","सभी 2n","सभी 3n","n, 2n, 3n"],1,"प्रांकुरचोल व मूलांकुरचोल भ्रूण (2n) के भाग हैं और बीजावरण अध्यावरण (2n) से बनता है।"],
+        ["यदि किसी पादप के बीजांडकाय में 20 गुणसूत्र हैं, तो उसकी सहाय कोशिका में कितने गुणसूत्र होंगे?",["5","10","20","30"],1,"बीजांडकाय 2n = 20 ➔ सहाय कोशिका (n) = 10 गुणसूत्र।"],
+        ["नारियल के सफेद गूदे तथा नारियल के पानी की सूत्रगुणता क्रमशः क्या होती है?",["3n तथा 3n","2n तथा 3n","3n तथा 2n","n तथा 3n"],0,"नारियल का पानी (मुक्त केंद्रकी भ्रूणपोष) और सफेद गूदा (कोशिकीय भ्रूणपोष) दोनों ही त्रिगुणित (3n) होते हैं।"],
+        ["असंगजनन में बिना अर्धसूत्री विभाजन के बनी अंडकोशिका की सूत्रगुणता क्या होती है?",["n","2n","3n","4n"],1,"अर्धसूत्री विभाजन न होने से अंडकोशिका द्विगुणित (2n) रहती है और बिना निषेचन के भ्रूण बनाती है।"],
+        ["परागनलिका में उपस्थित कायिक केंद्रक तथा दोनों नर युग्मकों की सूत्रगुणता क्या होती है?",["n, n, n","2n, n, n","n, 2n, 2n","3n, n, n"],0,"कायिक केंद्रक और दोनों नर युग्मक तीनों अगुणित (n) होते हैं।"],
+        ["सेब के खाने योग्य मांसल भाग (पुष्पासन) की सूत्रगुणता क्या होती है?",["n","2n","3n","4n"],1,"पुष्पासन मातृ पादप का कायिक पुष्पीय भाग है, अतः द्विगुणित (2n) होता है।"],
+        ["निम्नलिखित में से किसकी कोशिकाएँ प्रायः बहुकेंद्रकीय एवं बहुगुणित (पॉलीप्लॉइड) हो जाती हैं?",["टेपीटम","बाह्यत्वचा","अंड कोशिका","लघुबीजाणु"],0,"टेपीटम की कोशिकाओं में मुक्त केंद्रकीय विभाजन के कारण एक से अधिक केंद्रक होते हैं।"],
+        ["फलभित्ति (पेरिकार्प) की सूत्रगुणता क्या होती है?",["n","2n","3n","4n"],1,"फलभित्ति अंडाशय की दीवार से विकसित होती है, अतः द्विगुणित (2n) होती है।"],
+        // 26-45: संख्यात्मक गणना (Numerical Problems)
+        ["100 परागकणों के निर्माण के लिए कितनी पराग मातृकोशिकाओं (PMC) में अर्धसूत्री विभाजन आवश्यक है?",["25","50","100","400"],0,"1 PMC के 1 अर्धसूत्री विभाजन से 4 परागकण बनते हैं; अतः 100 परागकणों के लिए 100 / 4 = 25 अर्धसूत्री विभाजन।"],
+        ["100 अंड कोशिकाओं (क्रियाशील गुरुबीजाणुओं) के निर्माण हेतु कितने अर्धसूत्री विभाजन आवश्यक हैं?",["25","50","100","400"],2,"1 MMC के अर्धसूत्री विभाजन से 4 गुरुबीजाणु बनते हैं पर 3 नष्ट हो जाते हैं और केवल 1 क्रियाशील बचता है; अतः 100 विभाजन।"],
+        ["एक आवृतबीजी पादप में 100 बीज बनाने के लिए न्यूनतम कितने अर्धसूत्री विभाजन आवश्यक होंगे?",["100","125","200","400"],1,"100 परागकणों हेतु 25 अर्धसूत्री विभाजन + 100 अंड हेतु 100 अर्धसूत्री विभाजन = कुल 125 अर्धसूत्री विभाजन।"],
+        ["मक्का के एक भुट्टे में 200 दाने (बीज) बनाने के लिए कुल कितने अर्धसूत्री विभाजन की आवश्यकता होगी?",["200","250","300","400"],1,"200 परागकण हेतु 200/4 = 50 तथा 200 अंड हेतु 200; कुल 50 + 200 = 250 अर्धसूत्री विभाजन।"],
+        ["यदि एक द्विपालित परागकोश की प्रत्येक लघुबीजाणुधानी में 20 पराग मातृकोशिकाएँ हैं, तो पूरे परागकोश में कितने परागकण बनेंगे?",["80","160","320","640"],2,"कुल लघुबीजाणुधानी = 4; कुल PMC = 4 × 20 = 80; प्रत्येक PMC से 4 परागकण ➔ 80 × 4 = 320 परागकण।"],
+        ["400 परागकणों से कुल कितने नर युग्मक निर्मित होंगे?",["200","400","800","1600"],2,"प्रत्येक परागकण में जनन कोशिका विभाजित होकर 2 नर युग्मक बनाती है; अतः 400 × 2 = 800 नर युग्मक।"],
+        ["100 पराग मातृकोशिकाओं से पूर्ण परिपक्वता पर कुल कितने नर युग्मक प्राप्त होंगे?",["100","200","400","800"],3,"100 PMC ➔ 400 परागकण ➔ 400 × 2 = 800 नर युग्मक।"],
+        ["1 पराग मातृकोशिका से 4 परिपक्व 3-कोशीय परागकण बनने में कुल कितने समसूत्री विभाजन होते हैं?",["2","4","8","12"],2,"प्रत्येक परागकण में 2 समसूत्री विभाजन (पहला कायिक+जनन, दूसरा जनन से 2 नर युग्मक); अतः 4 × 2 = 8 समसूत्री विभाजन।"],
+        ["एक क्रियाशील गुरुबीजाणु से परिपक्व 8-केंद्रकीय भ्रूणकोष बनने में कुल कितने समसूत्री विभाजन (केंद्रकीय) चरण होते हैं?",["2","3","7","8"],1,"3 क्रमिक समसूत्री विभाजन चक्रों (1➔2, 2➔4, 4➔8) द्वारा 8 केंद्रक बनते हैं।"],
+        ["यदि 50 बीजों का निर्माण होना है, तो दोहरे निषेचन में कुल कितने नर युग्मक भाग लेंगे?",["50","100","150","200"],1,"प्रत्येक बीजांड में दोहरे निषेचन हेतु 2 नर युग्मक लगते हैं; अतः 50 बीजों के लिए 50 × 2 = 100 नर युग्मक।"],
+        ["40 बीजों के निर्माण में कुल कितनी परागनलिकाओं को बीजांडों में प्रवेश करना होगा?",["20","40","80","160"],1,"प्रत्येक बीजांड के निषेचन के लिए एक परागनलिका आवश्यक होती है; अतः 40 परागनलिकाएँ।"],
+        ["64 लघुबीजाणु (परागकण) बनाने हेतु कितनी पराग मातृकोशिकाओं की आवश्यकता होगी?",["8","16","32","64"],1,"64 / 4 = 16 पराग मातृकोशिकाओं की आवश्यकता होगी।"],
+        ["एक पुष्प में 10 पुंकेसर हैं और प्रत्येक लघुबीजाणुधानी में 10 PMC हैं। इस पुष्प में कुल कितने परागकण बनेंगे?",["400","800","1600","4000"],2,"10 पुंकेसर × 4 लघुबीजाणुधानी = 40 धानियाँ; 40 × 10 PMC = 400 PMC; 400 × 4 = 1600 परागकण।"],
+        ["एक परिपक्व भ्रूणकोष में कुल कोशिकाओं और केंद्रकों का अनुपात कितना होता है?",["7 : 8","8 : 7","1 : 2","3 : 4"],0,"परिपक्व आवृतबीजी भ्रूणकोष 7-कोशिकीय तथा 8-केंद्रकीय होता है, अतः अनुपात 7 : 8 है।"],
+        ["400 बीजों के निर्माण हेतु न्यूनतम कितने अर्धसूत्री विभाजन होंगे?",["400","500","600","800"],1,"400 अंड हेतु 400 + 400 परागकण हेतु 100 = कुल 500 अर्धसूत्री विभाजन।"],
+        ["एक अंडाशय में 15 बीजांड हैं। सभी बीजांडों के पूर्ण दोहरे निषेचन के बाद कितने युग्मनज और कितने PEN बनेंगे?",["15 युग्मनज व 15 PEN","15 युग्मनज व 30 PEN","30 युग्मनज व 15 PEN","7 युग्मनज व 8 PEN"],0,"प्रत्येक बीजांड में 1 युग्मनज और 1 प्राथमिक भ्रूणपोष केंद्रक (PEN) बनता है।"],
+        ["यदि 100 आवृतबीजी पादप प्रजातियों का परीक्षण किया जाए, तो लगभग कितनी प्रजातियों में परागकण 2-कोशीय अवस्था में झड़ेंगे?",["20 से कम","40 से कम","60 से अधिक","केवल 10"],2,"एनसीईआरटी के अनुसार 60 प्रतिशत से अधिक आवृतबीजी पादपों में परागकण 2-कोशीय अवस्था में झड़ते हैं।"],
+        ["ल्युपिनस आर्कटिकस तथा फोयेनिक्स डैक्टाइलीफेरा के बीजों की ज्ञात प्रसुप्ति अवधि का अनुपात लगभग कितना है?",["2 : 1","5 : 1","10 : 1","1 : 5"],1,"ल्यूपाइन = 10,000 वर्ष तथा खजूर = 2,000 वर्ष; अनुपात 10,000 : 2,000 = 5 : 1।"],
+        ["दोहरे निषेचन के समय एक भ्रूणकोष में कितने संलयन घटित होते हैं और कुल कितने केंद्रक संलग्न होते हैं?",["2 संलयन, 5 केंद्रक","2 संलयन, 4 केंद्रक","3 संलयन, 6 केंद्रक","1 संलयन, 2 केंद्रक"],0,"1 युग्मक संलयन (2 केंद्रक) + 1 त्रिसंलयन (3 केंद्रक) = कुल 2 संलयन व 5 केंद्रक।"],
+        ["एक 100% अनुन्मील्य पुष्प में पर-परागण की संभावना कितने प्रतिशत होती है?",["0%","25%","50%","100%"],0,"अनुन्मील्य पुष्प कभी नहीं खुलते, इसलिए उनमें पर-परागण की संभावना शून्य (0%) होती है।"],
+        // 46-65: सही क्रम एवं चित्र (1.1 से 1.15) आधारित प्रश्न
+        ["अभ्यास प्रश्न 3: निम्नलिखित का सही विकासीय क्रम क्या है?",["बीजाणुजन ऊतक ➔ पराग मातृकोशिका ➔ लघुबीजाणु चतुष्क ➔ परागकण ➔ नर युग्मक","परागकण ➔ बीजाणुजन ऊतक ➔ PMC ➔ चतुष्क ➔ नर युग्मक","PMC ➔ बीजाणुजन ऊतक ➔ परागकण ➔ चतुष्क ➔ नर युग्मक","लघुबीजाणु चतुष्क ➔ PMC ➔ बीजाणुजन ऊतक ➔ नर युग्मक ➔ परागकण"],0,"बीजाणुजन ऊतक की कोशिकाएँ PMC बनती हैं ➔ अर्धसूत्री विभाजन से लघुबीजाणु चतुष्क ➔ परागकण ➔ नर युग्मक।"],
+        ["लघुबीजाणुधानी की भित्ति परतों का बाहर से अंदर की ओर सही क्रम क्या है?",["बाह्यत्वचा ➔ अंतस्थीसियम ➔ मध्यपर्त ➔ टेपीटम","टेपीटम ➔ मध्यपर्त ➔ अंतस्थीसियम ➔ बाह्यत्वचा","बाह्यत्वचा ➔ मध्यपर्त ➔ अंतस्थीसियम ➔ टेपीटम","अंतस्थीसियम ➔ बाह्यत्वचा ➔ टेपीटम ➔ मध्यपर्त"],0,"चित्र 1.3 के अनुसार बाहर से भीतर क्रम: बाह्यत्वचा ➔ अंतस्थीसियम ➔ मध्यपर्त ➔ टेपीटम है।"],
+        ["लघुबीजाणुधानी की भित्ति परतों का अंदर से बाहर की ओर सही क्रम क्या है?",["टेपीटम ➔ मध्यपर्त ➔ अंतस्थीसियम ➔ बाह्यत्वचा","बाह्यत्वचा ➔ अंतस्थीसियम ➔ मध्यपर्त ➔ टेपीटम","मध्यपर्त ➔ टेपीटम ➔ बाह्यत्वचा ➔ अंतस्थीसियम","टेपीटम ➔ अंतस्थीसियम ➔ मध्यपर्त ➔ बाह्यत्वचा"],0,"सबसे भीतरी परत टेपीटम से बाहर की ओर जाने पर टेपीटम ➔ मध्यपर्त ➔ अंतस्थीसियम ➔ बाह्यत्वचा मिलती है।"],
+        ["परागनलिका के भ्रूणकोष तक पहुँचने का सही मार्ग क्रम क्या है?",["वर्तिकाग्र ➔ वर्तिका ➔ अंडाशय ➔ बीजांडद्वार ➔ तंतुरूप समुच्चय ➔ सहाय कोशिका","वर्तिका ➔ वर्तिकाग्र ➔ निभाग ➔ अंड कोशिका","अंडाशय ➔ वर्तिका ➔ वर्तिकाग्र ➔ बीजांडद्वार","वर्तिकाग्र ➔ बीजांडवृंत ➔ प्रतिव्यासांत ➔ सहाय कोशिका"],0,"परागनलिका वर्तिकाग्र से वर्तिका, फिर अंडाशय, फिर बीजांडद्वार और तंतुरूप समुच्चय द्वारा सहाय कोशिका में प्रवेश करती है।"],
+        ["द्विलिंगी पुष्प में कृत्रिम संकरीकरण के चरणों का सही क्रम क्या है?",["विपुंसन ➔ बैगिंग ➔ कृत्रिम परागण ➔ पुनः बैगिंग","बैगिंग ➔ विपुंसन ➔ पुनः बैगिंग ➔ परागण","परागण ➔ विपुंसन ➔ बैगिंग ➔ फल तोड़ना","पुनः बैगिंग ➔ परागण ➔ विपुंसन ➔ बैगिंग"],0,"पहले कलिका से परागकोश हटाते हैं (विपुंसन), फिर बैगिंग, फिर वर्तिकाग्र सुग्राह्य होने पर परागण और पुनः बैगिंग।"],
+        ["चित्र 1.8 (स) में परिपक्व भ्रूणकोष के बीजांडद्वारी सिरे से निभागीय सिरे की ओर कोशिकाओं का क्रम क्या है?",["अंड उपकरण ➔ केंद्रीय कोशिका ➔ प्रतिव्यासांत कोशिकाएँ","प्रतिव्यासांत ➔ अंड उपकरण ➔ केंद्रीय कोशिका","केंद्रीय कोशिका ➔ प्रतिव्यासांत ➔ अंड उपकरण","सहाय कोशिका ➔ प्रतिव्यासांत ➔ अंड कोशिका"],0,"बीजांडद्वारी सिरे पर अंड उपकरण, मध्य में वृहद् केंद्रीय कोशिका तथा निभागीय सिरे पर प्रतिव्यासांत कोशिकाएँ होती हैं।"],
+        ["चित्र 1.7 (द) में प्रतीप बीजांड में बीजांडद्वार किसके सबसे निकट स्थित होता है?",["निभाग के","बीजांडवृंत एवं नाभिका के","प्रतिव्यासांत के","बाह्य दल के"],1,"प्रतीप (उल्टे) बीजांड में बीजांडद्वार मुड़कर बीजांडवृंत व नाभिका के समीप आ जाता है।"],
+        ["चित्र 1.14 (अ) द्विबीजपत्री भ्रूण में ऊपर से नीचे की ओर भागों का क्रम क्या दिखाया गया है?",["प्रांकुर ➔ बीजपत्र ➔ बीजपत्राधार ➔ मूलांकुर ➔ मूलगोप","मूलगोप ➔ प्रांकुर ➔ बीजपत्र ➔ मूलांकुर","बीजपत्राधार ➔ प्रांकुर ➔ मूलगोप ➔ बीजपत्र","मूलांकुर ➔ बीजपत्र ➔ प्रांकुर ➔ मूलगोप"],0,"चित्र 1.14 (अ) में शीर्ष पर प्रांकुर, दो बीजपत्र, नीचे बीजपत्राधार, मूलांकुर तथा सबसे नीचे मूलगोप है।"],
+        ["चित्र 1.14 (ब) घास के भ्रूण में ऊपर से नीचे प्रमुख भागों का क्रम क्या है?",["स्कुटेलम ➔ प्रांकुर चोल ➔ प्ररोह शीर्ष ➔ अधिकोरक ➔ मूलांकुर ➔ मूलगोप ➔ मूलांकुर चोल","मूलांकुर चोल ➔ स्कुटेलम ➔ प्रांकुर चोल","प्ररोह शीर्ष ➔ मूलगोप ➔ स्कुटेलम","अधिकोरक ➔ प्रांकुर चोल ➔ स्कुटेलम"],0,"चित्र 1.14 (ब) में सबसे ऊपर पार्श्व स्कुटेलम, फिर प्रांकुर चोल व प्ररोह शीर्ष, मध्य में अधिकोरक और नीचे मूलांकुर, मूलगोप व मूलांकुर चोल हैं।"],
+        ["चित्र 1.15 (ब) में सेब के अनुप्रस्थ काट में सबसे बाहरी खाने योग्य भाग क्या नामांकित है?",["मध्य फलभित्ति","पुष्पासन","अंतः फलभित्ति","बीजावरण"],1,"सेब के चित्र 1.15 (ब) में बाहरी मांसल खाने योग्य भाग पुष्पासन है, जबकि भीतर अंतः व मध्य फलभित्ति व बीज (अंडबीज) हैं।"],
+        ["चित्र 1.12 (द) में परागनलिका के प्रवेश के समय उसके अग्रभाग में कौन-से केंद्रक दिखते हैं?",["कायिक केंद्रक एवं नर युग्मक","ध्रुवीय केंद्रक","प्रतिव्यासांत केंद्रक","अंड केंद्रक"],0,"चित्र 1.12 (द) में परागनलिका में कायिक केंद्रक और नर युग्मक तंतुरूप उपकरण से होते हुए सहाय कोशिका में प्रवेश करते दिखते हैं।"],
+        ["निषेचन-पूर्व से निषेचन-पश्च तक घटनाओं का सही क्रम क्या है?",["युग्मकजनन ➔ परागण ➔ दोहरा निषेचन ➔ भ्रूणपोष विकास ➔ भ्रूण विकास","परागण ➔ युग्मकजनन ➔ भ्रूण विकास ➔ निषेचन","दोहरा निषेचन ➔ परागण ➔ युग्मकजनन ➔ बीज निर्माण","भ्रूण विकास ➔ भ्रूणपोष विकास ➔ परागण ➔ निषेचन"],0,"पहले युग्मकजनन, फिर परागण, फिर दोहरा निषेचन, उसके बाद भ्रूणपोष विकास और भ्रूण विकास होता है।"],
+        ["चित्र 1.10 में दर्शाया गया वायु परागित पादप किस विशेषता को प्रमुखता से दिखाता है?",["संघनित पुष्पक्रम तथा स्पष्ट अनावृत पुंकेसर","बड़े रंगीन दल","लंबे जलीय डंठल","भूमिगत अनुन्मील्य पुष्प"],0,"चित्र 1.10 संघनित पुष्पक्रम तथा स्पष्ट अनावृत पुंकेसर दर्शाता है ताकि परागकण हवा में आसानी से उड़ सकें।"],
+        ["चित्र 1.15 (अ) में मक्का (एकबीजपत्री) के दाने में फलभित्ति के ठीक नीचे बड़ा पीला खाद्य भंडार क्या है?",["भ्रूणपोष","परिभ्रूणपोष","अध्यावरण","मूलांकुर"],0,"मक्का के दाने के काट में फलभित्ति के नीचे बड़ा भाग भ्रूणपोष है और उसके नीचे स्कुटेलम व भ्रूण अक्ष हैं।"],
+        ["परागकण की संरचना का बाहर से अंदर की ओर सही क्रम क्या है?",["बाह्यचोल ➔ अंतःचोल ➔ प्लाज्मा झिल्ली ➔ कोशिकाद्रव्य","अंतःचोल ➔ बाह्यचोल ➔ कोशिकाद्रव्य ➔ प्लाज्मा झिल्ली","प्लाज्मा झिल्ली ➔ बाह्यचोल ➔ अंतःचोल ➔ केंद्रक","बाह्यचोल ➔ प्लाज्मा झिल्ली ➔ अंतःचोल ➔ केंद्रक"],0,"सबसे बाहर कठोर बाह्यचोल, उसके अंदर पतला अंतःचोल, फिर प्लाज्मा झिल्ली और भीतर जीवद्रव्य (कायिक व जनन कोशिका)।"],
+        ["बीजांड के भागों का बाहर से भीतर की ओर सही क्रम क्या है?",["बाह्य अध्यावरण ➔ अंतः अध्यावरण ➔ बीजांडकाय ➔ भ्रूणकोष","भ्रूणकोष ➔ बीजांडकाय ➔ अध्यावरण","बीजांडकाय ➔ बाह्य अध्यावरण ➔ भ्रूणकोष","अंतः अध्यावरण ➔ बाह्य अध्यावरण ➔ भ्रूणकोष"],0,"बाहर से भीतर जाने पर बाह्य अध्यावरण ➔ अंतः अध्यावरण ➔ बीजांडकाय ➔ भ्रूणकोष मिलता है।"],
+        ["गुरुबीजाणुजनन से भ्रूणकोष निर्माण का सही क्रम क्या है?",["MMC ➔ गुरुबीजाणु द्वितीयक ➔ गुरुबीजाणु चतुष्क ➔ क्रियाशील गुरुबीजाणु ➔ भ्रूणकोष","गुरुबीजाणु चतुष्क ➔ MMC ➔ द्वितीयक ➔ भ्रूणकोष","क्रियाशील गुरुबीजाणु ➔ MMC ➔ चतुष्क ➔ भ्रूणकोष","भ्रूणकोष ➔ चतुष्क ➔ द्वितीयक ➔ MMC"],0,"MMC अर्धसूत्री-I से द्वितीयक, अर्धसूत्री-II से चतुष्क बनाती है; 1 क्रियाशील गुरुबीजाणु से भ्रूणकोष बनता है।"],
+        ["चित्र 1.11 (अ) में वैलिसनेरिया के नर पुष्प कहाँ तैरते हुए दिखाए गए हैं?",["जल की सतह पर","जल के तल में कीचड़ पर","हवा में","पत्ती के भीतर"],0,"वैलिसनेरिया में नर पुष्प/परागकण जल की सतह पर अवमुक्त होकर बहते हुए मादा पुष्प तक पहुँचते हैं।"],
+        ["चित्र 1.1 (पुष्प का एल.एस.) में कौन-से दो भाग बाह्य सहायक चक्र बनाते हैं?",["बाह्य दल और पंखुड़ी","परागकोश और तंतु","अंडाशय और वर्तिका","बीजांड और अपरा"],0,"बाह्य दल और पंखुड़ी सहायक चक्र हैं, जबकि पुमंग और जायांग आवश्यक जनन चक्र हैं।"],
+        ["अभ्यास प्रश्न 1: एक आवृतबीजी पुष्प के वे दो अंग कौन से हैं जहाँ क्रमशः नर एवं मादा युग्मकोद्भिद् विकसित होते हैं?",["परागकोश (लघुबीजाणुधानी) तथा बीजांड (गुरुबीजाणुधानी)","पंखुड़ी तथा बाह्य दल","तंतु तथा वर्तिका","पुष्पासन तथा पुष्पवृंत"],0,"नर युग्मकोद्भिद् (परागकण) परागकोश में तथा मादा युग्मकोद्भिद् (भ्रूणकोष) बीजांड के भीतर विकसित होता है।"],
+        // 66-85: कथन-I / कथन-II, सत्य-असत्य व असंगत युग्म (NEET पैटर्न)
+        ["कथन I: अनुन्मील्य पुष्प सदैव स्वयुग्मक होते हैं। कथन II: इनमें परागणकों के बिना भी निश्चित बीज बनते हैं।",["दोनों कथन सत्य हैं","दोनों कथन असत्य हैं","कथन I सत्य, II असत्य","कथन I असत्य, II सत्य"],0,"अनुन्मील्य पुष्प कभी नहीं खुलते, अतः सदैव स्वयुग्मन होता है और परागणक के बिना भी बीज निर्माण सुनिश्चित होता है।"],
+        ["कथन I: सभी जलीय पादप जल द्वारा परागित होते हैं। कथन II: वाटर हायसिंथ व वाटरलिली में परागण कीट या वायु से होता है।",["दोनों कथन सत्य हैं","कथन I असत्य है, किंतु कथन II सत्य है","कथन I सत्य है, किंतु कथन II असत्य है","दोनों कथन असत्य हैं"],1,"सभी जलीय पौधे जल परागण नहीं करते; वाटर हायसिंथ व वाटरलिली में कीट या वायु द्वारा परागण होता है।"],
+        ["कथन I: एरंड व मक्का स्वयुग्मन को रोकते हैं। कथन II: एरंड व मक्का सजातपुष्पी परागण को भी रोकते हैं।",["दोनों कथन सत्य हैं","कथन I सत्य है, किंतु कथन II असत्य है","कथन I असत्य है, किंतु कथन II सत्य है","दोनों कथन असत्य हैं"],1,"एरंड व मक्का उभयलिंगाश्रयी हैं, अतः वे स्वयुग्मन रोकते हैं लेकिन सजातपुष्पी परागण को नहीं रोक पाते।"],
+        ["कथन I: पपीता स्वयुग्मन एवं सजातपुष्पी परागण दोनों को रोकता है। कथन II: पपीते में नर व मादा पुष्प भिन्न पादपों पर होते हैं।",["दोनों कथन सत्य हैं और कथन II, कथन I की सही व्याख्या है","दोनों असत्य हैं","कथन I सत्य, II असत्य","कथन I असत्य, II सत्य"],0,"पपीता एकलिंगाश्रयी है (नर व मादा पौधे अलग), इसलिए दोनों प्रकार के स्व-स्रोत परागण रुक जाते हैं।"],
+        ["निम्नलिखित में से कौन-सा युग्म गलत (असंगत) है?",["युक्तांडपी — पैपावर","वियुक्तांडपी — माइचेलिया","परिभ्रूणपोष — काली मिर्च","आभासी फल — आम"],3,"आम एक वास्तविक (यथार्थ) फल है, जबकि सेब, स्ट्राबेरी व अखरोट आभासी फल हैं।"],
+        ["निम्नलिखित में से कौन-सा युग्म सही सुमेलित नहीं है?",["गैर-एल्बुमिनस बीज — मटर","एल्बुमिनस बीज — अरंडी","अनिषेकजनित फल — केला","बहुभ्रूणता — मटर"],3,"बहुभ्रूणता नींबू वंश (सिट्रस) व आम में पाई जाती है, न कि मटर में।"],
+        ["निम्नलिखित में से असत्य कथन चुनिए:",["बाह्यचोल स्पोरोपोलेनिन से बना होता है","अंतःचोल सेलूलोज व पेक्टिन से बना होता है","जनन कोशिका कायिक कोशिका से बड़ी होती है","टेपीटम परागकणों को पोषण देता है"],2,"कायिक कोशिका बड़ी होती है और जनन कोशिका छोटी (तर्कु आकृति) होकर कायिक कोशिका के जीवद्रव्य में तैरती है।"],
+        ["निम्नलिखित में से असत्य कथन पहचानिए:",["धान व गेहूँ के परागकण 30 मिनट तक जीवनक्षम रहते हैं","परागकणों को -196°C पर द्रव नाइट्रोजन में रखते हैं","पार्थेनियम गेहूँ के साथ भारत आई","सोलैनेसी में परागकण केवल 30 मिनट जीवनक्षम रहते हैं"],3,"सोलैनेसी, रोजेसी व लेग्यूमिनोसी के परागकण महीनों तक जीवनक्षम रहते हैं।"],
+        ["कथन I: भ्रूणकोष निर्माण में होने वाले समसूत्री विभाजन मुक्त केंद्रकीय होते हैं। कथन II: कोशिका भित्ति 8-केंद्रकीय चरण के बाद बनती है।",["दोनों कथन सत्य हैं","दोनों कथन असत्य हैं","केवल कथन I सत्य है","केवल कथन II सत्य है"],0,"भ्रूणकोष के 2, 4 व 8 केंद्रक बिना भित्ति के मुक्त केंद्रकीय विभाजन से बनते हैं, फिर भित्ति का निर्माण होता है।"],
+        ["कथन I: दोहरा निषेचन आवृतबीजियों की विशिष्टता है। कथन II: त्रिसंलयन से द्विगुणित युग्मनज बनता है।",["दोनों सत्य हैं","कथन I सत्य, कथन II असत्य","कथन I असत्य, कथन II सत्य","दोनों असत्य हैं"],1,"त्रिसंलयन से त्रिगुणित प्राथमिक भ्रूणपोष केंद्रक (3n) बनता है, जबकि युग्मक संलयन से द्विगुणित युग्मनज बनता है।"],
+        ["निम्नलिखित में से कौन-सा युग्म सही सुमेलित है?",["वायु परागण — मक्का","जल परागण — वाटरलिली","कीट परागण — जोस्टेरा","पक्षी परागण — गेहूँ"],0,"मक्का (भुट्टा) में वायु परागण होता है; वाटरलिली में कीट/वायु तथा जोस्टेरा में जल परागण होता है।"],
+        ["निम्नलिखित में से कौन-सा कथन एकबीजपत्री (घास) भ्रूण के लिए सही है?",["इसमें दो बीजपत्र होते हैं","बीजपत्र को स्कुटेलम कहते हैं","प्रांकुर चोल मूलांकुर को ढकता है","मूलांकुर चोल प्ररोह शीर्ष को ढकता है"],1,"घास परिवार में एकल बीजपत्र को स्कुटेलम कहते हैं; प्रांकुर चोल प्ररोह शीर्ष को व मूलांकुर चोल मूलांकुर को ढकता है।"],
+        ["कथन I: युका व शलभ एक-दूसरे के बिना जीवन चक्र पूरा नहीं कर सकते। कथन II: शलभ अंडाशय के कोष्ठक में अंडे देती है।",["दोनों कथन सत्य हैं","दोनों असत्य हैं","केवल कथन I सत्य","केवल कथन II सत्य"],0,"युका और शलभ में अनिवार्य सहजीवी संबंध है; शलभ अंडाशय कोष्ठक में अंडे देकर पुष्प को परागित करती है।"],
+        ["निम्नलिखित में से किसमें एक अंडाशय में अनेक बीजांड होने का असंगत उदाहरण छिपा है?",["पपीता","तरबूज","आर्किड","गेहूँ"],3,"गेहूँ के अंडाशय में केवल एक बीजांड होता है, जबकि पपीता, तरबूज व आर्किड में अनेक बीजांड होते हैं।"],
+        ["निम्नलिखित में से कौन-सा कथन असंगजनन के बारे में असत्य है?",["यह बिना निषेचन के बीज बनाता है","यह घास व एस्टेरेसी में मिलता है","इसमें संकर संतति के लक्षण पृथक्कृत हो जाते हैं","यह लैंगिक जनन का अनुहारक अलैंगिक जनन है"],2,"असंगजनन का सबसे बड़ा लाभ यही है कि इसमें संकर संतति में लक्षणों का पृथक्करण नहीं होता।"],
+        ["कथन I: वायु परागित पुष्प रंगीन व मकरंद युक्त होते हैं। कथन II: मक्खी परागित पुष्प मलिन गंध स्रावित करते हैं।",["दोनों सत्य हैं","कथन I असत्य है, कथन II सत्य है","कथन I सत्य है, कथन II असत्य है","दोनों असत्य हैं"],1,"वायु परागित पुष्प रंगीन नहीं होते और मकरंद नहीं बनाते, जबकि मक्खी व बीटल परागित पुष्प मलिन गंध छोड़ते हैं।"],
+        ["कथन I: पराग-स्त्रीकेसर संकर्षण एक गतिक प्रक्रम है। कथन II: इसमें पराग की पहचान कर उसे स्वीकृत या अस्वीकृत किया जाता है।",["दोनों कथन सत्य हैं","दोनों असत्य हैं","केवल I सत्य","केवल II सत्य"],0,"यह एक गतिक रासायनिक संवाद प्रक्रम है जो सुयोग्य पराग को प्रोत्साहित व अयोग्य को अस्वीकृत करता है।"],
+        ["निम्नलिखित में से कौन-सा युग्म गलत है?",["नाभिका — बीजांड व बीजांडवृंत का संधि बिंदु","निभाग — बीजांड का आधारी भाग","तंतुरूप समुच्चय — प्रतिव्यासांत कोशिका में","बीजांडद्वार — अध्यावरण रहित छोटा छिद्र"],2,"तंतुरूप समुच्चय प्रतिव्यासांत कोशिका में नहीं, बल्कि सहाय कोशिका के बीजांडद्वारी छोर पर होता है।"],
+        ["सत्य कथन का चयन कीजिए:",["अनिषेकजनित फल में बहुत से बीज होते हैं","बीज अंकुरण के समय बीजांडद्वार जल व ऑक्सीजन प्रवेश रोकता है","कच्चे नारियल का पानी मुक्त केंद्रकी भ्रूणपोष है","सेब केवल अंडाशय से विकसित होता है"],2,"कच्चे नारियल का पानी मुक्त केंद्रकी भ्रूणपोष है; अन्य तीनों कथन गलत हैं।"],
+        ["यदि मादा जनक एकलिंगीय पुष्प बनाता है, तो कृत्रिम संकरीकरण में कौन-सा कथन सही है?",["विपुंसन अनिवार्य है","विपुंसन की आवश्यकता नहीं होती, केवल पुष्प खिलने से पूर्व बैगिंग की जाती है","बैगिंग की आवश्यकता नहीं होती","परागण की आवश्यकता नहीं होती"],1,"एकलिंगीय मादा पुष्प में पुंकेसर न होने से विपुंसन नहीं करना पड़ता, पर अवांछित पराग से बचाने हेतु बैगिंग आवश्यक है।"],
+        // 86-100: अनुप्रयोगात्मक, विभेद एवं NCERT अभ्यास आधारित उच्च स्तरीय प्रश्न
+        ["अभ्यास प्रश्न 7: क्या अनुन्मील्य पुष्पों में पर-परागण संपन्न हो सकता है?",["हाँ, वायु द्वारा","हाँ, कीटों द्वारा","नहीं, क्योंकि वे कभी खुलते ही नहीं","हाँ, जल द्वारा"],2,"अनुन्मील्य पुष्प कभी अनावृत नहीं होते, अतः बाहरी परागकण वर्तिकाग्र तक नहीं पहुँच सकते।"],
+        ["अभ्यास प्रश्न 12: निषेचित बीजांड में युग्मनज कुछ समय तक विभाजित न होकर प्रसुप्त क्यों रहता है?",["ताकि पहले कुछ निश्चित सीमा तक भ्रूणपोष बन जाए और भ्रूण को पोषण सुनिश्चित हो","ताकि बीज सूख जाए","ताकि परागण पूरा हो सके","ताकि अंडाशय गिर जाए"],0,"युग्मनज की प्रारंभिक प्रसुप्ति एक अनुकूलन है जिससे पहले भ्रूणपोष विकसित होकर भ्रूण हेतु पोषण तैयार कर दे।"],
+        ["अभ्यास प्रश्न 13 (क): बीजपत्राधार और बीजपत्रोपरिक के बीच मुख्य अंतर क्या है?",["बीजपत्राधार मूलांकुर पर व बीजपत्रोपरिक प्रांकुर पर समाप्त होता है","दोनों प्रांकुर पर समाप्त होते हैं","दोनों मूलगोप पर समाप्त होते हैं","बीजपत्राधार बीजपत्र के ऊपर होता है"],0,"बीजपत्र से ऊपर बीजपत्रोपरिक (प्रांकुर तक) और नीचे बीजपत्राधार (मूलांकुर तक) स्थित होता है।"],
+        ["अभ्यास प्रश्न 13 (ख): प्रांकुर चोल और मूलांकुर चोल में क्या अंतर है?",["प्रांकुर चोल प्ररोह शीर्ष को तथा मूलांकुर चोल मूलांकुर व मूलगोप को ढकता है","दोनों जड़ को ढकते हैं","दोनों द्विबीजपत्री में होते हैं","इनका कोई कार्य नहीं है"],0,"एकबीजपत्री भ्रूण में प्रांकुर चोल प्ररोह शीर्ष को और मूलांकुर चोल मूलांकुर को सुरक्षित आवरण देता है।"],
+        ["अभ्यास प्रश्न 13 (ग): अध्यावरण और बीजचोल (बीजावरण) में क्या संबंध है?",["निषेचन के बाद बीजांड का अध्यावरण ही बीज का सख्त बीजावरण बन जाता है","दोनों का कोई संबंध नहीं","बीजावरण से अध्यावरण बनता है","दोनों अंडाशय भित्ति से बनते हैं"],0,"अध्यावरण बीजांड का आवरण है जो निषेचन पश्चात् कठोर होकर बीज का बीजावरण बन जाता है।"],
+        ["अभ्यास प्रश्न 13 (घ): परिभ्रूणपोष और फलभित्ति के उत्पत्ति स्रोत क्रमशः क्या हैं?",["बीजांडकाय तथा अंडाशय भित्ति","अंडाशय भित्ति तथा बीजांडकाय","भ्रूणपोष तथा अध्यावरण","पुष्पासन तथा बीजांडवृंत"],0,"परिभ्रूणपोष अवशिष्ट बीजांडकाय है, जबकि फलभित्ति अंडाशय की दीवार से विकसित होती है।"],
+        ["अभ्यास प्रश्न 14: सेब को आभासी फल क्यों कहा जाता है?",["क्योंकि यह बिना निषेचन के बनता है","क्योंकि इसके फल निर्माण में अंडाशय के साथ पुष्पासन भी भाग लेता है","क्योंकि यह शुष्क फल है","क्योंकि इसमें बीज नहीं होते"],1,"सेब में फल का मुख्य मांसल भाग पुष्पासन से बनता है, इसलिए इसे आभासी फल कहते हैं।"],
+        ["अभ्यास प्रश्न 16: यदि कोई व्यक्ति वृद्धि कारकों से प्रेरित अनिषेकजनन करना चाहे, तो वह कौन-सा फल चुनना पसंद करेगा और क्यों?",["संतरा या तरबूज जैसे बहुबीजीय फल, ताकि वे बीजरहित और खाने में सुगम बन सकें","केवल अखरोट, क्योंकि उसका बीज ही खाया जाता है","केवल मटर, क्योंकि बीज खाया जाता है","अनार, क्योंकि रसदार बीज ही खाए जाते हैं"],0,"संतरा, अंगूर या तरबूज जैसे फलों में गूदा खाया जाता है; अनिषेकजनन से ये बीजरहित होकर अधिक उपयोगी बन जाते हैं (अनार या अखरोट नहीं क्योंकि उनके बीज खाते हैं)।"],
+        ["अभ्यास प्रश्न 17: परागकण भित्ति (बाह्यचोल) की रचना में टेपीटम की क्या भूमिका है?",["यह स्पोरोपोलेनिन के पूर्वगामी पदार्थ (यूबिश काय) व पोषण प्रदान करता है","यह सेलूलोज नष्ट करता है","यह परागकोश को फटने से रोकता है","यह अंड बनाता है"],0,"टेपीटम विकासशील परागकणों को पोषण तथा बाह्यचोल निर्माण हेतु स्पोरोपोलेनिन सामग्री प्रदान करता है।"],
+        ["अनिषेकफलन (पार्थेनोकार्पी) और असंगजनन (एपोमिक्सिस) के बीच मुख्य अंतर क्या है?",["अनिषेकफलन में बिना निषेचन बीजरहित फल बनता है, जबकि असंगजनन में बिना निषेचन बीज बनता है","दोनों में बीज नहीं बनते","दोनों में निषेचन होता है","दोनों एक ही प्रक्रिया हैं"],0,"अनिषेकफलन = बिना निषेचन फल निर्माण (बीजरहित); असंगजनन = बिना निषेचन बीज निर्माण।"],
+        ["स्व-असामंजस्य वाली प्रजातियों में स्व-परागण बीज निर्माण तक क्यों नहीं पहुँच पाता?",["क्योंकि यह आनुवंशिक क्रियाविधि स्व-पराग के अंकुरण या परागनलिका की वृद्धि को रोक देती है","क्योंकि परागकण मृत होते हैं","क्योंकि वर्तिकाग्र नहीं होता","क्योंकि बीजांड नहीं होता"],0,"स्व-असामंजस्य में रासायनिक अवरोध के कारण स्व-पराग अंकुरित नहीं हो पाता या परागनलिका रुक जाती है।"],
+        ["आवृतबीजियों में बीज निर्माण से प्रजातियों को कौन-सा विकासात्मक लाभ होता है?",["नए पर्यावासों में प्रकीर्णन, कठोर सुरक्षा, खाद्य भंडार व नवीन आनुवंशिक विविधता","केवल जल पर निर्भरता","विविधता की समाप्ति","केवल एक वर्ष जीवित रहना"],0,"बीज प्रकीर्णन, नवोद्भिद को पोषण, कठोर आवरण से सुरक्षा और लैंगिक जनन के कारण आनुवंशिक विविधता देते हैं।"],
+        ["यदि किसी द्विलिंगी पुष्प में विपुंसन के बाद बैगिंग न की जाए, तो क्या समस्या होगी?",["अवांछित परागकण वर्तिकाग्र पर गिरकर संदूषण कर देंगे","पुष्प सूखकर तुरंत गिर जाएगा","अंडाशय गायब हो जाएगा","परागकण नहीं बनेंगे"],0,"बैगिंग न करने पर वायु या कीटों द्वारा अवांछित पराग वर्तिकाग्र पर आ जाएँगे और वांछित संकरण असफल हो जाएगा।"],
+        ["अनुन्मील्य पौधों को अनुन्मील्य पुष्प होने से क्या एक संभावित हानि हो सकती है?",["निरंतर स्व-परागण से आनुवंशिक विविधता की कमी एवं अंतःप्रजनन अवनमन","बीज का बिल्कुल न बनना","कीटों पर अत्यधिक निर्भरता","अधिक मकरंद खर्च होना"],0,"बीज बनना तो सुनिश्चित रहता है, पर पर-परागण न होने से नवीन आनुवंशिक विविधता नहीं आ पाती और अंतःप्रजनन अवनमन हो सकता है।"],
+        ["अंतिम मास्टर प्रश्न (400वाँ प्रश्न): आवृतबीजियों में परागण व निषेचन जल से स्वतंत्र हैं, फिर भी बीज निर्माण अधिक भरोसेमंद क्यों माना जाता है?",["क्योंकि परागनलिका युग्मकों को सुरक्षित पहुँचाती है और बीज में प्रसुप्ति, खाद्य भंडार व प्रकीर्णन के बेहतर अनुकूलन हैं","क्योंकि बीज केवल पानी में बनते हैं","क्योंकि इनमें अर्धसूत्री विभाजन नहीं होता","क्योंकि सभी बीज एक ही दिन में अंकुरित हो जाते हैं"],0,"आवृतबीजियों में निषेचन जल पर निर्भर नहीं है तथा बीज में सुरक्षा, पोषण, प्रसुप्ति व प्रकीर्णन की उच्च क्षमता होती है।"]
+      ]
+    };
+
+    /* =========================================================================
+       एप्लिकेशन स्टेट एवं ऑफलाइन स्टोरेज (localStorage) प्रबंधन
+       ========================================================================= */
+    const STORAGE_KEY = "ncert_ch1_flower_repro_offline_v1";
+    const OPT_LABELS = ["A", "B", "C", "D"];
+
+    let appData = loadStorage();
+    let currentLevel = 1;
+    let currentIndex = 0;
+    let selectedTempOption = null;
+    let timerInterval = null;
+    let modalCallback = null;
+
+    function createEmptyLevelState() {
+      return {
+        answers: {},      // { qIdx: { chosen: 0..3, isCorrect: bool } }
+        bookmarks: {},    // { qIdx: true }
+        lastIndex: 0,
+        elapsedSec: 0
+      };
+    }
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          [1, 2, 3, 4].forEach(id => {
+            if (!parsed[id]) parsed[id] = createEmptyLevelState();
+          });
+          return parsed;
+        }
+      } catch (err) {
+        console.warn("Storage load error:", err);
+      }
+      return {
+        1: createEmptyLevelState(),
+        2: createEmptyLevelState(),
+        3: createEmptyLevelState(),
+        4: createEmptyLevelState(),
+        theme: "light"
+      };
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (err) {
+        console.warn("Storage save error:", err);
+      }
+    }
+
+    /* =========================================================================
+       थीम (लाइट / डार्क मोड)
+       ========================================================================= */
+    function applyTheme() {
+      const isDark = appData.theme === "dark";
+      document.body.classList.toggle("dark", isDark);
+      const btn = document.getElementById("themeBtn");
+      btn.textContent = isDark ? "☀️ लाइट मोड" : "🌙 डार्क मोड";
+    }
+
+    function toggleTheme() {
+      appData.theme = appData.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveStorage();
+    }
+
+    /* =========================================================================
+       नेविगेशन एवं होम डैशबोर्ड
+       ========================================================================= */
+    function showView(viewId) {
+      ["homeView", "testView", "resultView"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      document.getElementById("homeNavBtn").classList.toggle("hidden", viewId === "homeView");
+      if (viewId !== "testView") stopTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      stopTimer();
+      renderHome();
+      showView("homeView");
+    }
+
+    function getLevelStats(levelId) {
+      const state = appData[levelId];
+      const total = QUESTION_BANK[levelId].length;
+      let attempted = 0, correct = 0, wrong = 0;
+      Object.values(state.answers).forEach(a => {
+        attempted++;
+        if (a.isCorrect) correct++;
+        else wrong++;
+      });
+      const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
+      return { total, attempted, correct, wrong, skipped: total - attempted, accuracy };
+    }
+
+    function renderHome() {
+      let totalAtt = 0, totalCor = 0;
+      const grid = document.getElementById("levelsGrid");
+      grid.innerHTML = "";
+
+      LEVELS_META.forEach(meta => {
+        const st = getLevelStats(meta.id);
+        totalAtt += st.attempted;
+        totalCor += st.correct;
+        const pct = Math.round((st.attempted / st.total) * 100);
+
+        const card = document.createElement("div");
+        card.className = "card level-card";
+        card.innerHTML = `
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <span class="badge" style="background:${meta.bg};color:${meta.color};">${meta.tag}</span>
+              <span style="font-size:0.82rem;font-weight:700;color:var(--text-muted);">सही: ${st.correct} / ${st.total}</span>
+            </div>
+            <h2 style="margin:0 0 6px;font-size:1.15rem;font-weight:800;">${meta.name}</h2>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">${meta.desc}</p>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;margin-bottom:6px;">
+              <span>प्रगति: ${st.attempted} / ${st.total} प्रश्न</span>
+              <span style="color:${meta.color};">${pct}%</span>
+            </div>
+            <div class="progress-track" style="margin-bottom:14px;">
+              <div class="progress-fill" style="width:${pct}%;background:${meta.color};"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" style="flex:1;background:${meta.color};" onclick="startLevel(${meta.id})">
+                ${st.attempted > 0 ? "▶ टेस्ट जारी रखें" : "🚀 टेस्ट शुरू करें"}
+              </button>
+              ${st.attempted > 0 ? `<button class="btn btn-outline" onclick="openResultForLevel(${meta.id})" title="परिणाम देखें">📊</button>` : ""}
+              ${st.attempted > 0 ? `<button class="btn btn-outline" onclick="askResetLevel(${meta.id})" title="रीसेट करें">🔄</button>` : ""}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById("overallAttempted").textContent = `${totalAtt} / 400`;
+      document.getElementById("overallCorrect").textContent = totalCor;
+      document.getElementById("overallAccuracy").textContent = totalAtt ? `${Math.round((totalCor / totalAtt) * 100)}%` : "0%";
+    }
+
+    /* =========================================================================
+       टेस्ट इंजन (प्रश्न प्रदर्शन, चयन, सबमिट एवं व्याख्या)
+       ========================================================================= */
+    function startLevel(levelId) {
+      currentLevel = levelId;
+      const state = appData[currentLevel];
+      currentIndex = Math.min(state.lastIndex || 0, QUESTION_BANK[currentLevel].length - 1);
+      selectedTempOption = null;
+
+      const meta = LEVELS_META.find(m => m.id === levelId);
+      const badge = document.getElementById("activeLevelBadge");
+      badge.textContent = meta.name;
+      badge.style.background = meta.bg;
+      badge.style.color = meta.color;
+
+      showView("testView");
+      renderQuestion();
+      renderPalette();
+      updateLiveHeader();
+      startTimer();
+    }
+
+    function resumeCurrentLevel() {
+      startLevel(currentLevel);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      document.getElementById("liveTimer").textContent = formatTime(appData[currentLevel].elapsedSec);
+      timerInterval = setInterval(() => {
+        appData[currentLevel].elapsedSec++;
+        document.getElementById("liveTimer").textContent = formatTime(appData[currentLevel].elapsedSec);
+        if (appData[currentLevel].elapsedSec % 5 === 0) saveStorage();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      saveStorage();
+    }
+
+    function updateLiveHeader() {
+      const st = getLevelStats(currentLevel);
+      document.getElementById("qCounterText").textContent = `प्रश्न ${currentIndex + 1} / ${st.total}`;
+      document.getElementById("liveCorrect").textContent = st.correct;
+      document.getElementById("liveWrong").textContent = st.wrong;
+      const pct = Math.round((st.attempted / st.total) * 100);
+      document.getElementById("testProgressFill").style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      const qList = QUESTION_BANK[currentLevel];
+      const [qText, options, correctIdx, explanation] = qList[currentIndex];
+      const state = appData[currentLevel];
+      state.lastIndex = currentIndex;
+      const savedAns = state.answers[currentIndex];
+      selectedTempOption = null;
+
+      document.getElementById("qNumberBadge").textContent = `प्रश्न #${currentIndex + 1}`;
+      document.getElementById("questionText").textContent = qText;
+
+      // बुकमार्क बटन
+      const isBookmarked = !!state.bookmarks[currentIndex];
+      const bmBtn = document.getElementById("bookmarkBtn");
+      bmBtn.textContent = isBookmarked ? "★ चिह्नित" : "☆ चिह्नित करें";
+      bmBtn.style.borderColor = isBookmarked ? "var(--warn)" : "";
+      bmBtn.style.color = isBookmarked ? "var(--warn)" : "";
+
+      // चार विकल्प रेंडर करें
+      const optBox = document.getElementById("optionsContainer");
+      optBox.innerHTML = "";
+
+      options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-item";
+
+        if (savedAns) {
+          btn.classList.add("locked");
+          if (idx === correctIdx) btn.classList.add("correct");
+          else if (idx === savedAns.chosen && !savedAns.isCorrect) btn.classList.add("wrong");
+        } else {
+          btn.onclick = () => selectOption(idx);
+        }
+
+        btn.innerHTML = `
+          <span class="opt-letter">${OPT_LABELS[idx]}</span>
+          <span style="flex:1;">${optText}</span>
+          ${savedAns && idx === correctIdx ? '<span style="font-weight:800;color:var(--correct);">✔</span>' : ''}
+          ${savedAns && idx === savedAns.chosen && !savedAns.isCorrect ? '<span style="font-weight:800;color:var(--wrong);">✘</span>' : ''}
+        `;
+        optBox.appendChild(btn);
+      });
+
+      // सबमिट बटन एवं व्याख्या बॉक्स
+      const submitBtn = document.getElementById("submitBtn");
+      const solBox = document.getElementById("solutionContainer");
+
+      if (savedAns) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "✔ सबमिट हो चुका";
+        solBox.classList.remove("hidden", "is-correct", "is-wrong");
+        solBox.classList.add(savedAns.isCorrect ? "is-correct" : "is-wrong");
+
+        document.getElementById("resultVerdict").innerHTML = savedAns.isCorrect
+          ? '<span style="color:var(--correct);">🎉 बिल्कुल सही उत्तर!</span>'
+          : '<span style="color:var(--wrong);">❌ आपका उत्तर गलत है।</span>';
+
+        document.getElementById("correctAnswerLine").innerHTML =
+          `सही विकल्प: <span style="color:var(--correct);">(${OPT_LABELS[correctIdx]}) ${options[correctIdx]}</span>`;
+
+        document.getElementById("explanationText").innerHTML =
+          `<strong>हल / व्याख्या:</strong> ${explanation}`;
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "✔ उत्तर सबमिट करें";
+        solBox.classList.add("hidden");
+      }
+
+      // पिछला व अगला बटन
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.textContent = currentIndex === qList.length - 1 ? "परिणाम देखें 📊" : "अगला प्रश्न ➡";
+
+      updateLiveHeader();
+      highlightPaletteCurrent();
+      saveStorage();
+    }
+
+    function selectOption(idx) {
+      if (appData[currentLevel].answers[currentIndex]) return;
+      selectedTempOption = idx;
+      const items = document.querySelectorAll("#optionsContainer .option-item");
+      items.forEach((el, i) => el.classList.toggle("selected", i === idx));
+      document.getElementById("submitBtn").disabled = false;
+    }
+
+    function submitCurrentAnswer() {
+      if (selectedTempOption === null) return;
+      const state = appData[currentLevel];
+      if (state.answers[currentIndex]) return;
+
+      const correctIdx = QUESTION_BANK[currentLevel][currentIndex][2];
+      const isCorrect = selectedTempOption === correctIdx;
+
+      state.answers[currentIndex] = {
+        chosen: selectedTempOption,
+        isCorrect
+      };
+
+      saveStorage();
+      renderQuestion();
+      renderPalette();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      const total = QUESTION_BANK[currentLevel].length;
+      if (currentIndex < total - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResultScreen();
+      }
+    }
+
+    function toggleBookmark() {
+      const state = appData[currentLevel];
+      if (state.bookmarks[currentIndex]) delete state.bookmarks[currentIndex];
+      else state.bookmarks[currentIndex] = true;
+      saveStorage();
+      renderQuestion();
+      renderPalette();
+    }
+
+    function jumpNextUnanswered() {
+      const total = QUESTION_BANK[currentLevel].length;
+      const answers = appData[currentLevel].answers;
+      for (let offset = 1; offset <= total; offset++) {
+        const idx = (currentIndex + offset) % total;
+        if (!answers[idx]) {
+          currentIndex = idx;
+          renderQuestion();
+          return;
+        }
+      }
+      openInfoModal("सभी प्रश्न हल!", "इस लेवल के सभी 100 प्रश्न हल किए जा चुके हैं। आप अब परिणाम देख सकते हैं।");
+    }
+
+    /* =========================================================================
+       प्रश्न पैलेट (1 से 100)
+       ========================================================================= */
+    function renderPalette() {
+      const grid = document.getElementById("paletteGrid");
+      const total = QUESTION_BANK[currentLevel].length;
+      const state = appData[currentLevel];
+      grid.innerHTML = "";
+
+      for (let i = 0; i < total; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pal-btn";
+        btn.textContent = i + 1;
+        btn.dataset.idx = i;
+
+        const ans = state.answers[i];
+        if (ans) btn.classList.add(ans.isCorrect ? "ans-correct" : "ans-wrong");
+        if (state.bookmarks[i]) btn.classList.add("bookmarked");
+        if (i === currentIndex) btn.classList.add("current");
+
+        btn.onclick = () => {
+          currentIndex = i;
+          renderQuestion();
+        };
+        grid.appendChild(btn);
+      }
+    }
+
+    function highlightPaletteCurrent() {
+      document.querySelectorAll("#paletteGrid .pal-btn").forEach(btn => {
+        btn.classList.toggle("current", Number(btn.dataset.idx) === currentIndex);
+      });
+    }
+
+    /* =========================================================================
+       परिणाम एवं समीक्षा स्क्रीन
+       ========================================================================= */
+    function finishTestPrompt() {
+      const st = getLevelStats(currentLevel);
+      if (st.skipped > 0) {
+        openConfirmModal(
+          "परिणाम देखना चाहते हैं?",
+          `आपने अभी तक ${st.attempted} / ${st.total} प्रश्न हल किए हैं (${st.skipped} अनुत्तरित)। क्या आप वर्तमान परिणाम और सभी व्याख्याएँ देखना चाहते हैं?`,
+          () => showResultScreen()
+        );
+      } else {
+        showResultScreen();
+      }
+    }
+
+    function openResultForLevel(levelId) {
+      currentLevel = levelId;
+      showResultScreen();
+    }
+
+    function showResultScreen() {
+      stopTimer();
+      const st = getLevelStats(currentLevel);
+      const meta = LEVELS_META.find(m => m.id === currentLevel);
+      const pct = Math.round((st.correct / st.total) * 100);
+
+      document.getElementById("resultTitle").textContent = `${meta.name} — परिणाम`;
+      let msg = "अभ्यास जारी रखें! हर प्रश्न की व्याख्या ध्यान से पढ़ें।";
+      let emoji = "📘";
+      if (pct >= 85) { msg = "उत्कृष्ट प्रदर्शन! इस लेवल पर आपकी पकड़ शानदार है।"; emoji = "🏆"; }
+      else if (pct >= 65) { msg = "बहुत बढ़िया! थोड़े और अभ्यास से आप 100% अंक पा सकते हैं।"; emoji = "🌟"; }
+      else if (pct >= 40) { msg = "अच्छा प्रयास! गलत हुए प्रश्नों के हल अवश्य दोहराएँ।"; emoji = "💪"; }
+
+      document.getElementById("resultEmoji").textContent = emoji;
+      document.getElementById("resultSub").textContent = msg;
+      document.getElementById("resCorrect").textContent = st.correct;
+      document.getElementById("resWrong").textContent = st.wrong;
+      document.getElementById("resSkipped").textContent = st.skipped;
+      document.getElementById("resPercent").textContent = `${pct}% (${formatTime(appData[currentLevel].elapsedSec)})`;
+
+      showView("resultView");
+      renderReview("all");
+    }
+
+    function renderReview(filter) {
+      document.querySelectorAll(".review-filter-btn").forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.style.background = active ? "var(--primary)" : "";
+        btn.style.color = active ? "#fff" : "";
+        btn.style.borderColor = active ? "var(--primary)" : "";
+      });
+
+      const list = document.getElementById("reviewList");
+      const qList = QUESTION_BANK[currentLevel];
+      const answers = appData[currentLevel].answers;
+      list.innerHTML = "";
+
+      let shownCount = 0;
+
+      qList.forEach((item, idx) => {
+        const [qText, options, correctIdx, explanation] = item;
+        const ans = answers[idx];
+        const status = !ans ? "skipped" : (ans.isCorrect ? "correct" : "wrong");
+
+        if (filter !== "all" && filter !== status) return;
+        shownCount++;
+
+        const badgeColor = status === "correct" ? "var(--correct)" : (status === "wrong" ? "var(--wrong)" : "var(--warn)");
+        const badgeText = status === "correct" ? "✔ सही" : (status === "wrong" ? "✘ गलत" : "⬜ अनुत्तरित");
+
+        const div = document.createElement("div");
+        div.className = "review-item";
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+            <strong>प्रश्न ${idx + 1}</strong>
+            <span style="font-size:0.82rem;font-weight:800;color:${badgeColor};">${badgeText}</span>
+          </div>
+          <div style="font-weight:700;margin-bottom:8px;">${qText}</div>
+          <div style="font-size:0.9rem;margin-bottom:4px;">
+            ${ans ? `आपका उत्तर: <strong style="color:${ans.isCorrect ? 'var(--correct)' : 'var(--wrong)'};">(${OPT_LABELS[ans.chosen]}) ${options[ans.chosen]}</strong>` : 'आपका उत्तर: <em style="color:var(--text-muted);">नहीं दिया गया</em>'}
+          </div>
+          <div style="font-size:0.9rem;margin-bottom:8px;">
+            सही उत्तर: <strong style="color:var(--correct);">(${OPT_LABELS[correctIdx]}) ${options[correctIdx]}</strong>
+          </div>
+          <div style="font-size:0.88rem;color:var(--text-muted);padding-top:8px;border-top:1px dashed var(--border);">
+            <strong style="color:var(--text);">व्याख्या:</strong> ${explanation}
+          </div>
+        `;
+        list.appendChild(div);
+      });
+
+      if (shownCount === 0) {
+        list.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:20px;">इस श्रेणी में कोई प्रश्न नहीं है।</p>`;
+      }
+    }
+
+    /* =========================================================================
+       रीसेट एवं कस्टम मॉडल प्रबंधन (alert/confirm रहित)
+       ========================================================================= */
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      const confirmBtn = document.getElementById("modalConfirmBtn");
+      confirmBtn.classList.remove("hidden");
+      modalCallback = onConfirm;
+      document.getElementById("customModal").classList.remove("hidden");
+    }
+
+    function openInfoModal(title, message) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      document.getElementById("modalConfirmBtn").classList.add("hidden");
+      modalCallback = null;
+      document.getElementById("customModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("customModal").classList.add("hidden");
+      modalCallback = null;
+    }
+
+    document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+      const cb = modalCallback;
+      closeModal();
+      if (typeof cb === "function") cb();
+    });
+
+    function askResetLevel(levelId) {
+      openConfirmModal(
+        `लेवल ${levelId} रीसेट करें?`,
+        "इस लेवल के सभी सहेजे गए उत्तर और समय शून्य हो जाएँगे। क्या आप जारी रखना चाहते हैं?",
+        () => {
+          appData[levelId] = createEmptyLevelState();
+          saveStorage();
+          renderHome();
+        }
+      );
+    }
+
+    function askRestartCurrentLevel() {
+      openConfirmModal(
+        `लेवल ${currentLevel} पुनः शुरू करें?`,
+        "इस लेवल की पिछली प्रगति मिटाकर प्रश्न 1 से नया टेस्ट शुरू किया जाएगा।",
+        () => {
+          appData[currentLevel] = createEmptyLevelState();
+          saveStorage();
+          startLevel(currentLevel);
+        }
+      );
+    }
+
+    function askResetAll() {
+      openConfirmModal(
+        "सभी 4 लेवल रीसेट करें?",
+        "चारों लेवल (400 प्रश्न) की सभी सहेजी गई प्रगति मिट जाएगी। क्या आप निश्चित हैं?",
+        () => {
+          [1, 2, 3, 4].forEach(id => appData[id] = createEmptyLevelState());
+          saveStorage();
+          renderHome();
+        }
+      );
+    }
+
+    /* =========================================================================
+       कीबोर्ड शॉर्टकट्स (डेस्कटॉप उपयोगकर्ताओं के लिए)
+       ========================================================================= */
+    document.addEventListener("keydown", (e) => {
+      const testVisible = !document.getElementById("testView").classList.contains("hidden");
+      const modalVisible = !document.getElementById("customModal").classList.contains("hidden");
+      if (!testVisible || modalVisible) return;
+
+      const key = e.key.toLowerCase();
+      if (["1", "2", "3", "4"].includes(key)) selectOption(Number(key) - 1);
+      else if (["a", "b", "c", "d"].includes(key)) selectOption(["a", "b", "c", "d"].indexOf(key));
+      else if (e.key === "Enter") {
+        if (!appData[currentLevel].answers[currentIndex] && selectedTempOption !== null) {
+          submitCurrentAnswer();
+        } else if (appData[currentLevel].answers[currentIndex]) {
+          nextQuestion();
+        }
+      } else if (e.key === "ArrowRight") nextQuestion();
+      else if (e.key === "ArrowLeft") prevQuestion();
+    });
+
+    /* =========================================================================
+       प्रारंभीकरण
+       ========================================================================= */
+    window.onload = function () {
+      applyTheme();
+      renderHome();
+    };
+  </script>
+</body>
+</html>
