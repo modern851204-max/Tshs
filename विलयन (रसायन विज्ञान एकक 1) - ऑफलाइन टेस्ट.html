@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>रसायन विज्ञान एकक 1: विलयन — ऑफलाइन टेस्ट (400 प्रश्न)</title>
+  <!-- ऑनलाइन रहने पर Tailwind व Noto Sans Devanagari लोड होगा; ऑफलाइन में नीचे दिया गया कस्टम CSS पूरा डिज़ाइन संभालेगा -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       ऑफलाइन-फर्स्ट CSS डिज़ाइन सिस्टम (लाइट एवं डार्क थीम सहित)
+       ============================================================ */
+    :root {
+      --bg: #f4f3fa;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #7e22ce;
+      --primary-hover: #6b21a8;
+      --primary-soft: #f3e8ff;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --correct: #16a34a;
+      --correct-bg: #f0fdf4;
+      --wrong: #dc2626;
+      --wrong-bg: #fef2f2;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0c0e1c;
+      --surface: #151931;
+      --surface-soft: #1d2342;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #2c355c;
+      --primary: #a855f7;
+      --primary-hover: #9333ea;
+      --primary-soft: rgba(168, 85, 247, 0.16);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --correct: #4ade80;
+      --correct-bg: rgba(22, 163, 74, 0.18);
+      --wrong: #f87171;
+      --wrong-bg: rgba(220, 38, 38, 0.18);
+      --warn: #fbbf24;
+      --warn-bg: rgba(217, 119, 6, 0.18);
+      --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover:not(:disabled) {
+      filter: brightness(0.92);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hidden { display: none !important; }
+
+    /* शीर्ष पट्टी */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+    }
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    /* सांख्यिकी ग्रिड */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* लेवल कार्ड्स ग्रिड */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 768px) {
+      .levels-grid { grid-template-columns: 1fr; }
+    }
+    .level-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .level-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* प्रगति पट्टी */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #7e22ce, #a855f7);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* टेस्ट लेआउट */
+    .test-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .test-layout { grid-template-columns: 1fr; }
+    }
+
+    .question-box {
+      padding: 22px;
+    }
+    @media (max-width: 600px) {
+      .question-box { padding: 16px; }
+    }
+
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 14px 0 18px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* विकल्प कार्ड्स */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 500;
+      min-height: 54px;
+    }
+    .option-item:hover:not(.locked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .option-item.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+    }
+    .option-item.correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+    }
+    .option-item.wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-bg);
+    }
+    .option-item.locked {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .option-item.selected .opt-letter {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .option-item.correct .opt-letter {
+      background: var(--correct);
+      color: #fff;
+      border-color: var(--correct);
+    }
+    .option-item.wrong .opt-letter {
+      background: var(--wrong);
+      color: #fff;
+      border-color: var(--wrong);
+    }
+
+    /* व्याख्या / हल बॉक्स */
+    .solution-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border-left: 5px solid var(--primary);
+      background: var(--surface-soft);
+      animation: fadeIn 0.25s ease;
+    }
+    .solution-box.is-correct {
+      border-left-color: var(--correct);
+      background: var(--correct-bg);
+    }
+    .solution-box.is-wrong {
+      border-left-color: var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* प्रश्न पैलेट (1 से 100) */
+    .palette-card {
+      padding: 16px;
+      position: sticky;
+      top: 14px;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+    @media (max-width: 960px) {
+      .palette-grid {
+        grid-template-columns: repeat(10, 1fr);
+        max-height: 220px;
+      }
+    }
+    @media (max-width: 520px) {
+      .palette-grid { grid-template-columns: repeat(7, 1fr); }
+    }
+    .pal-btn {
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .pal-btn:hover { border-color: var(--accent); }
+    .pal-btn.current {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .pal-btn.ans-correct {
+      background: var(--correct);
+      color: #fff;
+      border-color: var(--correct);
+    }
+    .pal-btn.ans-wrong {
+      background: var(--wrong);
+      color: #fff;
+      border-color: var(--wrong);
+    }
+    .pal-btn.bookmarked::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+
+    /* मॉडल (Alert/Confirm का सुरक्षित विकल्प) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+      backdrop-filter: blur(3px);
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* समीक्षा सूची */
+    .review-item {
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      margin-bottom: 12px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- ==================== शीर्ष हेडर ==================== -->
+    <header class="card top-header">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:44px;height:44px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">
+          ⚗️
+        </div>
+        <div>
+          <h1 class="brand-title">रसायन विज्ञान एकक 1: विलयन — ऑफलाइन टेस्ट</h1>
+          <p class="brand-sub">कक्षा 12 रसायन विज्ञान (NCERT एकक 1) • 4 लेवल • कुल 400 प्रश्न विस्तृत हल सहित</p>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button id="homeNavBtn" class="btn btn-outline hidden" onclick="goHome()">🏠 मुख्य पृष्ठ</button>
+        <button id="themeBtn" class="btn btn-outline" onclick="toggleTheme()" title="थीम बदलें">🌙 डार्क मोड</button>
+      </div>
+    </header>
+
+    <!-- ==================== 1. होम / लेवल चयन स्क्रीन ==================== -->
+    <section id="homeView">
+      <!-- समग्र प्रगति कार्ड्स -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">कुल उपलब्ध प्रश्न</div>
+          <div class="stat-val" style="color:var(--accent);">400</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">हल किए गए प्रश्न</div>
+          <div class="stat-val" id="overallAttempted">0 / 400</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">कुल सही उत्तर</div>
+          <div class="stat-val" id="overallCorrect" style="color:var(--correct);">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">समग्र सटीकता</div>
+          <div class="stat-val" id="overallAccuracy" style="color:var(--primary);">0%</div>
+        </div>
+      </div>
+
+      <!-- निर्देश पट्टी -->
+      <div class="card" style="padding:14px 18px;margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="font-size:0.9rem;color:var(--text-muted);">
+          <strong style="color:var(--text);">टेस्ट के नियम:</strong> किसी भी लेवल को चुनें ➔ 4 विकल्पों में से एक चुनें ➔ <strong>"उत्तर सबमिट करें"</strong> दबाएँ ➔ तुरंत सही उत्तर एवं व्याख्या देखें। आपकी प्रगति इस डिवाइस में ऑफलाइन सुरक्षित रहती है।
+        </div>
+        <button class="btn btn-outline" style="padding:7px 12px;font-size:0.82rem;" onclick="askResetAll()">🔄 सभी लेवल रीसेट करें</button>
+      </div>
+
+      <!-- चारों लेवल के कार्ड्स -->
+      <div id="levelsGrid" class="levels-grid"></div>
+    </section>
+
+    <!-- ==================== 2. लाइव टेस्ट स्क्रीन ==================== -->
+    <section id="testView" class="hidden">
+      <!-- टेस्ट स्टेटस बार -->
+      <div class="card" style="padding:14px 18px;margin-bottom:16px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="activeLevelBadge" class="badge" style="background:var(--primary-soft);color:var(--primary);">लेवल 1</span>
+            <span id="qCounterText" style="font-weight:700;font-size:0.95rem;">प्रश्न 1 / 100</span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:0.9rem;font-weight:700;">
+            <span style="color:var(--correct);">✔ सही: <span id="liveCorrect">0</span></span>
+            <span style="color:var(--wrong);">✘ गलत: <span id="liveWrong">0</span></span>
+            <span style="color:var(--accent);">⏱ <span id="liveTimer">00:00</span></span>
+            <button class="btn btn-accent" style="padding:7px 14px;font-size:0.85rem;" onclick="finishTestPrompt()">📊 परिणाम देखें</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="testProgressFill" class="progress-fill" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="test-layout">
+        <!-- बायाँ भाग: प्रश्न, विकल्प एवं हल -->
+        <div class="card question-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span id="qNumberBadge" class="badge" style="background:var(--accent-soft);color:var(--accent);">प्रश्न #1</span>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button id="bookmarkBtn" class="btn btn-outline" style="padding:6px 12px;font-size:0.82rem;" onclick="toggleBookmark()">☆ चिह्नित करें</button>
+            </div>
+          </div>
+
+          <div id="questionText" class="q-text">प्रश्न लोड हो रहा है...</div>
+
+          <!-- चार विकल्प -->
+          <div id="optionsContainer" class="options-list"></div>
+
+          <!-- सबमिट करने के बाद दिखने वाला उत्तर और व्याख्या बॉक्स -->
+          <div id="solutionContainer" class="solution-box hidden">
+            <div id="resultVerdict" style="font-weight:800;font-size:1rem;margin-bottom:6px;"></div>
+            <div id="correctAnswerLine" style="font-weight:700;font-size:0.94rem;margin-bottom:6px;"></div>
+            <div id="explanationText" style="font-size:0.94rem;color:var(--text);"></div>
+          </div>
+
+          <!-- नियंत्रण बटन -->
+          <div class="action-bar">
+            <button id="prevBtn" class="btn btn-outline" onclick="prevQuestion()">⬅ पिछला</button>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button id="submitBtn" class="btn btn-primary" onclick="submitCurrentAnswer()" disabled>✔ उत्तर सबमिट करें</button>
+              <button id="nextBtn" class="btn btn-accent" onclick="nextQuestion()">अगला प्रश्न ➡</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- दायाँ भाग: 1 से 100 प्रश्न पैलेट -->
+        <aside class="card palette-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <strong style="font-size:0.95rem;">प्रश्न पैलेट (1–100)</strong>
+            <button class="btn btn-outline" style="padding:4px 10px;font-size:0.78rem;" onclick="jumpNextUnanswered()">अगला अनुत्तरित</button>
+          </div>
+
+          <div id="paletteGrid" class="palette-grid"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:0.76rem;color:var(--text-muted);">
+            <span>🟢 सही</span>
+            <span>🔴 गलत</span>
+            <span>⬜ अनुत्तरित</span>
+            <span>🟠 चिह्नित</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. परिणाम एवं समीक्षा स्क्रीन ==================== -->
+    <section id="resultView" class="hidden">
+      <div class="card" style="padding:24px;margin-bottom:18px;text-align:center;">
+        <div id="resultEmoji" style="font-size:3rem;margin-bottom:6px;">🏆</div>
+        <h2 id="resultTitle" style="margin:0 0 6px;font-size:1.45rem;font-weight:800;">परीक्षा परिणाम</h2>
+        <p id="resultSub" style="margin:0 0 18px;color:var(--text-muted);font-size:0.95rem;"></p>
+
+        <div class="stats-grid" style="margin-bottom:18px;">
+          <div class="stat-box">
+            <div class="stat-label">सही उत्तर</div>
+            <div id="resCorrect" class="stat-val" style="color:var(--correct);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">गलत उत्तर</div>
+            <div id="resWrong" class="stat-val" style="color:var(--wrong);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">अनुत्तरित</div>
+            <div id="resSkipped" class="stat-val" style="color:var(--warn);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">प्रतिशत एवं समय</div>
+            <div id="resPercent" class="stat-val" style="color:var(--accent);">0%</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="resumeCurrentLevel()">📝 टेस्ट पर वापस जाएँ</button>
+          <button class="btn btn-outline" onclick="askRestartCurrentLevel()">🔄 यह लेवल पुनः शुरू करें</button>
+          <button class="btn btn-accent" onclick="goHome()">📚 अन्य लेवल चुनें</button>
+        </div>
+      </div>
+
+      <!-- विस्तृत समीक्षा -->
+      <div class="card" style="padding:20px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+          <h3 style="margin:0;font-size:1.1rem;font-weight:800;">सभी प्रश्नों के उत्तर एवं व्याख्या</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-outline review-filter-btn" data-filter="all" onclick="renderReview('all')">सभी (100)</button>
+            <button class="btn btn-outline review-filter-btn" data-filter="correct" onclick="renderReview('correct')">✔ सही</button>
+            <button class="btn btn-outline review-filter-btn" data-filter="wrong" onclick="renderReview('wrong')">✘ गलत</button>
+            <button class="btn btn-outline review-filter-btn" data-filter="skipped" onclick="renderReview('skipped')">⬜ अनुत्तरित</button>
+          </div>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== कस्टम कन्फर्मेशन मॉडल ==================== -->
+  <div id="customModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="modalTitle" style="margin:0 0 8px;font-size:1.12rem;font-weight:800;">पुष्टि करें</h3>
+      <p id="modalMessage" style="margin:0 0 18px;font-size:0.95rem;color:var(--text-muted);"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn btn-outline" onclick="closeModal()">रद्द करें</button>
+        <button id="modalConfirmBtn" class="btn btn-primary">हाँ, आगे बढ़ें</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       रसायन विज्ञान एकक 1: विलयन — 400 NCERT प्रश्न डेटाबैंक (4 लेवल × 100 प्रश्न)
+       प्रारूप: [प्रश्न, [विकल्प A, विकल्प B, विकल्प C, विकल्प D], सही_इंडेक्स (0-3), विस्तृत_हल]
+       ========================================================================= */
+
+    const LEVELS_META = [
+      {
+        id: 1,
+        name: "लेवल 1: आधारभूत स्तर",
+        tag: "Basic • 100 प्रश्न",
+        color: "#7e22ce",
+        bg: "rgba(126,34,206,0.12)",
+        desc: "विलयन के 9 प्रकार (सारणी 1.1), सांद्रता मात्रक (w/w, V/V, w/V, ppm, मोल-अंश, मोलरता, मोललता), विलेयता एवं हेनरी का नियम।"
+      },
+      {
+        id: 2,
+        name: "लेवल 2: मध्यम स्तर",
+        tag: "Intermediate • 100 प्रश्न",
+        color: "#0284c7",
+        bg: "rgba(2,132,199,0.12)",
+        desc: "राउल्ट का नियम, डाल्टन नियम, आदर्श एवं अनादर्श विलयन, धनात्मक व ऋणात्मक विचलन, स्थिरक्वाथी (एजियोट्रॉप) तथा अणुसंख्य गुणधर्म।"
+      },
+      {
+        id: 3,
+        name: "लेवल 3: उन्नत स्तर",
+        tag: "Advanced • 100 प्रश्न",
+        color: "#0f766e",
+        bg: "rgba(15,118,110,0.12)",
+        desc: "वाष्पदाब का आपेक्षिक अवनमन, क्वथनांक उन्नयन (Kb), हिमांक अवनमन (Kf), परासरण दाब (सम/अति/अल्पपरासरी), प्रतिलोम परासरण एवं वान्ट हॉफ गुणक (i)।"
+      },
+      {
+        id: 4,
+        name: "लेवल 4: बोर्ड एवं NEET/JEE मास्टर",
+        tag: "Master • 100 प्रश्न",
+        color: "#d97706",
+        bg: "rgba(217,119,6,0.14)",
+        desc: "NCERT उदाहरणों व अभ्यास प्रश्नों पर आधारित संख्यात्मक गणनाएँ, ग्राफ (चित्र 1.1–1.11), सूत्र, कथन-कारण व तुलनात्मक प्रश्न।"
+      }
+    ];
+
+    const QUESTION_BANK = {
+      /* ======================== लेवल 1 (100 प्रश्न) ======================== */
+      1: [
+        // 1-25: विलयनों के प्रकार एवं दैनिक जीवन के अनुप्रयोग (1.1)
+        ["विलयन की परिभाषा के अनुसार यह दो या दो से अधिक अवयवों का किस प्रकार का मिश्रण होता है?",["विषमांगी मिश्रण","समांगी मिश्रण","निलंबन","पायस"],1,"विलयन दो या दो से अधिक अवयवों का समांगी मिश्रण होता है, जिसमें सभी जगह संघटन व गुण एक समान रहते हैं।"],
+        ["विलयन में सामान्यतः जो अवयव अधिक मात्रा में उपस्थित होता है, उसे क्या कहते हैं?",["विलेय","विलायक","अवक्षेप","उत्प्रेरक"],1,"विलयन में अधिक मात्रा में उपस्थित अवयव विलायक कहलाता है और विलेय कम मात्रा में होता है।"],
+        ["विलयन की भौतिक अवस्था (ठोस, द्रव या गैस) का निर्धारण कौन-सा अवयव करता है?",["विलेय","विलायक","ताप","दाब"],1,"विलायक विलयन की भौतिक अवस्था निर्धारित करता है जिसमें विलयन विद्यमान होता है।"],
+        ["जिन विलयनों में केवल दो अवयव (एक विलेय व एक विलायक) उपस्थित होते हैं, उन्हें क्या कहते हैं?",["त्रिअंगी विलयन","द्विअंगी विलयन","चतुष्क विलयन","संतृप्त विलयन"],1,"दो अवयवों से बने विलयन को द्विअंगी (बाइनरी) विलयन कहते हैं।"],
+        ["पीतल (Brass) किन धातुओं का समांगी ठोस मिश्रण है?",["कॉपर एवं टिन","कॉपर एवं जिंक (एनसीईआरटी पाठ में जिंक व निकैल/ताँबा दिया है)","केवल लोहा व कार्बन","सोना व चाँदी"],1,"एनसीईआरटी पृष्ठ 1 के पाठ में पीतल (जिंक व निकैल का मिश्रण) तथा जर्मन सिल्वर (कॉपर, जिंक व निकैल) का उल्लेख है।"],
+        ["जर्मन सिल्वर किन धातुओं का मिश्रधातु विलयन है?",["कॉपर, जिंक व निकैल","ताँबा एवं टिन","चाँदी एवं सोना","लोहा एवं निकैल"],0,"जर्मन सिल्वर कॉपर, जिंक व निकैल का मिश्रण है (इसमें चाँदी नहीं होती)।"],
+        ["काँसा (Bronze) किन धातुओं का मिश्रण है?",["ताँबा एवं टिन","जिंक एवं निकैल","सोना एवं पारा","सोडियम एवं पारा"],0,"काँसा ताँबे एवं टिन का ठोस विलयन (मिश्रधातु) है।"],
+        ["जल में उपस्थित फ्लुओराइड आयनों (F⁻) की कितनी सांद्रता दंत क्षरण (दाँतों के सड़ने) को रोकती है?",["1.0 ppm","1.5 ppm","5.8 ppm","10 ppm"],0,"जल में 1.0 ppm फ्लुओराइड आयन दंत क्षरण को रोकते हैं।"],
+        ["जल में फ्लुओराइड आयनों की सांद्रता 1.5 ppm होने पर क्या प्रभाव पड़ता है?",["दंत क्षरण रुकता है","दाँतों के कर्बुरित (पीलापन) होने का कारण बनता है","जल मीठा हो जाता है","हड्डियाँ मजबूत होती हैं"],1,"फ्लुओराइड आयनों की 1.5 ppm मात्रा दाँतों के पीलापन (कर्बुरित होने) का कारण होती है।"],
+        ["चूहों के लिए जहर के रूप में किस फ्लुओराइड यौगिक की अधिक सांद्रता का उपयोग किया जाता है?",["कैल्सियम क्लोराइड","सोडियम फ्लुओराइड","पोटैशियम नाइट्रेट","सोडियम कार्बोनेट"],1,"अधिक सांद्रता में फ्लुओराइड जहरीला होता है; सोडियम फ्लुओराइड का उपयोग चूहों के जहर में होता है।"],
+        ["अंतःशिरा (Intravenous) इंजेक्शन हमेशा लवणीय जल में एक निश्चित आयनिक सांद्रता पर क्यों घोले जाते हैं?",["ताकि वह रक्त प्लाज्मा की सांद्रता के सदृश (समपरासारी) रहे","ताकि रंग नीला रहे","ताकि इंजेक्शन ठंडा रहे","ताकि सुई न टूटे"],0,"रक्त कोशिकाओं को सिकुड़ने या फूलने से बचाने हेतु अंतःशिरा इंजेक्शन रक्त प्लाज्मा के समपरासारी (0.9% w/V NaCl) रखे जाते हैं।"],
+        ["सारणी 1.1 के अनुसार कुल कितने प्रकार के द्विअंगी विलयन संभव हैं?",["3","6","9","12"],2,"विलायक (गैस, द्रव, ठोस) × विलेय (गैस, द्रव, ठोस) = कुल 9 प्रकार के द्विअंगी विलयन संभव हैं।"],
+        ["'क्लोरोफॉर्म को नाइट्रोजन गैस में मिश्रित करना' किस प्रकार का विलयन है?",["गैसीय विलयन (द्रव विलेय, गैस विलायक)","द्रव विलयन","ठोस विलयन","पायस"],0,"यहाँ नाइट्रोजन गैस विलायक है और क्लोरोफॉर्म द्रव विलेय है, अतः यह गैसीय विलयन है।"],
+        ["'कपूर का नाइट्रोजन गैस में विलयन' किस प्रकार के विलयन का उदाहरण है?",["ठोस विलयन","गैसीय विलयन (ठोस विलेय, गैस विलायक)","द्रव विलयन","कोलॉइड"],1,"कपूर ठोस विलेय है और नाइट्रोजन गैस विलायक है, अतः यह गैसीय विलयन है।"],
+        ["ऑक्सीजन व नाइट्रोजन गैस का मिश्रण किस प्रकार का विलयन है?",["गैस में गैस का गैसीय विलयन","द्रव में गैस का विलयन","ठोस में गैस का विलयन","विषमांगी मिश्रण"],0,"यह गैस विलेय का गैस विलायक में बना गैसीय विलयन है।"],
+        ["'जल में घुली हुई ऑक्सीजन' किस प्रकार का विलयन है?",["गैसीय विलयन","द्रव विलयन (गैस विलेय, द्रव विलायक)","ठोस विलयन","निलंबन"],1,"इसमें ऑक्सीजन गैस विलेय तथा जल द्रव विलायक है।"],
+        ["'जल में घुली हुई एथेनॉल' किस प्रकार के विलयन का उदाहरण है?",["द्रव विलयन (द्रव विलेय, द्रव विलायक)","गैसीय विलयन","ठोस विलयन","अमिश्रणीय द्रव"],0,"एथेनॉल (द्रव) और जल (द्रव) मिलकर द्रव-द्रव विलयन बनाते हैं।"],
+        ["'जल में घुला हुआ ग्लूकोस' किस प्रकार का विलयन है?",["ठोस विलयन","द्रव विलयन (ठोस विलेय, द्रव विलायक)","गैसीय विलयन","कोलॉइड"],1,"ग्लूकोस ठोस विलेय है और जल द्रव विलायक है।"],
+        ["'हाइड्रोजन का पैलेडियम में विलयन' (अभ्यास प्रश्न 1.2) किस प्रकार के विलयन का उदाहरण है?",["ठोस विलयन (गैस विलेय, ठोस विलायक)","गैसीय विलयन","द्रव विलयन","पायस"],0,"सारणी 1.1 के अनुसार हाइड्रोजन (गैस) का पैलेडियम (ठोस) में विलयन एक ठोस विलयन है।"],
+        ["'पारे का सोडियम के साथ अमलगम' किस प्रकार के विलयन का उदाहरण है?",["ठोस विलयन (द्रव विलेय, ठोस विलायक)","द्रव विलयन (ठोस विलेय, द्रव विलायक)","गैसीय विलयन","विषमांगी मिश्रण"],0,"सारणी 1.1 के अनुसार पारा (द्रव) विलेय व सोडियम (ठोस) विलायक मिलकर ठोस विलयन (अमलगम) बनाते हैं।"],
+        ["'ताँबे का सोने में विलयन' किस प्रकार का विलयन है?",["ठोस विलयन (ठोस विलेय, ठोस विलायक)","द्रव विलयन","गैसीय विलयन","निलंबन"],0,"ताँबा (ठोस) और सोना (ठोस) मिलकर ठोस-ठोस विलयन बनाते हैं।"],
+        ["निम्नलिखित में से किस ठोस विलयन में विलेय द्रव अवस्था में होता है?",["हाइड्रोजन का पैलेडियम में विलयन","पारे का सोडियम के साथ अमलगम","ताँबे का सोने में विलयन","कपूर का नाइट्रोजन में विलयन"],1,"सोडियम अमलगम में पारा द्रव विलेय है और सोडियम ठोस विलायक है।"],
+        ["निम्नलिखित में से किस विलयन में विलेय गैस और विलायक ठोस होता है?",["सोडा जल","हाइड्रोजन का पैलेडियम में विलयन","वायु","कपूर का नाइट्रोजन में विलयन"],1,"पैलेडियम धातु (ठोस विलायक) अपने भीतर हाइड्रोजन गैस (विलेय) को अधिशोषित कर ठोस विलयन बनाती है।"],
+        ["गुणात्मक रूप से 'तनु विलयन' और 'सांद्र विलयन' शब्दों का उपयोग करने की मुख्य सीमा क्या है?",["यह वास्तविकता में अत्यधिक भ्रम उत्पन्न करता है, अतः मात्रात्मक वर्णन आवश्यक है","ये केवल गैसों के लिए हैं","ये केवल ठोसों के लिए हैं","इनकी कोई सीमा नहीं है"],0,"तनु व सांद्र सापेक्ष शब्द हैं जो भ्रम पैदा करते हैं, इसलिए सांद्रता को मात्रात्मक मात्रकों में व्यक्त किया जाता है।"],
+        ["दैनिक जीवन में हमारे आसपास पाए जाने वाले अधिकांश पदार्थ किस रूप में होते हैं?",["दो या अधिक शुद्ध पदार्थों के मिश्रण (विलयन) के रूप में","शत-प्रतिशत शुद्ध तत्व के रूप में","केवल प्लाज्मा अवस्था में","केवल निर्वात में"],0,"एनसीईआरटी पृष्ठ 1 के अनुसार सामान्य जीवन में हम बहुत कम शुद्ध पदार्थों से परिचित हैं; अधिकांशतः ये मिश्रण होते हैं।"],
+
+        // 26-55: सांद्रता को व्यक्त करने के मात्रक (1.2)
+        ["'जल में 10% (w/w) ग्लूकोस विलयन' का क्या तात्पर्य है?",["10 g ग्लूकोस को 100 g जल में घोला गया है","10 g ग्लूकोस को 90 g जल में घोलने पर 100 g विलयन प्राप्त हुआ","10 g ग्लूकोस 100 mL जल में घुला है","10 मोल ग्लूकोस 1 लीटर जल में घुला है"],1,"10% (w/w) का अर्थ है कुल 100 g विलयन में 10 g विलेय (ग्लूकोस) तथा 90 g विलायक (जल) उपस्थित है।"],
+        ["व्यावसायिक ब्लीचिंग विलयन में सोडियम हाइपोक्लोराइट (NaOCl) का जल में कितना द्रव्यमान प्रतिशत होता है?",["1.0%","3.62%","10.0%","35.0%"],1,"एनसीईआरटी पृष्ठ 2 के अनुसार व्यावसायिक ब्लीचिंग विलयन में सोडियम हाइपोक्लोराइट का जल में 3.62 द्रव्यमान प्रतिशत होता है।"],
+        ["'एथेनॉल का जल में 10% (V/V) विलयन' का सही अर्थ क्या है?",["10 mL एथेनॉल को 100 mL जल में मिलाया गया","10 mL एथेनॉल को इतने जल में घोला गया कि विलयन का कुल आयतन 100 mL हो जाए","10 g एथेनॉल 100 g विलयन में है","10 mL एथेनॉल 90 g जल में है"],1,"10% (V/V) में 10 mL एथेनॉल में जल मिलाकर विलयन का कुल आयतन 100 mL बनाया जाता है।"],
+        ["वाहनों के इंजन को ठंडा करने (हिमरोधी/एंटीफ्रीज) के लिए एथिलीन ग्लाइकॉल का कितने प्रतिशत (V/V) विलयन उपयोग होता है?",["10% (V/V)","20% (V/V)","35% (V/V)","68% (V/V)"],2,"एथिलीन ग्लाइकॉल का 35% (V/V) विलयन वाहनों के रेडिएटर में हिमरोधी के रूप में प्रयुक्त होता है।"],
+        ["35% (V/V) एथिलीन ग्लाइकॉल हिमरोधी विलयन जल के हिमांक को घटाकर कितना कर देता है?",["273.15 K (0°C)","255.4 K (-17.6°C)","263.0 K (-10°C)","240.0 K (-33°C)"],1,"यह हिमरोधी जल के हिमांक को घटाकर 255.4 K (-17.6°C) तक कम कर देता है।"],
+        ["औषधियों व फार्मेसी में सामान्यतः किस सांद्रता इकाई का उपयोग किया जाता है?",["मोललता","द्रव्यमान-आयतन प्रतिशत (w/V)","मोल-अंश","ppm"],1,"द्रव्यमान-आयतन प्रतिशत (w/V), अर्थात् 100 mL विलयन में घुले विलेय का द्रव्यमान, औषधियों व फार्मेसी में प्रयुक्त होता है।"],
+        ["जब विलयन में विलेय की मात्रा अत्यंत सूक्ष्म हो, तो सांद्रता को किस मात्रक में व्यक्त करना सर्वाधिक उपयुक्त है?",["मोलरता","द्रव्यमान प्रतिशत","पार्ट्स पर मिलियन (ppm)","मोललता"],2,"अत्यंत सूक्ष्म सांद्रता के लिए पार्ट्स पर मिलियन (ppm) उपयुक्त मात्रक है।"],
+        ["एक लीटर (1030 g) समुद्री जल में लगभग 6 × 10⁻³ g ऑक्सीजन घुली होती है; यह सांद्रता कितने ppm के बराबर है?",["1.0 ppm","1.5 ppm","5.8 ppm","15 ppm"],2,"(6 × 10⁻³ g / 1030 g) × 10⁶ ≈ 5.8 g प्रति 10⁶ g समुद्री जल अर्थात् 5.8 ppm।"],
+        ["जल अथवा वायुमंडल में प्रदूषकों की सांद्रता को प्रायः किस मात्रक में प्रदर्शित किया जाता है?",["mol L⁻¹","µg mL⁻¹ अथवा ppm","g kg⁻¹","kg L⁻¹"],1,"एनसीईआरटी पृष्ठ 3 के अनुसार प्रदूषकों की सांद्रता प्रायः µg mL⁻¹ अथवा ppm में प्रदर्शित की जाती है।"],
+        ["किसी विलयन में उपस्थित सभी अवयवों के मोल-अंशों (x₁ + x₂ + ... + xᵢ) का योग सदैव कितना होता है?",["0","0.5","1","100"],2,"सभी अवयवों के मोल-अंशों का योग सदैव 1 होता है।"],
+        ["यदि किसी द्विअंगी विलयन में अवयव A का मोल-अंश 0.068 है, तो अवयव B का मोल-अंश कितना होगा?",["0.068","0.932","1.068","0.500"],1,"x_B = 1 - x_A = 1 - 0.068 = 0.932 (उदाहरण 1.1)।"],
+        ["मोल-अंश किस प्रकार की राशि है?",["मात्रकहीन (विमाहीन) राशि","mol L⁻¹ मात्रक वाली","mol kg⁻¹ मात्रक वाली","बार मात्रक वाली"],0,"मोल-अंश समान राशियों (मोल / मोल) का अनुपात होने के कारण एक मात्रकहीन राशि है।"],
+        ["एक लीटर (1 dm³) विलयन में घुले हुए विलेय के मोलों की संख्या को क्या कहते हैं?",["मोललता (m)","मोलरता (M)","मोल-अंश (x)","नॉर्मलता (N)"],1,"एक लीटर विलयन में विलीन विलेय के मोलों की संख्या उस विलयन की मोलरता (M) कहलाती है।"],
+        ["मोलरता (M) का SI व्युत्पन्न मात्रक क्या है?",["mol kg⁻¹","mol L⁻¹ या mol dm⁻³","g L⁻¹","kg m⁻³"],1,"मोलरता की इकाई mol L⁻¹ या mol dm⁻³ होती है।"],
+        ["1 kg (1000 g) विलायक में उपस्थित विलेय के मोलों की संख्या को क्या कहते हैं?",["मोलरता (M)","मोललता (m)","द्रव्यमान प्रतिशत","आंशिक दाब"],1,"1 kg विलायक में घुले विलेय के मोलों की संख्या को विलयन की मोललता (m) कहते हैं।"],
+        ["मोललता (m) का मात्रक क्या है?",["mol L⁻¹","mol kg⁻¹","g mol⁻¹","मात्रकहीन"],1,"मोललता की इकाई mol kg⁻¹ होती है।"],
+        ["निम्नलिखित सांद्रता मात्रकों में से कौन-सा मात्रक तापमान में परिवर्तन से प्रभावित होता है?",["द्रव्यमान प्रतिशत (w/w)","मोललता (m)","मोल-अंश (x)","मोलरता (M)"],3,"मोलरता विलयन के आयतन पर निर्भर करती है और आयतन ताप के साथ बदलता है, अतः मोलरता ताप पर निर्भर करती है।"],
+        ["द्रव्यमान प्रतिशत, ppm, मोल-अंश तथा मोललता ताप पर निर्भर क्यों नहीं करते?",["क्योंकि ये सभी द्रव्यमान पर आधारित हैं और द्रव्यमान ताप के साथ नहीं बदलता","क्योंकि ये केवल गैसों के लिए हैं","क्योंकि इनका मान शून्य होता है","क्योंकि इनमें आयतन होता है"],0,"द्रव्यमान तापमान से अप्रभावित रहता है, जबकि आयतन तापमान बदलने पर परिवर्तित होता है।"],
+        ["'1.00 m KCl का जलीय विलयन' का सही अर्थ क्या है?",["1 mol (74.5 g) KCl को 1000 g (1 kg) जल में घोला गया है","74.5 g KCl को 1000 mL विलयन में घोला गया है","100 g KCl 1 kg जल में है","1 g KCl 1 kg विलयन में है"],0,"1.00 m (मोलल) का अर्थ 1 kg विलायक (जल) में 1 मोल (74.5 g) KCl घुलना है।"],
+        ["0.25 M NaOH के 1 लीटर विलयन में NaOH का कितना द्रव्यमान घुला होगा? (NaOH का मोलर द्रव्यमान = 40 g mol⁻¹)",["40 g","20 g","10 g","5 g"],2,"0.25 mol × 40 g mol⁻¹ = 10 g NaOH।"],
+        ["मोलरता तथा मोललता की परिभाषा में हर (Denominator) में क्रमशः क्या लिया जाता है?",["विलयन का लीटर में आयतन तथा विलायक का किलोग्राम में द्रव्यमान","विलायक का आयतन तथा विलयन का द्रव्यमान","दोनों में विलयन का द्रव्यमान","दोनों में विलायक का आयतन"],0,"मोलरता = विलेय के मोल / विलयन का आयतन (L); मोललता = विलेय के मोल / विलायक का द्रव्यमान (kg)।"],
+        ["शुद्ध जल की मोलरता लगभग कितनी होती है? (जल का घनत्व = 1 g mL⁻¹ तथा मोलर द्रव्यमान = 18 g mol⁻¹)",["18 M","55.5 M","100 M","1 M"],1,"1000 g जल में मोल = 1000 / 18 = 55.55 mol; अतः 1 लीटर शुद्ध जल की मोलरता 55.5 M होती है।"],
+        ["यदि 22 g बेन्जीन में 22 g कार्बन टेट्राक्लोराइड घुली हो (पाठ्यनिहित प्रश्न 1.1), तो बेन्जीन का द्रव्यमान प्रतिशत क्या होगा?",["22%","44%","50%","78%"],2,"कुल द्रव्यमान = 22 + 22 = 44 g; बेन्जीन % = (22 / 44) × 100 = 50%।"],
+        ["किसी विलयन को तनु (Dilute) करने पर इनमें से कौन-सी राशि अपरिवर्तित रहती है?",["विलयन का आयतन","मोलरता","विलेय के मोलों की संख्या","सांद्रता"],2,"तनुकरण (पानी मिलाने) से विलयन का आयतन बढ़ता है और मोलरता घटती है, किंतु विलेय के कुल मोल (M₁V₁ = M₂V₂) स्थिर रहते हैं।"],
+        ["30 mL, 0.5 M H₂SO₄ को तनु करके 500 mL बनाने पर (पाठ्यनिहित प्रश्न 1.3 ख) विलयन की मोलरता कितनी होगी?",["0.03 M","0.30 M","0.003 M","3.0 M"],0,"M₁V₁ = M₂V₂ ➔ 0.5 × 30 = M₂ × 500 ➔ M₂ = 15 / 500 = 0.03 M।"],
+
+        // 56-100: विलेयता एवं हेनरी का नियम (1.3)
+        ["'समान-समान को घोलता है' (Like dissolves like) सिद्धांत का क्या अर्थ है?",["ध्रुवीय विलेय ध्रुवीय विलायकों में तथा अध्रुवीय विलेय अध्रुवीय विलायकों में घुलते हैं","ठोस केवल ठोस में घुलता है","गैस केवल ठोस में घुलती है","सभी पदार्थ जल में घुलते हैं"],0,"समान अंतराआण्विक अन्योन्यक्रियाओं वाले पदार्थ एक-दूसरे में घुलते हैं।"],
+        ["सोडियम क्लोराइड (NaCl) एवं शर्करा जल में आसानी से घुल जाते हैं, जबकि नैफ्थैलीन व ऐन्थ्रासीन किसमें आसानी से घुलते हैं?",["जल में","बेन्जीन (अध्रुवीय विलायक) में","नमक के घोल में","किसी में नहीं"],1,"नैफ्थैलीन और ऐन्थ्रासीन अध्रुवीय हैं, अतः वे अध्रुवीय विलायक बेन्जीन में घुलते हैं।"],
+        ["ठोस विलेय के द्रव विलायक में घुलने की प्रक्रिया को क्या कहते हैं?",["क्रिस्टलीकरण","विलीनीकरण (घुलना)","संघनन","ऊर्ध्वपातन"],1,"विलेय कणों के विलायक में घुलकर सांद्रता बढ़ाने की क्रिया विलीनीकरण कहलाती है।"],
+        ["विलयन में से कुछ विलेय कणों के ठोस विलेय कणों से टकराकर विलयन से अलग होने की प्रक्रिया क्या कहलाती है?",["विलीनीकरण","क्रिस्टलीकरण","परासरण","विसरण"],1,"विलयन से विलेय कणों के पृथक होकर ठोस रूप में आने को क्रिस्टलीकरण कहते हैं।"],
+        ["संतृप्त विलयन में विलीनीकरण की दर और क्रिस्टलीकरण की दर के बीच क्या संबंध होता है?",["विलीनीकरण की दर अधिक होती है","क्रिस्टलीकरण की दर अधिक होती है","दोनों प्रक्रियाओं की गति समान होती है (गतिक साम्य)","दोनों रुक जाती हैं"],2,"संतृप्त विलयन में विलीनीकरण और क्रिस्टलीकरण की दर बराबर होती है और गतिक साम्य स्थापित रहता है।"],
+        ["वह विलयन जिसमें दिए गए ताप एवं दाब पर और अधिक विलेय नहीं घोला जा सके, क्या कहलाता है?",["असंतृप्त विलयन","संतृप्त विलयन","तनु विलयन","अतिपरासरी विलयन"],1,"अधिकतम घुले हुए विलेय वाला विलयन जो बिना घुले विलेय से गतिक साम्य में हो, संतृप्त विलयन कहलाता है।"],
+        ["यदि किसी ठोस के विलायक में घुलने की प्रक्रिया ऊष्माशोषी (Δ_घुलन H > 0) हो, तो ले-शातैलिये नियम के अनुसार ताप बढ़ाने पर विलेयता पर क्या प्रभाव पड़ेगा?",["विलेयता बढ़ेगी","विलेयता घटेगी","अपरिवर्तित रहेगी","शून्य हो जाएगी"],0,"ऊष्माशोषी प्रक्रिया (ΔH > 0) में ताप बढ़ाने पर साम्य अग्र दिशा में जाता है और विलेयता बढ़ती है।"],
+        ["यदि किसी ठोस के घुलने की प्रक्रिया ऊष्माक्षेपी (Δ_घुलन H < 0) हो, तो ताप बढ़ाने पर विलेयता पर क्या प्रभाव पड़ेगा?",["विलेयता बढ़ेगी","विलेयता घटेगी","अपरिवर्तित रहेगी","अनंत हो जाएगी"],1,"ऊष्माक्षेपी प्रक्रिया (ΔH < 0) में ताप बढ़ाने पर विलेयता घटती है।"],
+        ["ठोसों की द्रवों में विलेयता पर दाब का कोई सार्थक प्रभाव क्यों नहीं पड़ता?",["क्योंकि ठोस एवं द्रव अत्यधिक असंपीड्य होते हैं","क्योंकि दाब का कोई अस्तित्व नहीं है","क्योंकि ठोस उड़ जाते हैं","क्योंकि द्रव जम जाते हैं"],0,"ठोस व द्रव अत्यधिक असंपीड्य होने के कारण दाब परिवर्तन से लगभग अप्रभावित रहते हैं।"],
+        ["गैसों की द्रवों में विलेयता दाब बढ़ाने पर कैसे परिवर्तित होती है?",["बढ़ती है","घटती है","अपरिवर्तित रहती है","शून्य हो जाती है"],0,"दाब बढ़ाने पर विलयन की सतह से टकराने वाले गैसीय कणों की दर बढ़ती है, जिससे विलेयता बढ़ती है।"],
+        ["स्थिर ताप पर किसी गैस की द्रव में विलेयता विलयन की सतह पर पड़ने वाले गैस के आंशिक दाब के समानुपाती होती है—यह किसका नियम है?",["राउल्ट का नियम","हेनरी का नियम","वान्ट हॉफ नियम","बॉयल का नियम"],1,"यह हेनरी का नियम है: p = K_H · x।"],
+        ["हेनरी के नियम के गणितीय रूप p = K_H x में K_H क्या है?",["मोलल उन्नयन स्थिरांक","हेनरी स्थिरांक","गैस स्थिरांक","वान्ट हॉफ गुणक"],1,"K_H को हेनरी स्थिरांक कहते हैं।"],
+        ["हेनरी स्थिरांक (K_H) का मात्रक क्या होता है?",["mol L⁻¹","दाब के मात्रक के समान (जैसे bar, kbar, torr, atm)","K kg mol⁻¹","मात्रकहीन"],1,"चूँकि x (मोल-अंश) मात्रकहीन है, अतः p = K_H x में K_H का मात्रक वही होता है जो दाब (p) का है।"],
+        ["चित्र 1.2 में साइक्लोहेक्सेन में HCl के आंशिक दाब (p) और मोल-अंश (x) के बीच खींची गई सरल रेखा का ढाल (Slope) किसे व्यक्त करता है?",["मोललता","हेनरी स्थिरांक K_H को","1 / K_H को","परासरण दाब को"],1,"p = K_H x एक सरल रेखा (y = mx) है जिसका ढाल (m) हेनरी स्थिरांक K_H को दर्शाता है।"],
+        ["समान ताप पर विभिन्न गैसों के लिए K_H का मान भिन्न-भिन्न होता है। इससे क्या निष्कर्ष निकलता है?",["K_H का मान गैस की प्रकृति पर निर्भर करता है","K_H सभी गैसों के लिए सार्वत्रिक है","K_H केवल दाब पर निर्भर है","गैसें नहीं घुलतीं"],0,"विभिन्न गैसों के लिए K_H अलग-अलग होना दर्शाता है कि यह गैस की प्रकृति पर निर्भर करता है।"],
+        ["दिए गए दाब पर किसी गैस के लिए K_H का मान जितना अधिक होगा, द्रव में उस गैस की विलेयता उतनी ही—",["अधिक होगी","कम होगी","समान रहेगी","दोगुनी होगी"],1,"x = p / K_H से स्पष्ट है कि K_H अधिक होने पर मोल-अंश (विलेयता) कम होती है।"],
+        ["सारणी 1.2 के अनुसार 298 K पर जल में निम्नलिखित में से किस गैस का K_H मान सबसे कम (अर्थात् विलेयता सर्वाधिक) है?",["He (144.97 kbar)","N₂ (76.48 kbar)","CO₂ (1.67 kbar)","फॉर्मेल्डीहाइड (1.83 × 10⁻⁵ kbar)"],3,"फॉर्मेल्डीहाइड का K_H (1.83 × 10⁻⁵ kbar) न्यूनतम है, अतः जल में इसकी विलेयता सर्वाधिक है।"],
+        ["ताप बढ़ाने पर गैसों के लिए हेनरी स्थिरांक (K_H) के मान पर क्या प्रभाव पड़ता है?",["K_H का मान बढ़ता है (जिससे विलेयता घटती है)","K_H का मान घटता है","K_H स्थिर रहता है","K_H शून्य हो जाता है"],0,"सारणी 1.2 के अनुसार N₂ (293 K पर 76.48 kbar से 303 K पर 88.84 kbar) व O₂ में ताप बढ़ने पर K_H बढ़ता है।"],
+        ["जलीय जीवों (मछलियों आदि) के लिए गर्म जल की तुलना में ठंडे जल में रहना अधिक आरामदायक क्यों होता है?",["क्योंकि ठंडे जल में K_H कम होता है और घुली हुई ऑक्सीजन की मात्रा अधिक होती है","क्योंकि गर्म जल में ऑक्सीजन अधिक होती है","क्योंकि ठंडा जल हल्का होता है","क्योंकि गर्म जल में नमक नहीं होता"],0,"कम ताप पर O₂ की जल में विलेयता अधिक होती है, जिससे जलीय जीवों को पर्याप्त ऑक्सीजन मिलती है।"],
+        ["गैसों का द्रवों में विलीनीकरण किस प्रकार की ऊष्मागतिकी प्रक्रिया है?",["ऊष्माशोषी प्रक्रिया","ऊष्माक्षेपी प्रक्रिया (ΔH < 0)","समतापी शून्य ऊर्जा प्रक्रिया","नाभिकीय प्रक्रिया"],1,"गैसों का द्रव में घुलना संघनन के समकक्ष एक ऊष्माक्षेपी प्रक्रिया है, अतः ताप बढ़ाने पर विलेयता घटती है।"],
+        ["सोडा-जल एवं शीतल पेयों में CO₂ की विलेयता बढ़ाने के लिए बोतलों को किस स्थिति में बंद किया जाता है?",["कम दाब पर","अधिक दाब पर","उच्च ताप पर","निर्वात में"],1,"हेनरी नियम के अनुसार अधिक दाब पर CO₂ की विलेयता बढ़ती है, अतः बोतलें उच्च दाब पर सील की जाती हैं।"],
+        ["गहरे समुद्र में गोताखोरों के सतह की ओर लौटने पर रुधिर में किस गैस के बुलबुले बनने से 'बेंड्स' (Bends) नामक जानलेवा स्थिति उत्पन्न होती है?",["ऑक्सीजन","नाइट्रोजन","हीलियम","कार्बन डाइऑक्साइड"],1,"सतह पर आते समय दाब घटने से रक्त में घुली नाइट्रोजन बाहर निकलकर बुलबुले बनाती है जो केशिकाओं को अवरुद्ध कर 'बेंड्स' उत्पन्न करती है।"],
+        ["बेंड्स तथा नाइट्रोजन के जहरीले प्रभाव से बचने के लिए गोताखोरों के श्वास टैंकों में वायु को किस गैस से तनु किया जाता है?",["आर्गन","हीलियम","हाइड्रोजन","क्लोरिन"],1,"हीलियम की रक्त में विलेयता अत्यंत कम होती है, अतः टैंकों में हीलियम मिलाकर तनु की गई वायु भरी जाती है।"],
+        ["गोताखोरों के टैंकों में भरी जाने वाली गैसों का सही प्रतिशत संघटन क्या होता है?",["11.7% हीलियम, 56.2% नाइट्रोजन तथा 32.1% ऑक्सीजन","50% हीलियम व 50% ऑक्सीजन","78% नाइट्रोजन व 21% ऑक्सीजन","20% हीलियम व 80% नाइट्रोजन"],0,"एनसीईआरटी पृष्ठ 9 के अनुसार टैंक में 11.7% He, 56.2% N₂ तथा 32.1% O₂ होती है।"],
+        ["अधिक ऊँचाई वाले स्थानों पर पर्वतारोहियों के रुधिर व ऊतकों में ऑक्सीजन की सांद्रता कम होने से कमजोरी व स्पष्ट न सोच पाने के लक्षण क्या कहलाते हैं?",["बेंड्स","ऐनॉक्सिया (Anoxia)","शोफ (Edema)","कर्बुरण"],1,"कम आंशिक दाब के कारण ऊतकों में O₂ की कमी से होने वाली इस अवस्था को ऐनॉक्सिया कहते हैं।"],
+        ["अधिक ऊँचाई पर ऑक्सीजन का आंशिक दाब सतही स्थानों की तुलना में कैसा होता है?",["कम होता है","अधिक होता है","समान होता है","दोगुना होता है"],0,"अधिक ऊँचाई पर वायुमंडलीय दाब कम होने से O₂ का आंशिक दाब कम होता है।"],
+        ["1 लीटर जल में जल के मोलों की संख्या कितनी मानी जाती है (उदाहरण 1.4)?",["18 मोल","55.5 मोल","100 मोल","1000 मोल"],1,"1000 g / 18 g mol⁻¹ = 55.5 मोल।"],
+        ["हेनरी के नियम की सीमाओं के संदर्भ में यह नियम कब सर्वोत्तम लागू होता है?",["जब दाब बहुत अधिक न हो और ताप बहुत कम न हो, तथा गैस विलायक से रासायनिक अभिक्रिया न करे","केवल अत्यधिक उच्च दाब पर","केवल जब गैस विलायक में आयनित हो जाए","केवल ठोसों पर"],0,"तनु विलयनों, मध्यम दाब व ताप तथा गैर-अभिक्रियाशील गैसों के लिए हेनरी नियम सटीक लागू होता है।"],
+        ["सारणी 1.2 के अनुसार 293 K पर जल में He, H₂, N₂ और O₂ की विलेयता का बढ़ता क्रम क्या होगा?",["He < N₂ < H₂ < O₂","O₂ < H₂ < N₂ < He","N₂ < O₂ < He < H₂","सभी बराबर"],0,"K_H मान: He (144.97) > N₂ (76.48) > H₂ (69.16) > O₂ (34.86); जिसका K_H जितना कम उसकी विलेयता उतनी अधिक।"],
+        ["लेवल 1 का अंतिम प्रश्न: चित्र 1.1 (क) व (ख) में पिस्टन पर भार W₁ से बढ़ाकर W₁+W₂+W₃ करने पर विलयन में घुली गैस की मात्रा पर क्या प्रभाव दिखता है?",["विलयन में घुले गैस कणों की संख्या बढ़ जाती है","विलयन से सारी गैस बाहर निकल जाती है","कोई परिवर्तन नहीं होता","विलायक जम जाता है"],0,"पिस्टन पर दाब बढ़ाने से इकाई आयतन में गैस कण बढ़ते हैं और अधिक गैस द्रव में घुलती है।"]
+      ],
+
+      /* ======================== लेवल 2 (100 प्रश्न) ======================== */
+      2: [
+        // 1-30: राउल्ट का नियम (1.4)
+        ["वाष्पशील द्रवों के विलयन में प्रत्येक अवयव का आंशिक वाष्प दाब विलयन में उसके मोल-अंश के समानुपाती होता है—यह नियम किसने (1886 में) दिया?",["हेनरी ने","फ्रेंसियस मार्टे राउल्ट ने","वान्ट हॉफ ने","डाल्टन ने"],1,"फ्रेंच रसायनज्ञ फ्रेंसियस मार्टे राउल्ट ने 1886 में यह मात्रात्मक संबंध दिया।"],
+        ["दो वाष्पशील द्रवों 1 व 2 के द्विअंगी विलयन में अवयव 1 का आंशिक दाब p₁ किस समीकरण से व्यक्त होता है?",["p₁ = p₁⁰ x₁","p₁ = p₁⁰ / x₁","p₁ = p₁⁰ + x₁","p₁ = x₁ / p₁⁰"],0,"राउल्ट के नियमानुसार p₁ = p₁⁰ x₁, जहाँ p₁⁰ शुद्ध घटक 1 का वाष्प दाब है।"],
+        ["डाल्टन के आंशिक दाब के नियमानुसार बंद पात्र में विलयन का कुल वाष्प दाब (p_कुल) क्या होता है?",["p₁ - p₂","p₁ + p₂","p₁ × p₂","p₁ / p₂"],1,"कुल वाष्प दाब सभी वाष्पशील अवयवों के आंशिक वाष्प दाबों के योग (p_कुल = p₁ + p₂) के बराबर होता है।"],
+        ["समीकरण p_कुल = p₁⁰ + (p₂⁰ - p₁⁰) x₂ से क्या निष्कर्ष निकलता है?",["कुल वाष्प दाब अवयव 2 के मोल-अंश x₂ के साथ रेखीय रूप से परिवर्तित होता है","कुल दाब x₂ के वर्ग के समानुपाती है","कुल दाब सदैव शून्य रहता है","ग्राफ परवलयाकार होता है"],0,"यह y = c + mx रूप का रैखिक समीकरण है, अतः p_कुल व x₂ का आलेख एक सरल रेखा होता है।"],
+        ["चित्र 1.3 में जब x₁ = 1 तथा x₂ = 0 होता है, तो विलयन का कुल वाष्प दाब किसके बराबर होता है?",["p₂⁰ के","p₁⁰ के","शून्य के","p₁⁰ + p₂⁰ के"],1,"जब x₁ = 1 (केवल शुद्ध घटक 1) हो, तो कुल वाष्प दाब शुद्ध घटक 1 के वाष्प दाब p₁⁰ के बराबर होता है।"],
+        ["साम्यावस्था में वाष्प प्रावस्था में अवयव 1 का मोल-अंश y₁ ज्ञात करने का सही सूत्र क्या है?",["y₁ = p₁ / p_कुल","y₁ = p_कुल / p₁","y₁ = p₁ × p_कुल","y₁ = x₁ + x₂"],0,"डाल्टन के आंशिक दाब के नियम से p₁ = y₁ p_कुल ➔ y₁ = p₁ / p_कुल।"],
+        ["उदाहरण 1.5 (क्लोरोफॉर्म व डाइक्लोरोमेथेन) से निकाला गया महत्वपूर्ण निष्कर्ष क्या है?",["साम्यावस्था में वाष्प प्रावस्था हमेशा उस अवयव की धनी होती है जो अधिक वाष्पशील होता है","वाष्प प्रावस्था में कम वाष्पशील अवयव अधिक होता है","दोनों अवयव वाष्प में सदैव बराबर होते हैं","वाष्प प्रावस्था में कोई अवयव नहीं होता"],0,"अधिक वाष्पशील घटक (उच्च शुद्ध वाष्प दाब वाला) वाष्प प्रावस्था में अपेक्षाकृत अधिक मोल-अंश रखता है।"],
+        ["राउल्ट का नियम हेनरी के नियम की एक विशेष स्थिति कब बन जाता है?",["जब हेनरी स्थिरांक K_H का मान शुद्ध घटक के वाष्प दाब pᵢ⁰ के बराबर हो जाए","जब K_H = 0 हो","जब xᵢ = 0 हो","जब दाब अनंत हो"],0,"p = K_H x तथा pᵢ = pᵢ⁰ xᵢ की तुलना करने पर स्पष्ट है कि K_H = pᵢ⁰ होने पर राउल्ट नियम हेनरी नियम की विशेष स्थिति है।"],
+        ["किसी शुद्ध विलायक में अवाष्पशील विलेय मिलाने पर विलयन का वाष्प दाब शुद्ध विलायक की तुलना में कैसा हो जाता है?",["बढ़ जाता है","कम हो जाता है","समान रहता है","दोगुना हो जाता है"],1,"अवाष्पशील विलेय मिलाने से विलयन का वाष्प दाब शुद्ध विलायक के वाष्प दाब से कम हो जाता है।"],
+        ["अवाष्पशील विलेय मिलाने पर विलायक के वाष्प दाब में कमी आने का आण्विक कारण क्या है (चित्र 1.4)?",["विलयन की सतह पर विलेय कण भी स्थान घेर लेते हैं, जिससे सतह छोड़कर वाष्प में जाने वाले विलायक अणुओं की संख्या घट जाती है","विलेय अणु विलायक को सोख लेते हैं","पात्र छोटा हो जाता है","ताप कम हो जाता है"],0,"सतह का विलायक अणुओं से घिरा भाग कम हो जाने से वाष्पन की दर घट जाती है।"],
+        ["विलायक के वाष्प दाब में कमी किस कारक पर निर्भर करती है?",["अवाष्पशील विलेय की रासायनिक प्रकृति पर","विलयन में उपस्थित अवाष्पशील विलेय की मात्रा (कणों की संख्या) पर","विलेय के रंग पर","पात्र के आकार पर"],1,"1 kg जल में 1.0 मोल सुक्रोस या 1.0 मोल यूरिया मिलाने पर वाष्प दाब में कमी लगभग समान होती है; यह केवल मात्रा पर निर्भर करती है।"],
+        ["जब विलेय अवाष्पशील होता है, तो द्विअंगी विलयन का कुल वाष्प दाब किसके बराबर होता है?",["केवल विलायक के आंशिक वाष्प दाब (p₁ = x₁ p₁⁰) के","केवल विलेय के वाष्प दाब के","शून्य के","p₁⁰ + p₂⁰ के"],0,"अवाष्पशील विलेय वाष्प प्रावस्था में नहीं जाता, अतः कुल वाष्प दाब केवल विलायक के वाष्प दाब p₁ = x₁ p₁⁰ के बराबर होता है।"],
+        ["चित्र 1.5 के अनुसार यदि कोई विलयन सभी सांद्रणों पर राउल्ट नियम का पालन करे, तो विलायक के वाष्प दाब (p₁) और मोल-अंश (x_विलायक) के बीच ग्राफ कैसा होगा?",["मूल बिंदु (0) से p₁⁰ तक जाती हुई एक सरल रेखा","क्षैतिज रेखा","उल्टा वक्र","ऊर्ध्वाधर रेखा"],0,"p₁ = p₁⁰ x₁ एक सरल रेखा है जो x₁ = 0 पर शून्य से x₁ = 1 पर p₁⁰ तक जाती है।"],
+        ["चित्र 1.3 में असतत रेखाएँ I और II तथा ठोस रेखा III क्रमशः किसे प्रदर्शित करती हैं?",["I: p₁, II: p₂, III: कुल वाष्प दाब (p_कुल = p₁ + p₂)","I: कुल दाब, II: p₁, III: p₂","तीनों कुल दाब","तीनों p₁⁰"],0,"चित्र 1.3 में रेखा I घटक 1 का आंशिक दाब, रेखा II घटक 2 का आंशिक दाब और रेखा III कुल वाष्प दाब दर्शाती है।"],
+        ["यदि p₁⁰ = 200 mm Hg तथा p₂⁰ = 400 mm Hg हो और दोनों का सममोलर मिश्रण (x₁ = 0.5, x₂ = 0.5) आदर्श विलयन बनाए, तो कुल वाष्प दाब कितना होगा?",["200 mm Hg","300 mm Hg","400 mm Hg","600 mm Hg"],1,"p_कुल = 0.5 × 200 + 0.5 × 400 = 100 + 200 = 300 mm Hg।"],
+        ["उपरोक्त प्रश्न (p₁ = 100 mm Hg, p₂ = 200 mm Hg, p_कुल = 300 mm Hg) में वाष्प प्रावस्था में घटक 2 का मोल-अंश (y₂) कितना होगा?",["0.33","0.50","0.67","0.75"],2,"y₂ = p₂ / p_कुल = 200 / 300 = 2/3 ≈ 0.67 (अधिक वाष्पशील घटक वाष्प में अधिक है)।"],
+        ["किसी दिए गए ताप पर साम्यावस्था में द्रव की वाष्प द्वारा द्रव प्रावस्था पर डाला गया दाब क्या कहलाता है?",["परासरण दाब","वाष्प दाब","वायुमंडलीय दाब","आंशिक गैसीय दाब"],1,"साम्यावस्था पर वाष्प द्वारा द्रव की सतह पर डाला गया दाब उस द्रव का वाष्प दाब कहलाता है।"],
+        ["निम्नलिखित में से किस ठोस विलेय को कार्बन डाइसल्फाइड (CS₂) में घोलकर विलयन बनाया जाता है (खंड 1.4.3)?",["NaCl व शर्करा","आयोडीन व गंधक (सल्फर)","ग्लूकोस व यूरिया","KCl व CaCl₂"],1,"एनसीईआरटी पृष्ठ 12 पर आयोडीन और गंधक जैसे अध्रुवीय ठोसों का CS₂ में विलयन का उदाहरण दिया गया है।"],
+        ["यदि शुद्ध जल का वाष्प दाब 24 mm Hg है और उसमें 0.1 मोल-अंश का कोई अवाष्पशील विद्युत-अनअपघट्य विलेय घोला जाए, तो विलयन का वाष्प दाब कितना होगा?",["24 mm Hg","21.6 mm Hg","2.4 mm Hg","26.4 mm Hg"],1,"x_विलायक = 1 - 0.1 = 0.9; p₁ = 0.9 × 24 = 21.6 mm Hg।"],
+        ["यदि किसी आदर्श द्विअंगी विलयन में p₁⁰ < p₂⁰ है, तो कुल वाष्प दाब (p_कुल) का मान सदैव किस सीमा के भीतर रहेगा?",["p₁⁰ से कम","p₂⁰ से अधिक","p₁⁰ और p₂⁰ के बीच","शून्य से p₁⁰ के बीच"],2,"चित्र 1.3 से स्पष्ट है कि p_कुल का न्यूनतम मान p₁⁰ तथा अधिकतम मान p₂⁰ होता है।"],
+
+        // 21-65: आदर्श एवं अनादर्श विलयन, धनात्मक-ऋणात्मक विचलन एवं स्थिरक्वाथी (1.5)
+        ["ऐसे विलयन जो सभी सांद्रताओं तथा ताप पर राउल्ट के नियम का पूर्णतः पालन करते हैं, क्या कहलाते हैं?",["अनादर्श विलयन","आदर्श विलयन","स्थिरक्वाथी विलयन","असंतृप्त विलयन"],1,"सभी सांद्रताओं पर राउल्ट नियम का पालन करने वाले विलयन आदर्श विलयन कहलाते हैं।"],
+        ["एक आदर्श विलयन बनने के लिए मिश्रण की एन्थैल्पी परिवर्तन (Δ_मिश्रण H) तथा आयतन परिवर्तन (Δ_मिश्रण V) का मान क्या होता है?",["ΔH > 0, ΔV > 0","ΔH = 0, ΔV = 0","ΔH < 0, ΔV < 0","ΔH = 0, ΔV > 0"],1,"आदर्श विलयन में शुद्ध अवयवों को मिलाने पर Δ_मिश्रण H = 0 तथा Δ_मिश्रण V = 0 होता है।"],
+        ["आण्विक स्तर पर आदर्श विलयन बनने की क्या शर्त है?",["A–B अंतराआण्विक आकर्षण बल A–A तथा B–B के समान हों","A–B बल बहुत कमजोर हों","A–B बल बहुत मजबूत हों","कोई आकर्षण बल न हो"],0,"जब विलेय-विलायक (A–B) आकर्षण बल शुद्ध घटकों (A–A व B–B) के समान होते हैं, तो विलयन आदर्श बनता है।"],
+        ["निम्नलिखित में से कौन-सा युग्म लगभग आदर्श विलयन बनाता है?",["n-हेक्सेन और n-हेप्टेन","ब्रोमोएथेन और क्लोरोएथेन","बेन्जीन और टॉलूईन","उपरोक्त सभी"],3,"एनसीईआरटी पृष्ठ 13 के अनुसार ये तीनों युग्म लगभग आदर्श विलयन के उदाहरण हैं।"],
+        ["अनादर्श विलयन में राउल्ट के नियम से धनात्मक विचलन कब प्रदर्शित होता है?",["जब A–B अन्योन्यक्रियाएँ A–A तथा B–B की तुलना में कमजोर हों (वाष्प दाब प्रागुक्त से अधिक हो)","जब A–B अन्योन्यक्रियाएँ बहुत मजबूत हों","जब ΔH = 0 हो","जब वाष्प दाब शून्य हो"],0,"A–B आकर्षण कमजोर होने से अणु आसानी से वाष्प में पलायन करते हैं, जिससे वाष्प दाब बढ़ता है और धनात्मक विचलन होता है।"],
+        ["राउल्ट के नियम से धनात्मक विचलन दर्शाने वाले विलयनों के लिए Δ_मिश्रण H तथा Δ_मिश्रण V के चिह्न क्या होते हैं?",["ΔH > 0 (धनात्मक) तथा ΔV > 0 (धनात्मक)","ΔH < 0 तथा ΔV < 0","ΔH = 0 तथा ΔV = 0","ΔH > 0 तथा ΔV < 0"],0,"पुराने मजबूत बंध टूटने से ऊष्मा अवशोषित (ΔH > 0) होती है और अणु दूर होने से आयतन बढ़ता (ΔV > 0) है।"],
+        ["शुद्ध एथेनॉल में ऐसीटोन मिलाने पर बना विलयन राउल्ट नियम से किस प्रकार का विचलन दर्शाता है और क्यों?",["धनात्मक विचलन, क्योंकि ऐसीटोन अणु एथेनॉल के बीच के हाइड्रोजन बंधों को तोड़ देते हैं","ऋणात्मक विचलन, क्योंकि नया हाइड्रोजन बंध बनता है","आदर्श व्यवहार","कोई विचलन नहीं"],0,"ऐसीटोन मिलाने से एथेनॉल के मध्य उपस्थित हाइड्रोजन बंध टूट जाते हैं और आकर्षण बल कमजोर होने से वाष्प दाब बढ़ जाता है।"],
+        ["कार्बन डाइसल्फाइड (CS₂) को ऐसीटोन में मिलाने पर किस प्रकार का विचलन प्रदर्शित होता है?",["धनात्मक विचलन","ऋणात्मक विचलन","आदर्श विलयन","अधिकतम क्वथनांकी स्थिरक्वाथी"],0,"CS₂ और ऐसीटोन में विलेय-विलायक द्विध्रुवीय अन्योन्यक्रियाएँ शुद्ध घटकों की तुलना में कमजोर होती हैं, अतः धनात्मक विचलन होता है।"],
+        ["राउल्ट के नियम से ऋणात्मक विचलन की स्थिति में A–B अंतराआण्विक आकर्षण बल शुद्ध A–A व B–B की तुलना में कैसे होते हैं?",["अधिक मजबूत होते हैं","कमजोर होते हैं","समान होते हैं","शून्य होते हैं"],0,"A–B आकर्षण मजबूत होने से अणुओं की वाष्प में जाने की प्रवृत्ति घट जाती है, जिससे वाष्प दाब कम हो जाता है।"],
+        ["राउल्ट नियम से ऋणात्मक विचलन दर्शाने वाले विलयनों के लिए Δ_मिश्रण H तथा Δ_मिश्रण V के चिह्न क्या होते हैं?",["ΔH < 0 (ऋणात्मक) तथा ΔV < 0 (ऋणात्मक)","ΔH > 0 तथा ΔV > 0","ΔH = 0 तथा ΔV = 0","ΔH < 0 तथा ΔV > 0"],0,"मजबूत A–B बंध बनने से ऊर्जा उत्सर्जित (ΔH < 0) होती है और अणु पास आने से आयतन घटता (ΔV < 0) है।"],
+        ["फ़ीनॉल व ऐनिलीन का मिश्रण किस प्रकार का विचलन प्रदर्शित करता है?",["धनात्मक विचलन","ऋणात्मक विचलन","आदर्श व्यवहार","न्यूनतम क्वथनांकी स्थिरक्वाथी"],1,"फ़ीनॉलिक प्रोटॉन व ऐनिलीन के नाइट्रोजन के एकाकी युगल के बीच प्रबल अंतराआण्विक हाइड्रोजन बंध बनने से ऋणात्मक विचलन होता है।"],
+        ["क्लोरोफॉर्म (CHCl₃) व ऐसीटोन का मिश्रण राउल्ट नियम से ऋणात्मक विचलन क्यों दर्शाता है?",["क्लोरोफॉर्म और ऐसीटोन के अणुओं के मध्य अंतराआण्विक हाइड्रोजन बंध बन जाने के कारण","हाइड्रोजन बंध टूटने के कारण","इनमें कोई आकर्षण न होने के कारण","गैस निकलने के कारण"],0,"CHCl₃ का हाइड्रोजन ऐसीटोन के ऑक्सीजन के साथ हाइड्रोजन बंध बनाता है जिससे पलायन प्रवृत्ति व वाष्प दाब घटता है।"],
+        ["ऐसे द्विघटकीय द्रव मिश्रण जिनका द्रव व वाष्प प्रावस्था में संघटन समान होता है तथा जो एक स्थिर ताप पर उबलते हैं, क्या कहलाते हैं?",["आदर्श विलयन","स्थिरक्वाथी (एजियोट्रॉप)","असंतृप्त विलयन","निलंबन"],1,"स्थिरक्वाथी (Azeotropes) स्थिर क्वथनांक पर बिना संघटन बदले उबलते हैं।"],
+        ["स्थिरक्वाथी (एजियोट्रॉप) मिश्रण के घटकों को किस सामान्य विधि द्वारा अलग नहीं किया जा सकता?",["प्रभाजी आसवन (Fractional Distillation) द्वारा","छानने द्वारा","चुनने द्वारा","अवसादन द्वारा"],0,"द्रव और वाष्प प्रावस्था में संघटन समान हो जाने के कारण इन्हें प्रभाजी आसवन द्वारा अलग नहीं किया जा सकता।"],
+        ["जो विलयन एक निश्चित संघटन पर राउल्ट नियम से अत्यधिक धनात्मक विचलन प्रदर्शित करते हैं, वे किस प्रकार का स्थिरक्वाथी बनाते हैं?",["अधिकतम क्वथनांकी स्थिरक्वाथी","न्यूनतम क्वथनांकी स्थिरक्वाथी","आदर्श विलयन","ठोस विलयन"],1,"अत्यधिक धनात्मक विचलन (अधिक वाष्प दाब) के कारण इनका क्वथनांक कम हो जाता है, अतः ये न्यूनतम क्वथनांकी स्थिरक्वाथी बनाते हैं।"],
+        ["न्यूनतम क्वथनांकी स्थिरक्वाथी का एनसीईआरटी में दिया गया प्रसिद्ध उदाहरण कौन-सा है?",["एथेनॉल (लगभग 95% आयतन) एवं जल का मिश्रण","नाइट्रिक अम्ल (68%) एवं जल का मिश्रण","बेन्जीन एवं टॉलूईन","n-हेक्सेन एवं n-हेप्टेन"],0,"शर्करा के किण्वन से प्राप्त एथेनॉल व जल का ~95% (V/V) मिश्रण न्यूनतम क्वथनांकी स्थिरक्वाथी बनाता है।"],
+        ["जो विलयन राउल्ट नियम से अत्यधिक ऋणात्मक विचलन दर्शाते हैं, वे किस प्रकार का स्थिरक्वाथी बनाते हैं?",["न्यूनतम क्वथनांकी स्थिरक्वाथी","अधिकतम क्वथनांकी स्थिरक्वाथी","गैसीय विलयन","आदर्श मिश्रण"],1,"अत्यधिक ऋणात्मक विचलन (कम वाष्प दाब) के कारण इन्हें उबालने हेतु अधिक ताप चाहिए, अतः ये अधिकतम क्वथनांकी स्थिरक्वाथी बनाते हैं।"],
+        ["अधिकतम क्वथनांकी स्थिरक्वाथी का एनसीईआरटी उदाहरण तथा उसका संघटन व क्वथनांक क्या है?",["68% नाइट्रिक अम्ल व 32% जल (द्रव्यमान), क्वथनांक 393.5 K","95% एथेनॉल व 5% जल, क्वथनांक 351 K","50% बेन्जीन व 50% टॉलूईन","10% ग्लूकोस व 90% जल"],0,"68% HNO₃ और 32% जल का मिश्रण अधिकतम क्वथनांकी स्थिरक्वाथी है जिसका क्वथनांक 393.5 K होता है।"],
+        ["चित्र 1.6 (क) में विलयन के कुल वाष्प दाब की ठोस वक्र रेखा आदर्श विलयन की असतत रेखा के किस ओर दिखाई देती है?",["ऊपर की ओर (धनात्मक विचलन)","नीचे की ओर","ठीक ऊपर संपाती","शून्य पर"],0,"धनात्मक विचलन में कुल वाष्प दाब और आंशिक दाब की रेखाएँ आदर्श रेखा के ऊपर उठी हुई होती हैं।"],
+        ["चित्र 1.6 (ख) किस प्रकार के विचलन का ग्राफ निरूपित करता है?",["धनात्मक विचलन","ऋणात्मक विचलन","आदर्श विलयन","हेनरी नियम"],1,"चित्र 1.6 (ख) में वाष्प दाब वक्र आदर्श रेखा से नीचे झुके हुए हैं, जो ऋणात्मक विचलन दर्शाते हैं।"],
+        ["निम्नलिखित में से कौन-सा युग्म धनात्मक विचलन दर्शाता है?",["फ़ीनॉल + ऐनिलीन","क्लोरोफॉर्म + ऐसीटोन","एथेनॉल + ऐसीटोन तथा CS₂ + ऐसीटोन","नाइट्रिक अम्ल + जल"],2,"एथेनॉल + ऐसीटोन तथा CS₂ + ऐसीटोन दोनों राउल्ट नियम से धनात्मक विचलन दर्शाते हैं।"],
+        ["निम्नलिखित में से कौन-सा युग्म ऋणात्मक विचलन दर्शाता है?",["फ़ीनॉल + ऐनिलीन तथा क्लोरोफॉर्म + ऐसीटोन","n-हेक्सेन + n-हेप्टेन","बेन्जीन + टॉलूईन","ब्रोमोएथेन + क्लोरोएथेन"],0,"फ़ीनॉल + ऐनिलीन, क्लोरोफॉर्म + ऐसीटोन तथा HNO₃ + जल ऋणात्मक विचलन दर्शाते हैं।"],
+        ["क्या किसी आदर्श विलयन से स्थिरक्वाथी (एजियोट्रॉप) मिश्रण बन सकता है?",["हाँ, हमेशा","नहीं, स्थिरक्वाथी केवल राउल्ट नियम से अत्यधिक धनात्मक या ऋणात्मक विचलन वाले अनादर्श विलयनों से बनते हैं","केवल ठोस विलयनों से","केवल गैसीय विलयनों से"],1,"आदर्श विलयनों का वाष्प दाब रेखीय होता है, अतः वे कभी स्थिरक्वाथी नहीं बनाते।"],
+        ["यदि दो द्रव A व B को मिलाने पर पात्र गर्म हो जाए (ऊष्मा उत्सर्जित हो), तो वह विलयन किस प्रकार का विचलन दिखाएगा?",["धनात्मक विचलन","ऋणात्मक विचलन (ΔH < 0)","आदर्श व्यवहार","कोई निष्कर्ष नहीं"],1,"ऊष्मा उत्सर्जन का अर्थ Δ_मिश्रण H < 0 है, जो प्रबल A–B आकर्षण व ऋणात्मक विचलन का संकेत है।"],
+        ["यदि दो द्रवों को मिलाने पर पात्र ठंडा महसूस हो (ऊष्मा अवशोषित हो), तो वह विलयन किस प्रकार का विचलन दिखाएगा?",["धनात्मक विचलन (ΔH > 0)","ऋणात्मक विचलन","आदर्श व्यवहार","स्थिर वाष्प दाब"],0,"ऊष्मा अवशोषण का अर्थ Δ_मिश्रण H > 0 है, जो धनात्मक विचलन दर्शाता है।"],
+
+        // 66-100: अणुसंख्य गुणधर्म परिचय, वाष्प दाब आपेक्षिक अवनमन एवं क्वथनांक उन्नयन (1.6.1 & 1.6.2)
+        ["विलयनों के वे गुण जो विलेय की रासायनिक प्रकृति पर नहीं बल्कि विलयन में उपस्थित विलेय कणों की संख्या पर निर्भर करते हैं, क्या कहलाते हैं?",["आण्विक गुण","अणुसंख्य गुणधर्म (Colligative Properties)","पृष्ठीय गुण","विद्युतीय गुण"],1,"ये गुण विलेय कणों की संख्या व कुल कणों के अनुपात पर निर्भर करते हैं, इन्हें अणुसंख्य गुणधर्म कहते हैं।"],
+        ["लैटिन भाषा के शब्द 'Colligative' में 'Co' तथा 'Ligare' के क्रमशः क्या अर्थ हैं?",["एक साथ तथा आबंधित","अलग तथा मुक्त","ठोस तथा द्रव","ऊष्मा तथा दाब"],0,"एनसीईआरटी पृष्ठ 15 के अनुसार 'को' का अर्थ एक साथ और 'लिगेर' का अर्थ आबंधित है।"],
+        ["निम्नलिखित में से कौन-सा एक अणुसंख्य गुणधर्म नहीं है?",["वाष्प दाब का आपेक्षिक अवनमन","क्वथनांक का उन्नयन","हिमांक का अवनमन एवं परासरण दाब","पृष्ठ तनाव एवं श्यानता"],3,"पृष्ठ तनाव और श्यानता अणुसंख्य गुणधर्म नहीं हैं; चार अणुसंख्य गुणधर्म हैं: RLV, ΔTb, ΔTf तथा Π।"],
+        ["अवाष्पशील विलेय युक्त तनु विलयन के लिए वाष्प दाब का आपेक्षिक अवनमन (p₁⁰ - p₁)/p₁⁰ किसके बराबर होता है?",["विलायक के मोल-अंश (x₁) के","विलेय के मोल-अंश (x₂) के","विलयन की मोलरता के","शुद्ध विलायक के वाष्प दाब के"],1,"राउल्ट नियम के अनुसार (p₁⁰ - p₁) / p₁⁰ = x₂ (विलेय का मोल-अंश)।"],
+        ["तनु विलयनों (n₂ << n₁) के लिए विलेय का मोलर द्रव्यमान M₂ ज्ञात करने हेतु वाष्प दाब के आपेक्षिक अवनमन का सूत्र क्या है?",["(p₁⁰ - p₁)/p₁⁰ = (w₂ × M₁) / (M₂ × w₁)","(p₁⁰ - p₁)/p₁⁰ = (w₁ × M₂) / (M₁ × w₂)","p₁⁰ - p₁ = w₂ / M₂","p₁ / p₁⁰ = w₂ / w₁"],0,"समीकरण 1.28: (p₁⁰ - p₁) / p₁⁰ = (w₂ × M₁) / (M₂ × w₁)।"],
+        ["कोई द्रव किस ताप पर उबलता है?",["जब उसका वाष्प दाब शून्य हो जाए","जब उसका वाष्प दाब वायुमंडलीय दाब (1.013 bar) के बराबर हो जाए","जब उसका घनत्व घट जाए","जब वह जम जाए"],1,"द्रव उस ताप पर उबलता है जिस पर उसका वाष्प दाब बाह्य वायुमंडलीय दाब के बराबर हो जाता है।"],
+        ["1.013 bar (1 वायुमंडल) दाब पर शुद्ध जल का क्वथनांक कितना होता है?",["273.15 K (0°C)","373.15 K (100°C)","353.3 K","391.1 K"],1,"1.013 bar दाब पर जल 373.15 K (100°C) पर उबलता है।"],
+        ["शुद्ध विलायक में अवाष्पशील विलेय मिलाने पर विलयन के क्वथनांक में क्या परिवर्तन होता है?",["क्वथनांक बढ़ जाता है (उन्नयन होता है)","क्वथनांक घट जाता है","क्वथनांक अपरिवर्तित रहता है","विलयन नहीं उबलता"],0,"वाष्प दाब घटने के कारण उसे 1.013 bar तक लाने हेतु अधिक ताप देना पड़ता है, अतः क्वथनांक बढ़ जाता है।"],
+        ["1 मोल सुक्रोस का 1000 g जल में विलयन 1 वायुमंडलीय दाब पर किस ताप पर उबलता है (पृष्ठ 17)?",["373.00 K","373.15 K","373.52 K","374.15 K"],2,"1 m जलीय सुक्रोस विलयन 373.15 + 0.52 = 373.67 K (एनसीईआरटी पाठ पृष्ठ 17 में 373.52 K लिखा है)।"],
+        ["क्वथनांक का उन्नयन (ΔTb) तनु विलयन की किस सांद्रता राशि के समानुपाती होता है?",["मोलरता (M)","मोललता (m)","द्रव्यमान प्रतिशत","आयतन प्रतिशत"],1,"प्रयोगों के अनुसार ΔTb ∝ m अर्थात् ΔTb = Kb · m।"],
+        ["क्वथनांक उन्नयन स्थिरांक (Kb) को अन्य किस नाम से जाना जाता है?",["क्रायोस्कोपिक स्थिरांक","इबुलियोस्कोपिक स्थिरांक (मोलल उन्नयन स्थिरांक)","हेनरी स्थिरांक","गैस स्थिरांक"],1,"Kb को क्वथनांक उन्नयन स्थिरांक या मोलल उन्नयन स्थिरांक (Ebullioscopic Constant) कहते हैं।"],
+        ["मोलल उन्नयन स्थिरांक (Kb) का मात्रक क्या है?",["K kg mol⁻¹","K L mol⁻¹","mol kg⁻¹","bar K⁻¹"],0,"ΔTb = Kb · m ➔ Kb = ΔTb / m, अतः इसका मात्रक K kg mol⁻¹ होता है।"],
+        ["जल के लिए मोलल उन्नयन स्थिरांक (Kb) का मान कितना होता है (सारणी 1.3)?",["1.86 K kg mol⁻¹","0.52 K kg mol⁻¹","2.53 K kg mol⁻¹","5.12 K kg mol⁻¹"],1,"जल के लिए Kb = 0.52 K kg mol⁻¹ (जबकि Kf = 1.86 K kg mol⁻¹)।"],
+        ["सारणी 1.3 के अनुसार निम्नलिखित विलायकों में किसका Kb मान सर्वाधिक (5.03 K kg mol⁻¹) है?",["जल","एथेनॉल","बेन्जीन","कार्बन टेट्राक्लोराइड (CCl₄)"],3,"सारणी 1.3 के अनुसार कार्बन टेट्राक्लोराइड (CCl₄) का Kb = 5.03 K kg mol⁻¹ सर्वाधिक है।"],
+        ["Kb तथा विलायक की वाष्पन एन्थैल्पी (Δ_वाष्पन H) के बीच सही ऊष्मागतिक संबंध (समीकरण 1.38) कौन-सा है?",["Kb = (R × M₁ × Tb²) / (1000 × Δ_वाष्पन H)","Kb = (1000 × Δ_वाष्पन H) / (R × M₁ × Tb²)","Kb = R × Tb / M₁","Kb = Δ_वाष्पन H / Tb"],0,"समीकरण 1.38 के अनुसार Kb = (R × M₁ × Tb²) / (1000 × Δ_वाष्पन H)।"],
+        ["मोलल उन्नयन स्थिरांक (Kb) का मान किस पर निर्भर करता है?",["विलेय की प्रकृति पर","विलायक की प्रकृति पर","विलेय के द्रव्यमान पर","पात्र के आयतन पर"],1,"Kb और Kf केवल विलायक की प्रकृति पर निर्भर करते हैं, विलेय पर नहीं।"],
+        ["चित्र 1.7 में विलयन का वाष्प दाब वक्र शुद्ध विलायक के वाष्प दाब वक्र के किस ओर स्थित होता है?",["ऊपर की ओर","नीचे की ओर","बाएँ ओर","संपाती"],1,"अवाष्पशील विलेय के कारण विलयन का वाष्प दाब कम होता है, अतः इसका वक्र विलायक वक्र के नीचे रहता है।"],
+        ["यदि किसी विलयन की मोललता 0.1 m हो और विलायक जल (Kb = 0.52 K kg mol⁻¹) हो, तो क्वथनांक में कितना उन्नयन (ΔTb) होगा?",["0.52 K","0.052 K","5.2 K","0.0052 K"],1,"ΔTb = Kb × m = 0.52 × 0.1 = 0.052 K (उदाहरण 1.7)।"],
+        ["18 g ग्लूकोस (M₂ = 180) को 1 kg जल में घोलने पर 1.013 bar दाब पर विलयन किस ताप पर उबलेगा (उदाहरण 1.7)?",["373.15 K","373.202 K","373.67 K","372.63 K"],1,"m = 0.1 mol kg⁻¹, ΔTb = 0.052 K; अतः क्वथनांक = 373.15 + 0.052 = 373.202 K।"],
+        ["लेवल 2 का अंतिम प्रश्न: विलेय का मोलर द्रव्यमान (M₂) क्वथनांक उन्नयन (ΔTb) के साथ किस प्रकार संबंधित है?",["व्युत्क्रमानुपाती (M₂ = 1000 × w₂ × Kb / (ΔTb × w₁))","समानुपाती","वर्ग के समानुपाती","कोई संबंध नहीं"],0,"समीकरण 1.33 के अनुसार M₂ और ΔTb व्युत्क्रमानुपाती होते हैं।"]
+      ],
+
+      /* ======================== लेवल 3 (100 प्रश्न) ======================== */
+      3: [
+        // 1-30: हिमांक का अवनमन (1.6.3)
+        ["किसी पदार्थ के हिमांक बिंदु पर उसकी कौन-सी दो प्रावस्थाएँ गतिक साम्य में रहती हैं?",["ठोस प्रावस्था एवं द्रव प्रावस्था","द्रव प्रावस्था एवं गैस प्रावस्था","ठोस प्रावस्था एवं गैस प्रावस्था","केवल द्रव प्रावस्था"],0,"हिमांक पर पदार्थ की ठोस एवं द्रव प्रावस्थाएँ गतिक साम्य में होती हैं और दोनों के वाष्प दाब समान होते हैं।"],
+        ["हिमांक बिंदु को वाष्प दाब के पदों में किस प्रकार परिभाषित किया जाता है?",["वह ताप जिस पर द्रव अवस्था का वाष्प दाब उसकी ठोस अवस्था के वाष्प दाब के बराबर होता है","वह ताप जिस पर वाष्प दाब 1 atm हो","वह ताप जिस पर वाष्प दाब शून्य हो","वह ताप जिस पर द्रव उबले"],0,"हिमांक वह ताप है जहाँ द्रव विलायक का वाष्प दाब ठोस विलायक के वाष्प दाब के बराबर होता है।"],
+        ["शुद्ध विलायक में अवाष्पशील विलेय मिलाने पर विलयन के हिमांक पर क्या प्रभाव पड़ता है?",["हिमांक बढ़ जाता है","हिमांक कम हो जाता है (अवनमन होता है)","हिमांक अपरिवर्तित रहता है","हिमांक अनंत हो जाता है"],1,"वाष्प दाब कम होने के कारण ठोस विलायक के वाष्प दाब के बराबर पहुँचने हेतु कम ताप की आवश्यकता होती है, अतः हिमांक घटता है।"],
+        ["यदि T_f⁰ शुद्ध विलायक का हिमांक तथा T_f विलयन का हिमांक हो, तो हिमांक का अवनमन (ΔT_f) क्या होगा?",["T_f - T_f⁰","T_f⁰ - T_f","T_f⁰ + T_f","T_f⁰ / T_f"],1,"चूँकि विलयन का हिमांक कम होता है, अतः ΔT_f = T_f⁰ - T_f।"],
+        ["हिमांक अवनमन स्थिरांक (K_f) को अन्य किस नाम से जाना जाता है?",["इबुलियोस्कोपिक स्थिरांक","क्रायोस्कोपिक स्थिरांक (मोलल अवनमन स्थिरांक)","राउल्ट स्थिरांक","हेनरी स्थिरांक"],1,"K_f को मोलल अवनमन स्थिरांक या क्रायोस्कोपिक स्थिरांक (Cryoscopic Constant) कहते हैं।"],
+        ["मोलल अवनमन स्थिरांक (K_f) का मात्रक क्या होता है?",["K kg mol⁻¹","K L mol⁻¹","mol kg⁻¹","bar L mol⁻¹"],0,"ΔT_f = K_f · m से K_f का मात्रक K kg mol⁻¹ होता है।"],
+        ["जल के लिए मोलल अवनमन स्थिरांक (K_f) का मान कितना होता है (सारणी 1.3)?",["0.52 K kg mol⁻¹","1.86 K kg mol⁻¹","5.12 K kg mol⁻¹","3.90 K kg mol⁻¹"],1,"जल के लिए K_f = 1.86 K kg mol⁻¹ होता है।"],
+        ["सारणी 1.3 के अनुसार निम्नलिखित विलायकों में किसका K_f मान सर्वाधिक (31.8 K kg mol⁻¹) है?",["जल (1.86)","बेन्जीन (5.12)","साइक्लोहेक्सेन (20.00)","कार्बन टेट्राक्लोराइड (31.8)"],3,"सारणी 1.3 में कार्बन टेट्राक्लोराइड का K_f = 31.8 K kg mol⁻¹ तथा साइक्लोहेक्सेन का 20.00 K kg mol⁻¹ है।"],
+        ["बेन्जीन के लिए K_f तथा K_b के मान सारणी 1.3 के अनुसार क्रमशः कितने हैं?",["5.12 तथा 2.53 K kg mol⁻¹","1.86 तथा 0.52 K kg mol⁻¹","20.00 तथा 2.79 K kg mol⁻¹","3.90 तथा 2.93 K kg mol⁻¹"],0,"बेन्जीन के लिए K_f = 5.12 K kg mol⁻¹ और K_b = 2.53 K kg mol⁻¹ है।"],
+        ["K_f तथा विलायक की गलन एन्थैल्पी (Δ_गलन H) के बीच सही संबंध (समीकरण 1.37) क्या है?",["K_f = (R × M₁ × T_f²) / (1000 × Δ_गलन H)","K_f = (1000 × Δ_गलन H) / (R × M₁ × T_f²)","K_f = R × T_f / M₁","K_f = Δ_गलन H / 1000"],0,"समीकरण 1.37: K_f = (R × M₁ × T_f²) / (1000 × Δ_गलन H)।"],
+        ["चित्र 1.8 में किस बिंदु पर 'द्रव विलायक' तथा 'हिमांकित विलायक' के वक्र एक-दूसरे से मिलते हैं?",["T_f पर","T_f⁰ (शुद्ध विलायक का हिमांक) पर","373 K पर","मूल बिंदु पर"],1,"T_f⁰ पर शुद्ध द्रव विलायक व ठोस विलायक साम्य में रहते हैं, जबकि विलयन का वक्र ठोस विलायक से कम ताप T_f पर मिलता है।"],
+        ["बर्फ से ढकी सड़कों से बर्फ साफ करने के लिए नमक (NaCl या CaCl₂) क्यों छिड़का जाता है?",["क्योंकि नमक मिलाने से जल का हिमांक कम (अवनमन) हो जाता है और बर्फ पिघल जाती है","क्योंकि नमक सड़क को गर्म करता है","क्योंकि नमक बर्फ को कठोर बनाता है","क्योंकि नमक प्रकाश अवशोषित करता है"],0,"हिमांक अवनमन के कारण बर्फ कम ताप पर भी द्रव जल में परिवर्तित होकर पिघल जाती है।"],
+        ["समान विलायक में यदि 0.1 m ग्लूकोस तथा 0.1 m यूरिया के दो अलग-अलग विलयन बनाए जाएँ, तो उनके हिमांक अवनमन (ΔT_f) कैसे होंगे?",["समान होंगे (क्योंकि दोनों विद्युत-अनअपघट्य हैं और मोललता समान है)","ग्लूकोस का अधिक होगा","यूरिया का अधिक होगा","दोनों शून्य होंगे"],0,"अणुसंख्य गुण विलेय की प्रकृति पर नहीं, कणों की संख्या (मोललता) पर निर्भर करते हैं।"],
+        ["1.2 mol kg⁻¹ एथिलीन ग्लाइकॉल के जलीय विलयन में हिमांक का अवनमन (ΔT_f) कितना होगा (उदाहरण 1.9)?",["1.86 K","2.2 K (2.23 K)","3.72 K","0.93 K"],1,"ΔT_f = K_f × m = 1.86 × 1.2 = 2.232 K ≈ 2.2 K।"],
+        ["उदाहरण 1.9 के अनुसार 1.2 m एथिलीन ग्लाइकॉल के जलीय विलयन का हिमांक बिंदु कितना होगा?",["273.15 K","270.95 K","275.35 K","255.4 K"],1,"विलयन का हिमांक = 273.15 K - 2.2 K = 270.95 K।"],
+        ["एक विद्युत-अनअपघट्य के 1.00 g को 50 g बेन्जीन (K_f = 5.12) में घोलने पर हिमांक में 0.40 K की कमी होती है। विलेय का मोलर द्रव्यमान क्या होगा (उदाहरण 1.10)?",["128 g mol⁻¹","256 g mol⁻¹","512 g mol⁻¹","64 g mol⁻¹"],1,"M₂ = (5.12 × 1.00 × 1000) / (0.40 × 50) = 5120 / 20 = 256 g mol⁻¹।"],
+        ["ठंडे देशों में कार के रेडिएटर में पानी के साथ एथिलीन ग्लाइकॉल मिलाने का मुख्य कारण क्या है?",["हिमांक का अवनमन करना ताकि पानी शून्य से नीचे भी न जमे","पानी का रंग बदलना","पानी को सुखाना","इंजन का वजन बढ़ाना"],0,"एथिलीन ग्लाइकॉल जल के हिमांक को काफी कम कर देता है जिससे रेडिएटर का पानी जमता नहीं।"],
+        ["सारणी 1.3 में दिए गए सभी विलायकों के लिए सामान्यतः K_f और K_b में किसका मान अधिक होता है?",["K_f का मान K_b से अधिक होता है","K_b का मान K_f से अधिक होता है","दोनों सदैव बराबर होते हैं","कोई निश्चित क्रम नहीं"],0,"क्योंकि Δ_गलन H का मान Δ_वाष्पन H से कम होता है, अतः K_f सदैव K_b से बड़ा होता है।"],
+        ["ऐसीटिक अम्ल के लिए सारणी 1.3 के अनुसार K_f का मान कितना है?",["1.86 K kg mol⁻¹","3.90 K kg mol⁻¹","5.12 K kg mol⁻¹","2.93 K kg mol⁻¹"],1,"ऐसीटिक अम्ल के लिए K_f = 3.90 K kg mol⁻¹ तथा K_b = 2.93 K kg mol⁻¹ है।"],
+        ["हिमांक के अवनमन से विलेय का मोलर द्रव्यमान (M₂) ज्ञात करने का सही सूत्र (समीकरण 1.36) क्या है?",["M₂ = (K_f × w₂ × 1000) / (ΔT_f × w₁)","M₂ = (ΔT_f × w₁) / (K_f × w₂ × 1000)","M₂ = K_f × ΔT_f × w₂","M₂ = (K_f × w₁ × 1000) / (ΔT_f × w₂)"],0,"समीकरण 1.36: M₂ = (K_f × w₂ × 1000) / (ΔT_f × w₁)।"],
+
+        // 21-65: परासरण एवं परासरण दाब, समपरासरी/अतिपरासरी/अल्पपरासरी एवं प्रतिलोम परासरण (1.6.4 & 1.6.5)
+        ["ऐसी झिल्लियाँ जिनमें अतिसूक्ष्मदर्शीय छिद्र होते हैं और जो केवल विलायक अणुओं को गुजरने देती हैं किंतु विलेय के बड़े अणुओं को रोकती हैं, क्या कहलाती हैं?",["अपारगम्य झिल्ली","अर्धपारगम्य झिल्ली (SPM)","पूर्ण पारगम्य झिल्ली","धात्विक चादर"],1,"ऐसी झिल्लियों को अर्धपारगम्य झिल्ली (Semipermeable Membrane - SPM) कहते हैं।"],
+        ["प्राकृतिक अर्धपारगम्य झिल्ली के उदाहरण कौन-से हैं?",["सूअर का ब्लैडर या पार्चमेंट (जंतु या वनस्पति मूल की झिल्ली)","सेलोफेन","सेलूलोस ऐसीटेट","पॉलीथीन"],0,"सूअर का ब्लैडर या पार्चमेंट प्राकृतिक SPM हैं, जबकि सेलोफेन व सेलूलोस ऐसीटेट संश्लेषित SPM हैं।"],
+        ["संश्लेषित अर्धपारगम्य झिल्ली का उदाहरण कौन-सा है?",["सूअर का ब्लैडर","सेलोफेन तथा सेलूलोस ऐसीटेट","पार्चमेंट","चमड़ा"],1,"सेलोफेन तथा सेलूलोस ऐसीटेट संश्लेषित अर्धपारगम्य झिल्लियाँ हैं।"],
+        ["अर्धपारगम्य झिल्ली (SPM) में से विलायक के अणुओं का शुद्ध विलायक (या तनु विलयन) से सांद्र विलयन की ओर स्वतः प्रवाह क्या कहलाता है?",["विसरण","परासरण (Osmosis)","प्रतिलोम परासरण","क्वथन"],1,"विलायक अणुओं का निम्न विलेय सांद्रता (तनु) से उच्च विलेय सांद्रता (सांद्र) की ओर SPM द्वारा प्रवाह परासरण कहलाता है।"],
+        ["परासरण की क्रिया को रोकने के लिए विलयन पर लगाया जाने वाला अतिरिक्त दाब क्या कहलाता है?",["वाष्प दाब","परासरण दाब (Π)","वायुमंडलीय दाब","आंशिक दाब"],1,"वह अतिरिक्त दाब जो विलायक अणुओं को SPM द्वारा विलयन में जाने से मात्र रोकता है, परासरण दाब (Π) कहलाता है।"],
+        ["तनु विलयनों के लिए परासरण दाब (Π) का सही गणितीय समीकरण (समीकरण 1.39) क्या है?",["Π = C R T","Π = C / (R T)","Π = R T / C","Π = m R T"],0,"Π = C R T = (n₂ / V) R T, जहाँ C मोलरता, R गैस स्थिरांक तथा T केल्विन ताप है।"],
+        ["प्रोटीनों, बहुलकों एवं अन्य वृहदणुओं (जैव-अणुओं) के मोलर द्रव्यमान ज्ञात करने के लिए कौन-सी विधि सर्वश्रेष्ठ मानी जाती है?",["क्वथनांक का उन्नयन","हिमांक का अवनमन","परासरण दाब विधि","वाष्प दाब अवनमन"],2,"परासरण दाब मापन कमरे के ताप पर होता है, मोलरता प्रयुक्त होती है और तनु विलयनों में भी इसका परिमाण मापने योग्य होता है।"],
+        ["जैव-अणुओं (जैसे प्रोटीन) का मोलर द्रव्यमान ज्ञात करने में क्वथनांक उन्नयन की अपेक्षा परासरण दाब विधि अधिक उपयोगी क्यों है?",["क्योंकि जैव-अणु उच्च ताप पर अस्थायी (विकृत) हो सकते हैं जबकि परासरण दाब कमरे के ताप पर मापा जाता है","क्योंकि क्वथनांक नहीं मापा जा सकता","क्योंकि प्रोटीन पानी में नहीं घुलते","क्योंकि परासरण दाब शून्य होता है"],0,"उच्च ताप पर प्रोटीन आदि विकृत हो जाते हैं; साथ ही कम विलेयता वाले बहुलकों के लिए परासरण दाब का मान अपेक्षाकृत बड़ा व सटीक होता है।"],
+        ["दिए गए ताप पर समान परासरण दाब वाले दो विलयन क्या कहलाते हैं?",["अतिपरासरी विलयन","अल्पपरासरी विलयन","समपरासरी विलयन (Isotonic Solutions)","संतृप्त विलयन"],2,"समान परासरण दाब वाले विलयन समपरासरी विलयन कहलाते हैं; इनके बीच शुद्ध परासरण नहीं होता।"],
+        ["मानव रुधिर कोशिका में स्थित द्रव का परासरण दाब कितने प्रतिशत (w/V) सोडियम क्लोराइड (सामान्य लवण विलयन) के तुल्यांक होता है?",["0.09% (w/V)","0.9% (w/V)","9.0% (w/V)","1.5% (w/V)"],1,"रुधिर कोशिका का द्रव 0.9% (w/V) NaCl विलयन (नॉर्मल सलाइन) के समपरासारी होता है।"],
+        ["यदि रुधिर कोशिकाओं को 0.9% (w/V) से अधिक सांद्रता वाले NaCl विलयन में रखा जाए, तो क्या होगा और ऐसे विलयन को क्या कहते हैं?",["जल कोशिकाओं से बाहर निकलेगा, वे संकुचित हो जाएँगी; इसे अतिपरासरी विलयन कहते हैं","कोशिकाएँ फूलकर फट जाएँगी; अल्पपरासरी विलयन","कोई परिवर्तन नहीं होगा; समपरासरी","कोशिकाएँ विभाजित होंगी"],0,"अधिक सांद्र (अतिपरासरी) विलयन में रखने पर बहिःपरासरण से कोशिकाएँ सिकुड़ जाती हैं।"],
+        ["यदि रुधिर कोशिकाओं को 0.9% (w/V) से कम सांद्रता वाले लवण जल में रखा जाए, तो क्या होगा और यह विलयन क्या कहलाता है?",["जल कोशिकाओं के अंदर प्रवाहित होगा और वे फूल जाएँगी; इसे अल्पपरासरी विलयन कहते हैं","कोशिकाएँ सिकुड़ जाएँगी; अतिपरासरी","कोई परिवर्तन नहीं होगा","कोशिकाएँ जम जाएँगी"],0,"कम सांद्र (अल्पपरासरी) विलयन में रखने पर अंतःपरासरण द्वारा जल भीतर जाता है और कोशिकाएँ फूल जाती हैं।"],
+        ["अचार बनाने के लिए कच्चे आम को सांद्र लवणीय विलयन में भिगोने पर वे क्यों संकुचित हो जाते हैं?",["परासरण के कारण आम से जल बाहर निकल जाता है","आम नमक सोख लेता है","ताप बढ़ जाता है","रासायनिक अभिक्रिया से आम जल जाता है"],0,"सांद्र नमक का घोल अतिपरासरी होने के कारण परासरण द्वारा कच्चे आम से जल खींच लेता है।"],
+        ["मुरझाए फूल या लचीली हो चुकी गाजर को ताजे जल में रखने पर वे पुनः ताजे व कठोर क्यों हो जाते हैं?",["अंतःपरासरण के कारण जल उनकी कोशिकाओं के भीतर प्रवेश कर जाता है","फूल प्रकाश संश्लेषण करते हैं","जल वाष्पित होता है","नमक निकल जाता है"],0,"ताजा जल अल्पपरासरी होने से कोशिकाओं में प्रवेश कर उन्हें स्फीत व ताजा बना देता है।"],
+        ["जो लोग बहुत अधिक नमक या नमकीन भोजन लेते हैं, उनके ऊतकों में जल धारण के कारण होने वाली सूजन को क्या कहते हैं?",["ऐनॉक्सिया","बेंड्स","शोफ (Edema)","कर्बुरण"],2,"अधिक नमक सेवन से अंतराकोशिक स्थानों में जल धारण से होने वाली सूजन को शोफ (Edema) कहते हैं।"],
+        ["मांस में लवण मिलाकर तथा फलों में शर्करा मिलाकर उनका परिरक्षण किस वैज्ञानिक सिद्धांत पर आधारित है?",["परासरण द्वारा बैक्टीरिया से जल बाहर निकल जाता है जिससे वे संकुचित होकर मर जाते हैं","लवण बैक्टीरिया को भोजन देता है","शर्करा बैक्टीरिया को ठंडा करती है","इनसे ऑक्सीजन बढ़ती है"],0,"उच्च लवण या शर्करा (अतिपरासरी माध्यम) के कारण जीवाणुओं का जल परासरण से निकल जाता है और वे नष्ट हो जाते हैं।"],
+        ["यदि विलयन पर उसके परासरण दाब (Π) से अधिक बाह्य दाब लगाया जाए, तो क्या घटित होता है?",["परासरण रुक जाता है","शुद्ध विलायक अर्धपारगम्य झिल्ली द्वारा विलयन से बाहर निकलता है (प्रतिलोम परासरण)","विलेय झिल्ली पार कर जाता है","विलयन उबलने लगता है"],1,"परासरण दाब से अधिक दाब लगाने पर परासरण की दिशा विपरीत हो जाती है, जिसे प्रतिलोम परासरण (RO) कहते हैं।"],
+        ["प्रतिलोम परासरण (Reverse Osmosis) का सर्वाधिक महत्वपूर्ण व्यावहारिक उपयोग क्या है?",["समुद्री जल का विलवणीकरण (पेयजल प्राप्त करना)","पेट्रोल बनाना","धातु गलाना","गैस द्रवित करना"],0,"प्रतिलोम परासरण का उपयोग समुद्री जल से लवण अलग कर शुद्ध पेयजल प्राप्त करने में होता है।"],
+        ["प्रतिलोम परासरण (RO) के लिए प्रयुक्त अर्धपारगम्य झिल्ली सामान्यतः किस बहुलक की बनी होती है?",["पॉलीथीन","सेलूलोस ऐसीटेट","नायलॉन","टेफ्लॉन"],1,"RO के लिए सेलूलोस ऐसीटेट की झिल्ली प्रयुक्त होती है जो जल के लिए पारगम्य तथा अशुद्धियों व आयनों के लिए अपारगम्य है।"],
+        ["चित्र 1.9 में थिसेल फनल में विलयन का स्तर h ऊँचाई तक चढ़ने पर परासरण दाब (Π) का सूत्र क्या लिखा गया है?",["Π = h ρ g","Π = m g h","Π = 1/2 m v²","Π = P V"],0,"द्रव स्तंभ के दाब के अनुसार Π = h ρ g, जहाँ h ऊँचाई, ρ घनत्व तथा g गुरुत्वीय त्वरण है।"],
+        ["चित्र 1.11 (प्रतिलोम परासरण) में पिस्टन द्वारा लवणीय जल पर कितना दाब लगाया जाता है?",["वायुमंडलीय दाब से कम","परासरण दाब से अधिक (दाब > Π)","शून्य दाब","परासरण दाब के ठीक बराबर"],1,"जब लवणीय जल पर परासरण दाब से अधिक (दाब > Π) दाब लगाया जाता है, तो शुद्ध जल SPM पार कर बाहर निकलता है।"],
+        ["पौधों की जड़ों द्वारा मृदा से जल का अवशोषण आंशिक रूप से किस प्रक्रिया द्वारा होता है?",["प्रतिलोम परासरण","परासरण","ऊर्ध्वपातन","क्रिस्टलीकरण"],1,"मृदा से जड़ों में जल का प्रवेश आंशिक रूप से परासरण के कारण होता है।"],
+        ["परासरण दाब से विलेय का मोलर द्रव्यमान (M₂) ज्ञात करने का सही सूत्र (समीकरण 1.42) क्या है?",["M₂ = (w₂ R T) / (Π V)","M₂ = (Π V) / (w₂ R T)","M₂ = Π R T / w₂","M₂ = w₂ Π / (R T V)"],0,"Π V = (w₂ / M₂) R T ➔ M₂ = (w₂ R T) / (Π V)।"],
+        ["यदि ताप (T) को दोगुना कर दिया जाए और मोलरता (C) स्थिर रखी जाए, तो तनु विलयन का परासरण दाब (Π) कितना हो जाएगा?",["आधा","दोगुना","चौगुना","अपरिवर्तित"],1,"Π = C R T के अनुसार Π परम ताप T के सीधे समानुपाती होता है।"],
+        ["समान ताप पर 0.1 M ग्लूकोस तथा 0.1 M सुक्रोस के जलीय विलयन आपस में कैसे होंगे?",["समपरासरी","अतिपरासरी","अल्पपरासरी","असंतृप्त"],0,"दोनों विद्युत-अनअपघट्य हैं और उनकी मोलरता (0.1 M) व ताप समान हैं, अतः उनके परासरण दाब समान (समपरासरी) होंगे।"],
+
+        // 66-100: असामान्य मोलर द्रव्यमान एवं वान्ट हॉफ गुणक 'i' (1.7)
+        ["जब कोई विलेय विलयन में आयनों में वियोजित होता है, तो अणुसंख्य गुणधर्मों से ज्ञात प्रायोगिक मोलर द्रव्यमान वास्तविक मोलर द्रव्यमान से कैसा प्राप्त होता है?",["अधिक","कम","समान","शून्य"],1,"वियोजन से कणों की संख्या बढ़ती है, अणुसंख्य गुण बढ़ता है और मोलर द्रव्यमान वास्तविक मान से कम प्राप्त होता है।"],
+        ["यदि 1 मोल KCl (74.5 g) को जल में पूर्णतः वियोजित माना जाए, तो प्रायोगिक रूप से उसका असामान्य मोलर द्रव्यमान कितना प्राप्त होगा?",["74.5 g mol⁻¹","37.25 g mol⁻¹","149 g mol⁻¹","18.6 g mol⁻¹"],1,"2 मोल आयन बनने से प्रेक्षित अणुसंख्य गुण दोगुना होगा और मोलर द्रव्यमान आधा (74.5 / 2 = 37.25 g mol⁻¹) मिलेगा।"],
+        ["बेन्जीन (निम्न परावैद्युतांक विलायक) में एथेनॉइक अम्ल (CH₃COOH) के अणुओं के बीच हाइड्रोजन बंध बनने से क्या होता है?",["वियोजन","द्वितयन (Dimerization / संगुणन)","आयनन","ऑक्सीकरण"],1,"बेन्जीन में एथेनॉइक अम्ल के दो अणु हाइड्रोजन बंध द्वारा जुड़कर द्वितय (CH₃COOH)₂ बना लेते हैं।"],
+        ["बेन्जीन में एथेनॉइक अम्ल के पूर्ण द्वितयन होने पर अणुसंख्य गुण (ΔT_b या ΔT_f) और परिकलित मोलर द्रव्यमान क्रमशः कितने हो जाते हैं?",["आधा तथा दोगुना","दोगुना तथा आधा","समान तथा समान","चौगुना तथा एक-चौथाई"],0,"कणों की संख्या आधी होने से ΔT_f आधा हो जाता है और मोलर द्रव्यमान सामान्य मान (60) का दोगुना (120) प्राप्त होता है।"],
+        ["असामान्य मोलर द्रव्यमान किसे कहते हैं?",["ऐसा मोलर द्रव्यमान जो वियोजन या संगुणन के कारण सामान्य (अनुमानित) मान की तुलना में निम्न या उच्च प्राप्त होता है","केवल गैसों का द्रव्यमान","केवल शून्य द्रव्यमान","केवल परमाणवीय द्रव्यमान"],0,"वियोजन या संगुणन से सामान्य मान से कम या अधिक प्राप्त मोलर द्रव्यमान असामान्य मोलर द्रव्यमान कहलाता है।"],
+        ["1880 में वियोजन और संगुणन की सीमा निर्धारित करने के लिए किस वैज्ञानिक ने गुणक 'i' प्रतिपादित किया?",["राउल्ट","हेनरी","वान्ट हॉफ","डाल्टन"],2,"1880 में वान्ट हॉफ ने गुणक 'i' प्रतिपादित किया जिसे वान्ट हॉफ गुणक कहते हैं।"],
+        ["वान्ट हॉफ गुणक (i) की सही परिभाषा क्या है?",["i = सामान्य मोलर द्रव्यमान / असामान्य मोलर द्रव्यमान","i = असामान्य मोलर द्रव्यमान / सामान्य मोलर द्रव्यमान","i = परिकलित अणुसंख्य गुण / प्रेक्षित अणुसंख्य गुण","i = विलेय के मोल / विलायक के मोल"],0,"i = सामान्य मोलर द्रव्यमान / असामान्य मोलर द्रव्यमान = प्रेक्षित अणुसंख्य गुण / परिकलित अणुसंख्य गुण।"],
+        ["संगुणन (Association) की स्थिति में वान्ट हॉफ गुणक 'i' का मान कैसा होता है?",["1 से अधिक (i > 1)","1 से कम (i < 1)","ठीक 1 के बराबर (i = 1)","शून्य"],1,"संगुणन में कणों की संख्या घट जाती है, अतः i का मान 1 से कम होता है (जैसे बेन्जीन में CH₃COOH के लिए ~0.5)।"],
+        ["वियोजन (Dissociation) की स्थिति में वान्ट हॉफ गुणक 'i' का मान कैसा होता है?",["1 से अधिक (i > 1)","1 से कम (i < 1)","ठीक 1 (i = 1)","ऋणात्मक"],0,"वियोजन में कणों की संख्या बढ़ जाती है, अतः i का मान सदैव 1 से अधिक होता है।"],
+        ["जो विलेय विलयन में न तो वियोजित होते हैं और न ही संगुणित (जैसे ग्लूकोस, यूरिया, सुक्रोस), उनके लिए 'i' का मान क्या होता है?",["0","0.5","1","2"],2,"कणों की संख्या अपरिवर्तित रहने से ऐसे विद्युत-अनअपघट्यों के लिए i = 1 होता है।"],
+        ["K₂SO₄ के जलीय विलयन में पूर्ण वियोजन होने पर वान्ट हॉफ गुणक 'i' का आदर्श मान कितना होता है?",["1","2","3","4"],2,"K₂SO₄ ➔ 2 K⁺ + SO₄²⁻ (कुल 3 आयन), अतः पूर्ण वियोजन पर i = 3 होता है।"],
+        ["CaCl₂ के पूर्ण वियोजन के लिए वान्ट हॉफ गुणक 'i' का मान क्या होगा?",["1","2","3","4"],2,"CaCl₂ ➔ Ca²⁺ + 2 Cl⁻ (कुल 3 आयन), अतः पूर्ण वियोजन पर i = 3।"],
+        ["Al₂(SO₄)₃ के पूर्ण वियोजन के लिए वान्ट हॉफ गुणक 'i' का आदर्श मान कितना होगा?",["2","3","4","5"],3,"Al₂(SO₄)₃ ➔ 2 Al³⁺ + 3 SO₄²⁻ (2 + 3 = 5 आयन), अतः i = 5।"],
+        ["सारणी 1.4 के अनुसार NaCl, KCl तथा MgSO₄ के लिए अति तनु विलयन (पूर्ण वियोजन) पर 'i' का मान किसके नजदीक पहुँच जाता है?",["1.00","2.00","3.00","4.00"],1,"NaCl, KCl व MgSO₄ प्रत्येक 2 आयन देते हैं, अतः पूर्ण वियोजन पर i = 2.00 होता है।"],
+        ["सारणी 1.4 के अनुसार 0.1 m, 0.01 m तथा 0.001 m सांद्रण पर किस लवण का 'i' मान क्रमशः 2.32, 2.70 तथा 2.84 होता है?",["NaCl","KCl","MgSO₄","K₂SO₄"],3,"K₂SO₄ के लिए तनुता बढ़ने के साथ i का मान 2.32 ➔ 2.70 ➔ 2.84 से बढ़कर 3.00 की ओर जाता है।"],
+        ["विलयन को अधिक तनु करने पर वैद्युत अपघट्य के वान्ट हॉफ गुणक (i) के मान पर क्या प्रभाव पड़ता है?",["बढ़ता है (वियोजन बढ़ने के कारण)","घटता है","शून्य हो जाता है","अपरिवर्तित रहता है"],0,"तनुता बढ़ाने पर आयनन की मात्रा बढ़ जाती है, जिससे 'i' का मान बढ़कर अधिकतम सैद्धांतिक मान की ओर जाता है।"],
+        ["वान्ट हॉफ गुणक 'i' को शामिल करने पर परासरण दाब का संशोधित समीकरण क्या हो जाता है?",["Π = i n₂ R T / V","Π = n₂ R T / (i V)","Π = i V / (n₂ R T)","Π = i + C R T"],0,"सभी अणुसंख्य गुणों के सूत्रों में 'i' से गुणा हो जाता है: Π = i (n₂/V) R T।"],
+        ["यदि द्विअंगी वियोजन (AB ⇌ A⁺ + B⁻) में वियोजन की मात्रा α (या x) हो, तो वान्ट हॉफ गुणक 'i' का सूत्र क्या होता है?",["i = 1 + α","i = 1 - α","i = 1 + 2α","i = 1 - α/2"],0,"उदाहरण 1.13 के अनुसार n(1 - α + α + α) / n = 1 + α।"],
+        ["यदि किसी विलेय के द्वितयन (2A ⇌ A₂) में संगुणन की मात्रा x हो, तो वान्ट हॉफ गुणक 'i' का सूत्र क्या होगा (उदाहरण 1.12)?",["i = 1 + x","i = 1 - x/2","i = 1 - x","i = 1 + x/2"],1,"उदाहरण 1.12 के अनुसार साम्य पर कुल मोल = (1 - x) + x/2 = 1 - x/2 = i।"],
+        ["अभ्यास प्रश्न 1.31: ऐसीटिक अम्ल, ट्राइक्लोरोएसीटिक अम्ल एवं ट्राइफ्लुओरोएसीटिक अम्ल की समान मात्रा से जल के हिमांक अवनमन में वृद्धि का क्रम क्या है?",["CH₃COOH < CCl₃COOH < CF₃COOH","CF₃COOH < CCl₃COOH < CH₃COOH","तीनों बराबर","केवल CH₃COOH अधिक"],0,"फ्लुओरीन की सर्वाधिक विद्युतऋणात्मकता के कारण CF₃COOH सबसे प्रबल अम्ल है, अतः उसका आयनन (i) सर्वाधिक और ΔT_f सर्वाधिक होगा।"],
+        ["समान मोलर सांद्रता (0.1 M) वाले निम्नलिखित जलीय विलयनों में किसका परासरण दाब सर्वाधिक होगा?",["0.1 M यूरिया","0.1 M NaCl","0.1 M K₂SO₄","0.1 M Al₂(SO₄)₃"],3,"Π = i C R T; समान C व T पर जिसका 'i' सर्वाधिक होगा (Al₂(SO₄)₃ के लिए i = 5) उसका परासरण दाब सर्वाधिक होगा।"],
+        ["समान मोलल सांद्रता (0.1 m) वाले निम्नलिखित विलयनों में किसका हिमांक बिंदु (Freezing Point) सबसे कम होगा?",["0.1 m ग्लूकोस","0.1 m KCl","0.1 m MgCl₂","0.1 m Na₃PO₄"],3,"Na₃PO₄ के लिए i = 4 सर्वाधिक है, अतः ΔT_f सर्वाधिक होगा और विलयन का हिमांक (T_f⁰ - ΔT_f) सबसे कम होगा।"],
+        ["0.1 M Ba(NO₃)₂ तथा 0.1 M Na₂SO₄ के जलीय विलयन (पूर्ण वियोजन मानने पर) आपस में कैसे होंगे?",["समपरासरी (दोनों के लिए i = 3)","अतिपरासरी","अल्पपरासरी","संतृप्त"],0,"Ba(NO₃)₂ (Ba²⁺ + 2NO₃⁻, i = 3) तथा Na₂SO₄ (2Na⁺ + SO₄²⁻, i = 3) दोनों में कणों की सांद्रता समान (0.3 M) है, अतः वे समपरासरी हैं।"],
+        ["बेन्जीन में बेन्ज़ोइक अम्ल घोलने पर यदि 99.2% द्वितयन होता है (उदाहरण 1.12), तो वान्ट हॉफ गुणक 'i' लगभग कितना होगा?",["1.992","0.504","1.000","2.000"],1,"i = 1 - x/2 = 1 - (0.992 / 2) = 1 - 0.496 = 0.504।"],
+        ["लेवल 3 का अंतिम प्रश्न: विलेय के वियोजन की मात्रा (α) और सामान्य रूप से 'n' आयनों में टूटने वाले विद्युत-अपघट्य के लिए 'i' का सामान्य सूत्र क्या है?",["i = 1 + (n - 1)α","i = 1 - (n - 1)α","i = n α","i = 1 + n α"],0,"1 मोल से (1 - α) + nα = 1 + (n - 1)α कण बनते हैं, अतः α = (i - 1) / (n - 1)।"]
+      ],
+
+      /* ======================== लेवल 4 (100 प्रश्न — बोर्ड एवं NEET/JEE मास्टर) ======================== */
+      4: [
+        // 1-45: NCERT उदाहरण एवं अभ्यास आधारित संख्यात्मक गणनाएँ (Numericals)
+        ["उदाहरण 1.1: 20% (w/w) एथिलीन ग्लाइकॉल (C₂H₆O₂, M = 62) के जलीय विलयन में एथिलीन ग्लाइकॉल का मोल-अंश कितना है?",["0.068","0.932","0.200","0.322"],0,"20 g C₂H₆O₂ = 20/62 = 0.322 mol; 80 g H₂O = 80/18 = 4.444 mol; x = 0.322 / (0.322 + 4.444) = 0.068।"],
+        ["उदाहरण 1.2: 5 g NaOH को 450 mL विलयन में घोलने पर प्राप्त विलयन की मोलरता कितनी होगी? (NaOH = 40 g mol⁻¹)",["0.278 M","0.500 M","0.125 M","1.11 M"],0,"मोल = 5/40 = 0.125 mol; आयतन = 0.45 L; M = 0.125 / 0.45 = 0.278 M।"],
+        ["उदाहरण 1.3: 2.5 g एथेनोइक अम्ल (CH₃COOH, M = 60) के 75 g बेन्जीन में विलयन की मोललता कितनी है?",["0.556 mol kg⁻¹","0.0417 mol kg⁻¹","1.25 mol kg⁻¹","0.250 mol kg⁻¹"],0,"मोल = 2.5/60 = 0.0417 mol; विलायक = 0.075 kg; m = 0.0417 / 0.075 = 0.556 mol kg⁻¹।"],
+        ["पाठ्यनिहित प्रश्न 1.4: यूरिया (NH₂CONH₂, M = 60) के 0.25 मोलल, 2.5 kg जलीय विलयन बनाने के लिए आवश्यक यूरिया का द्रव्यमान लगभग कितना है?",["15 g","37 g (36.96 g)","60 g","75 g"],1,"1000 g जल में 0.25 × 60 = 15 g यूरिया (कुल विलयन = 1015 g); अतः 2500 g विलयन में = (15 × 2500) / 1015 = 36.95 g ≈ 37 g।"],
+        ["पाठ्यनिहित प्रश्न 1.5: 20% (w/w) जलीय KI (M = 166) विलयन की मोललता कितनी होगी?",["1.5 mol kg⁻¹","1.2 mol kg⁻¹","2.0 mol kg⁻¹","0.5 mol kg⁻¹"],0,"20 g KI = 20/166 = 0.1205 mol; 80 g जल = 0.08 kg; m = 0.1205 / 0.08 = 1.506 ≈ 1.5 mol kg⁻¹।"],
+        ["पाठ्यनिहित प्रश्न 1.5 (ख): यदि 20% (w/w) जलीय KI विलयन का घनत्व 1.202 g mL⁻¹ हो, तो उसकी मोलरता कितनी होगी?",["1.45 mol L⁻¹","1.50 mol L⁻¹","1.20 mol L⁻¹","2.40 mol L⁻¹"],0,"100 g विलयन का आयतन = 100 / 1.202 = 83.19 mL = 0.08319 L; M = 0.1205 / 0.08319 = 1.45 M।"],
+        ["उदाहरण 1.4: 293 K पर N₂ का आंशिक दाब 0.987 bar तथा K_H = 76.48 kbar है। 1 लीटर जल में कितने मिलीमोल N₂ विलेय होगी?",["0.716 mmol","1.29 mmol","7.16 mmol","55.5 mmol"],0,"x = 0.987 / 76480 = 1.29 × 10⁻⁵; n = 1.29 × 10⁻⁵ × 55.5 = 7.16 × 10⁻⁴ mol = 0.716 mmol।"],
+        ["उदाहरण 1.5: 298 K पर CHCl₃ (p⁰ = 200 mm Hg) के 25.5 g तथा CH₂Cl₂ (p⁰ = 415 mm Hg) के 40 g मिश्रण का कुल वाष्प दाब कितना होगा?",["347.9 mm Hg","200 mm Hg","415 mm Hg","307.5 mm Hg"],0,"x(CH₂Cl₂) = 0.47 / 0.683 = 0.688; p_कुल = 200 + (415 - 200) × 0.688 = 347.9 mm Hg।"],
+        ["उदाहरण 1.6: शुद्ध बेन्जीन का वाष्प दाब 0.850 bar है। 0.5 g अवाष्पशील ठोस को 39.0 g बेन्जीन (M = 78) में घोलने पर वाष्प दाब 0.845 bar हो जाता है। ठोस का मोलर द्रव्यमान क्या है?",["85 g mol⁻¹","170 g mol⁻¹","340 g mol⁻¹","78 g mol⁻¹"],1,"(0.850 - 0.845) / 0.850 = (0.5 × 78) / (M₂ × 39) ➔ 0.005 / 0.850 = 1 / M₂ ➔ M₂ = 850 / 5 = 170 g mol⁻¹।"],
+        ["उदाहरण 1.8: बेन्जीन (K_b = 2.53) का क्वथनांक 353.23 K है। 1.80 g अवाष्पशील विलेय को 90 g बेन्जीन में घोलने पर क्वथनांक 354.11 K हो जाता है। विलेय का मोलर द्रव्यमान क्या है?",["29 g mol⁻¹","58 g mol⁻¹","116 g mol⁻¹","180 g mol⁻¹"],1,"ΔTb = 354.11 - 353.23 = 0.88 K; M₂ = (2.53 × 1.80 × 1000) / (0.88 × 90) = 58 g mol⁻¹।"],
+        ["उदाहरण 1.11: 1.26 g प्रोटीन के 200 cm³ (0.2 L) जलीय विलयन का 300 K पर परासरण दाब 2.57 × 10⁻³ bar है। प्रोटीन का मोलर द्रव्यमान कितना है? (R = 0.083 L bar mol⁻¹ K⁻¹)",["61,022 g mol⁻¹","6,102 g mol⁻¹","30,511 g mol⁻¹","1,22,044 g mol⁻¹"],0,"M₂ = (1.26 × 0.083 × 300) / (2.57 × 10⁻³ × 0.200) = 31.374 / (5.14 × 10⁻⁴) = 61,039 ≈ 61,022 g mol⁻¹।"],
+        ["पाठ्यनिहित प्रश्न 1.9: 298 K पर शुद्ध जल का वाष्प दाब 23.8 mm Hg है। 850 g जल में 50 g यूरिया (M = 60) घोलने पर विलयन का वाष्प दाब कितना होगा?",["23.4 mm Hg","23.8 mm Hg","22.0 mm Hg","20.5 mm Hg"],0,"n₂ = 50/60 = 0.833 mol; n₁ = 850/18 = 47.22 mol; Δp / 23.8 = 0.833 / 48.05 ➔ Δp = 0.41; p₁ = 23.8 - 0.4 = 23.4 mm Hg।"],
+        ["पाठ्यनिहित प्रश्न 1.10: 750 mm Hg दाब पर जल का क्वथनांक 99.63°C है। 500 g जल (K_b = 0.52) में कितना सुक्रोस (M = 342) मिलाया जाए कि यह 100°C पर उबले?",["60.8 g","121.67 g","243.3 g","342 g"],1,"ΔTb = 100 - 99.63 = 0.37 K; w₂ = (0.37 × 342 × 500) / (0.52 × 1000) = 63270 / 520 = 121.67 g।"],
+        ["पाठ्यनिहित प्रश्न 1.11: ऐस्कॉर्बिक अम्ल (C₆H₈O₆, M = 176) का कितना द्रव्यमान 75 g ऐसीटिक अम्ल (K_f = 3.9) में घोलने पर हिमांक में 1.5°C की कमी करेगा?",["2.54 g","5.077 g","10.15 g","1.76 g"],1,"w₂ = (ΔTf × M₂ × w₁) / (Kf × 1000) = (1.5 × 176 × 75) / (3.9 × 1000) = 19800 / 3900 = 5.077 g।"],
+        ["पाठ्यनिहित प्रश्न 1.12: 185,000 मोलर द्रव्यमान वाले बहुलक के 1.0 g को 37°C (310 K) पर 450 mL जल में घोलने से उत्पन्न परासरण दाब पास्कल में कितना होगा?",["30.96 Pa","309.6 Pa","3.096 Pa","3096 Pa"],0,"Π = (1.0 × 8.314 × 10³ Pa L K⁻¹ mol⁻¹ × 310) / (185000 × 0.45) = 30.96 Pa।"],
+        ["अभ्यास प्रश्न 1.4: सांद्र HNO₃ (M = 63) द्रव्यमान की दृष्टि से 68% जलीय विलयन है और इसका घनत्व 1.504 g mL⁻¹ है। इसकी मोलरता क्या होगी?",["10.8 M","16.23 M","12.5 M","8.1 M"],1,"100 g विलयन का आयतन = 100 / 1.504 = 66.49 mL; मोल = 68/63 = 1.079; M = (1.079 × 1000) / 66.49 = 16.23 M।"],
+        ["अभ्यास प्रश्न 1.7: 25% विलयन के 300 g तथा 40% विलयन के 400 g को मिलाने पर प्राप्त मिश्रण का द्रव्यमान प्रतिशत सांद्रण कितना होगा?",["32.5%","33.57%","35.0%","65.0%"],1,"कुल विलेय = (0.25 × 300) + (0.40 × 400) = 75 + 160 = 235 g; कुल विलयन = 700 g; % = (235 / 700) × 100 = 33.57%।"],
+        ["अभ्यास प्रश्न 1.9: पेय जल में क्लोरोफॉर्म (CHCl₃, M = 119.5) का संदूषण 15 ppm (द्रव्यमान में) है। इसे द्रव्यमान प्रतिशत में व्यक्त करने पर क्या मान होगा?",["1.5 × 10⁻³ %","1.5 × 10⁻⁴ %","15 %","0.15 %"],0,"15 ppm = 15 g प्रति 10⁶ g; % = (15 / 10⁶) × 100 = 1.5 × 10⁻³ %।"],
+        ["अभ्यास प्रश्न 1.13: 6.56 × 10⁻³ g एथेन युक्त एक संतृप्त विलयन में एथेन का आंशिक दाब 1 bar है। यदि विलयन में 5.00 × 10⁻² g एथेन हो, तो गैस का आंशिक दाब क्या होगा?",["0.13 bar","7.62 bar","1.00 bar","3.81 bar"],1,"m = K' · p ➔ p₂ = (5.00 × 10⁻² / 6.56 × 10⁻³) × 1 bar = 7.62 bar।"],
+        ["अभ्यास प्रश्न 1.18: 114 g ऑक्टेन (M = 114 g mol⁻¹) में अवाष्पशील विलेय (M₂ = 40) की कितनी मात्रा घोली जाए कि ऑक्टेन का वाष्प दाब घटकर मूल का 80% रह जाए?",["8 g","10 g","20 g","40 g"],1,"114 g ऑक्टेन = 1 mol; (100 - 80)/100 = n₂ / (1 + n₂) ➔ 0.2 = n₂ / (1 + n₂) ➔ n₂ = 0.25 mol; w₂ = 0.25 × 40 = 10 g।"],
+        ["अभ्यास प्रश्न 1.22: 300 K पर 36 g प्रति लीटर सांद्रता वाले ग्लूकोस विलयन का परासरण दाब 4.98 bar है। यदि इसी ताप पर परासरण दाब 1.52 bar हो, तो उसकी सांद्रता (मोलरता) क्या होगी?",["0.061 M (11 g L⁻¹)","0.200 M","0.152 M","0.498 M"],0,"Π₁ / C₁ = Π₂ / C₂; यहाँ C₁ = 36/180 = 0.2 M; C₂ = (1.52 / 4.98) × 0.2 = 0.061 M।"],
+        ["अभ्यास प्रश्न 1.26: किसी झील के जल का घनत्व 1.25 g mL⁻¹ है और उसमें 92 g Na⁺ आयन (M = 23) प्रति किलो जल में उपस्थित हैं। Na⁺ आयन की मोलरता क्या होगी?",["4 M","4.58 M","3.2 M","5 M"],1,"Na⁺ के मोल = 92/23 = 4 mol; विलयन का कुल द्रव्यमान = 1000 + 92 = 1092 g; आयतन = 1092 / 1.25 = 873.6 mL; M = 4 / 0.8736 = 4.58 M।"],
+        ["अभ्यास प्रश्न 1.27: यदि CuS का विलेयता गुणनफल (K_sp) = 6 × 10⁻¹⁶ है, तो जलीय विलयन में उसकी अधिकतम मोलरता (विलेयता s) क्या होगी?",["6 × 10⁻¹⁶ M","2.45 × 10⁻⁸ M","3 × 10⁻⁸ M","6 × 10⁻⁸ M"],1,"CuS ⇌ Cu²⁺ + S²⁻; K_sp = s² ➔ s = √(6 × 10⁻¹⁶) = 2.45 × 10⁻⁸ M।"],
+        ["अभ्यास प्रश्न 1.28: जब 6.5 g ऐस्पिरीन को 450 g ऐसीटोनाइट्राइल में घोला जाए, तो ऐस्पिरीन का भार प्रतिशत कितना होगा?",["1.424%","1.444%","6.5%","0.142%"],0,"कुल द्रव्यमान = 6.5 + 450 = 456.5 g; भार % = (6.5 / 456.5) × 100 = 1.424%।"],
+        ["अभ्यास प्रश्न 1.33: 19.5 g CH₂FCOOH (M = 78) को 500 g जल (K_f = 1.86) में घोलने पर हिमांक में 1.0°C का अवनमन देखा गया। वान्ट हॉफ गुणक 'i' कितना होगा?",["1.00","1.075","1.50","2.00"],1,"m = (19.5/78) / 0.5 = 0.25 / 0.5 = 0.5 m; परिकलित ΔTf = 1.86 × 0.5 = 0.93 K; i = 1.0 / 0.93 = 1.075।"],
+        ["अभ्यास प्रश्न 1.34: 293 K पर जल का वाष्प दाब 17.535 mm Hg है। 25 g ग्लूकोस (M = 180) को 450 g जल में घोलने पर वाष्प दाब कितना होगा?",["17.435 mm Hg","17.535 mm Hg","16.500 mm Hg","18.000 mm Hg"],0,"n₂ = 25/180 = 0.139 mol; n₁ = 450/18 = 25 mol; Δp = 17.535 × (0.139 / 25.139) = 0.097 mm Hg; p₁ = 17.535 - 0.097 = 17.438 ≈ 17.435 mm Hg।"],
+        ["अभ्यास प्रश्न 1.41: 2 लीटर जल में 25°C (298 K) पर K₂SO₄ (M = 174) के 25 mg को पूर्ण वियोजित मानने पर परासरण दाब कितना होगा?",["5.27 × 10⁻³ atm","1.76 × 10⁻³ atm","5.27 atm","0.527 atm"],0,"K₂SO₄ के लिए i = 3; Π = (3 × 0.025 × 0.0821 × 298) / (174 × 2) = 5.27 × 10⁻³ atm।"],
+        ["पाठ्यनिहित प्रश्न 1.8: 350 K पर शुद्ध द्रवों A व B के वाष्प दाब क्रमशः 450 एवं 750 mm Hg हैं। यदि कुल वाष्प दाब 600 mm Hg हो, तो द्रव मिश्रण में A व B के मोल-अंश क्या होंगे?",["x_A = 0.50, x_B = 0.50","x_A = 0.25, x_B = 0.75","x_A = 0.75, x_B = 0.25","x_A = 0.40, x_B = 0.60"],0,"600 = 450 + (750 - 450) x_B ➔ 150 = 300 x_B ➔ x_B = 0.50 तथा x_A = 0.50।"],
+        ["उपर्युक्त प्रश्न (पाठ्यनिहित प्रश्न 1.8: p_A⁰ = 450, p_B⁰ = 750, x_A = 0.5, x_B = 0.5, p_कुल = 600) में वाष्प प्रावस्था में A व B के मोल-अंश (y_A व y_B) क्या होंगे?",["y_A = 0.375, y_B = 0.625","y_A = 0.50, y_B = 0.50","y_A = 0.625, y_B = 0.375","y_A = 0.25, y_B = 0.75"],0,"p_A = 0.5 × 450 = 225 mm Hg ➔ y_A = 225 / 600 = 0.375; तथा y_B = 375 / 600 = 0.625।"],
+        ["अभ्यास प्रश्न 1.38: 300 K पर शुद्ध बेन्जीन (M=78, p⁰=50.71) के 80 g को शुद्ध टॉलूईन (M=92, p⁰=32.06) के 100 g में मिलाने पर वाष्प प्रावस्था में बेन्जीन का मोल-अंश कितना होगा?",["0.60 (0.596)","0.40","0.50","0.75"],0,"n(बेन्जीन) = 80/78 = 1.026, n(टॉलूईन) = 100/92 = 1.087; x_B = 0.486, x_T = 0.514; p_B = 24.65, p_T = 16.48; y_B = 24.65 / 41.13 ≈ 0.60।"],
+
+        // 46-75: कथन-I / कथन-II, अंतराआण्विक बल (अभ्यास 1.23–1.25) एवं विश्लेषणात्मक प्रश्न
+        ["अभ्यास प्रश्न 1.23 (i) व (ii): n-हेक्सेन व n-ऑक्टेन तथा I₂ व CCl₄ के युग्मों में कौन-सा प्रमुख अंतराआण्विक आकर्षण बल उपस्थित होता है?",["हाइड्रोजन बंध","परिक्षेपण या लंदन बल (Dispersion / London forces)","आयन-द्विध्रुव बल","सहसंयोजक बंध"],1,"ये सभी अध्रुवीय अणु हैं, अतः इनमें परिक्षेपण या लंदन बल (वांडर वाल्स बल) कार्य करते हैं।"],
+        ["अभ्यास प्रश्न 1.23 (iii): NaClO₄ तथा H₂O के मध्य किस प्रकार का प्रमुख अंतराआण्विक बल उपस्थित होता है?",["लंदन बल","आयन-द्विध्रुव अन्योन्यक्रिया","हाइड्रोजन बंध","द्विध्रुव-प्रेरित द्विध्रुव बल"],1,"NaClO₄ एक आयनिक यौगिक (Na⁺ व ClO₄⁻) है और H₂O एक ध्रुवीय (द्विध्रुवीय) अणु है, अतः इनमें आयन-द्विध्रुव आकर्षण होता है।"],
+        ["अभ्यास प्रश्न 1.23 (iv): मेथेनॉल (CH₃OH) तथा ऐसीटोन (CH₃COCH₃) के मध्य कौन-सा प्रमुख आकर्षण बल होता है?",["आयन-आयन बल","द्विध्रुव-द्विध्रुव अन्योन्यक्रिया (व हाइड्रोजन बंध)","केवल लंदन बल","धात्विक बंध"],1,"दोनों ध्रुवीय अणु हैं, अतः इनमें द्विध्रुव-द्विध्रुव अन्योन्यक्रियाएँ प्रमुख होती हैं।"],
+        ["अभ्यास प्रश्न 1.24: अध्रुवीय विलायक n-ऑक्टेन में KCl, CH₃OH, CH₃CN तथा साइक्लोहेक्सेन की विलेयता का बढ़ता क्रम क्या होगा?",["KCl < CH₃OH < CH₃CN < साइक्लोहेक्सेन","साइक्लोहेक्सेन < CH₃CN < CH₃OH < KCl","KCl < साइक्लोहेक्सेन < CH₃OH < CH₃CN","सभी समान"],0,"'समान-समान को घोलता है': KCl आयनिक होने से अविलेय, CH₃OH में प्रबल H-बंध, CH₃CN कम ध्रुवीय व साइक्लोहेक्सेन अध्रुवीय होने से सर्वाधिक विलेय।"],
+        ["अभ्यास प्रश्न 1.25: निम्नलिखित में से कौन-से यौगिक जल में अत्यधिक विलेय हैं?",["फ़ॉर्मिक अम्ल (HCOOH) तथा एथिलीन ग्लाइकॉल","टॉलूईन तथा क्लोरोफॉर्म","फ़ीनॉल तथा पेन्टेनॉल","केवल टॉलूईन"],0,"फ़ॉर्मिक अम्ल तथा एथिलीन ग्लाइकॉल जल के साथ प्रबल हाइड्रोजन बंध बनाते हैं, अतः जल में अत्यधिक विलेय हैं।"],
+        ["अभ्यास प्रश्न 1.25 के अनुसार टॉलूईन तथा क्लोरोफॉर्म जल में कैसे होते हैं?",["अत्यधिक विलेय","अविलेय (जल में अमिश्रणीय)","आंशिक विलेय","गैसीय"],1,"टॉलूईन अध्रुवीय है और क्लोरोफॉर्म जल के साथ हाइड्रोजन बंध नहीं बना पाता, अतः दोनों जल में अविलेय हैं।"],
+        ["अभ्यास प्रश्न 1.25 के अनुसार फ़ीनॉल तथा पेन्टेनॉल जल में किस श्रेणी में आते हैं?",["अत्यधिक विलेय","आंशिक रूप से विलेय","पूर्णतः अविलेय","ठोस विलयन"],1,"इनमें बड़े जलविरागी (हाइड्रोफोबिक) कार्बनिक भाग होने के कारण ये जल में आंशिक रूप से विलेय हैं।"],
+        ["कथन I: मोलरता तापमान बदलने पर परिवर्तित होती है। कथन II: मोललता तापमान पर निर्भर नहीं करती।",["दोनों कथन सत्य हैं","दोनों असत्य हैं","कथन I सत्य, II असत्य","कथन I असत्य, II सत्य"],0,"मोलरता आयतन पर और मोललता द्रव्यमान पर आधारित है; आयतन ताप से बदलता है जबकि द्रव्यमान स्थिर रहता है।"],
+        ["कथन I: हेनरी स्थिरांक (K_H) बढ़ने पर गैस की द्रव में विलेयता बढ़ती है। कथन II: ताप बढ़ने पर गैसों का K_H बढ़ता है।",["दोनों सत्य हैं","कथन I असत्य है, कथन II सत्य है","कथन I सत्य है, कथन II असत्य है","दोनों असत्य हैं"],1,"K_H बढ़ने पर गैस की विलेयता घटती है (x = p / K_H); ताप बढ़ने पर K_H बढ़ता है।"],
+        ["कथन I: न्यूनतम क्वथनांकी स्थिरक्वाथी राउल्ट नियम से अत्यधिक धनात्मक विचलन दर्शाने वाले विलयन बनाते हैं। कथन II: 95% एथेनॉल व जल इसका उदाहरण है।",["दोनों कथन सत्य हैं","दोनों असत्य हैं","केवल I सत्य","केवल II सत्य"],0,"पृष्ठ 14 के अनुसार दोनों कथन पूर्णतः सत्य हैं।"],
+        ["कथन I: 0.9% (w/V) से अधिक NaCl विलयन में रखने पर लाल रुधिर कणिकाएँ (RBC) फूलकर फट जाती हैं। कथन II: 0.9% (w/V) NaCl रक्त प्लाज्मा के समपरासारी है।",["दोनों सत्य हैं","कथन I असत्य है, कथन II सत्य है","कथन I सत्य है, कथन II असत्य है","दोनों असत्य हैं"],1,"0.9% से अधिक सांद्र विलयन अतिपरासरी होता है, जिसमें RBC से जल बाहर निकलने से वे संकुचित हो जाती हैं।"],
+        ["निम्नलिखित में से कौन-सा युग्म असंगत (गलत सुमेलित) है?",["आदर्श विलयन — Δ_मिश्रण H = 0, Δ_मिश्रण V = 0","धनात्मक विचलन — एथेनॉल + ऐसीटोन","ऋणात्मक विचलन — क्लोरोफॉर्म + ऐसीटोन","अधिकतम क्वथनांकी स्थिरक्वाथी — 95% एथेनॉल + जल"],3,"95% एथेनॉल + जल न्यूनतम क्वथनांकी स्थिरक्वाथी है, जबकि 68% HNO₃ + जल अधिकतम क्वथनांकी स्थिरक्वाथी है।"],
+        ["निम्नलिखित में से असत्य कथन चुनिए:",["अणुसंख्य गुणधर्म विलेय कणों की संख्या पर निर्भर करते हैं","परासरण दाब कमरे के ताप पर मापा जाता है","वियोजन होने पर वान्ट हॉफ गुणक i < 1 होता है","संगुणन होने पर असामान्य मोलर द्रव्यमान सामान्य मान से अधिक होता है"],2,"वियोजन होने पर कणों की संख्या बढ़ती है, अतः वान्ट हॉफ गुणक i > 1 होता है (संगुणन में i < 1 होता है)।"],
+        ["कथन I: समुद्र के जल का विलवणीकरण प्रतिलोम परासरण (RO) द्वारा किया जाता है। कथन II: इसके लिए विलयन पर परासरण दाब से कम दाब लगाया जाता है।",["दोनों सत्य हैं","कथन I सत्य है, कथन II असत्य है","कथन I असत्य है, कथन II सत्य है","दोनों असत्य हैं"],1,"प्रतिलोम परासरण के लिए विलयन पर परासरण दाब से अधिक (दाब > Π) दाब लगाना अनिवार्य है।"],
+        ["निम्नलिखित में से कौन-सा युग्म सही सुमेलित है?",["इबुलियोस्कोपिक स्थिरांक — K_f","क्रायोस्कोपिक स्थिरांक — K_b","वान्ट हॉफ गुणक — सामान्य मोलर द्रव्यमान / असामान्य मोलर द्रव्यमान","मोललता — विलेय के मोल / विलयन का आयतन (L)"],2,"i = सामान्य मोलर द्रव्यमान / असामान्य मोलर द्रव्यमान सही है; K_b इबुलियोस्कोपिक व K_f क्रायोस्कोपिक स्थिरांक है।"],
+
+        // 76-100: सूत्र, ग्राफ एवं उच्च स्तरीय अवधारणात्मक प्रश्न
+        ["अभ्यास प्रश्न 1.14 के अनुसार धनात्मक तथा ऋणात्मक विचलनों से Δ_मिश्रण H के चिह्न किस प्रकार संबंधित हैं?",["धनात्मक विचलन में Δ_मिश्रण H > 0 तथा ऋणात्मक विचलन में Δ_मिश्रण H < 0","धनात्मक विचलन में ΔH < 0 तथा ऋणात्मक विचलन में ΔH > 0","दोनों में ΔH = 0","दोनों में ΔH > 0"],0,"धनात्मक विचलन में बंध टूटने से ऊर्जा अवशोषित (ΔH > 0) तथा ऋणात्मक विचलन में प्रबल बंध बनने से ऊर्जा उत्सर्जित (ΔH < 0) होती है।"],
+        ["यदि दो विलयनों को अर्धपारगम्य झिल्ली से पृथक करने पर विलायक का प्रवाह विलयन X से विलयन Y की ओर हो रहा है, तो X और Y के बारे में क्या सत्य है?",["X अल्पपरासरी (तनु) है तथा Y अतिपरासरी (सांद्र) है","X अतिपरासरी है तथा Y अल्पपरासरी है","दोनों समपरासरी हैं","X का परासरण दाब अधिक है"],0,"विलायक सदैव तनु (अल्पपरासरी) विलयन से सांद्र (अतिपरासरी) विलयन की ओर प्रवाहित होता है।"],
+        ["अभ्यास प्रश्न 1.37 के आंकड़ों में 328 K पर शुद्ध ऐसीटोन (741.8 mm Hg) व क्लोरोफॉर्म (632.8 mm Hg) के मिश्रण में x_ऐसीटोन = 0.508 पर p_कुल (प्रायोगिक) = 322.7 + 257.7 = 580.4 mm Hg है, जबकि आदर्श मान ~688 mm Hg होना चाहिए। यह कौन-सा विचलन दर्शाता है?",["ऋणात्मक विचलन","धनात्मक विचलन","आदर्श विलयन","शून्य विचलन"],0,"प्रेक्षित कुल वाष्प दाब (580.4 mm Hg) राउल्ट नियम के प्रागुक्त मान (~688 mm Hg) से कम है, अतः यह ऋणात्मक विचलन दर्शाता है।"],
+        ["किसी विलयन के वाष्प दाब के आपेक्षिक अवनमन और विलयन की मोललता (m) के बीच तनु विलयनों में सही संबंध क्या है?",["(p₁⁰ - p₁) / p₁⁰ = (m × M₁) / 1000","(p₁⁰ - p₁) / p₁⁰ = m × 1000","(p₁⁰ - p₁) / p₁⁰ = m / M₁","कोई संबंध नहीं"],0,"तनु विलयनों में n₂ / n₁ = (w₂/M₂) / (w₁/M₁) = (m × M₁) / 1000।"],
+        ["अभ्यास प्रश्न 1.17: 300 K पर शुद्ध जल का वाष्प दाब 12.3 kPa है। इसमें बने अवाष्पशील विलेय के 1 मोलल (1 m) जलीय विलयन का वाष्प दाब कितना होगा?",["12.08 kPa","12.30 kPa","11.00 kPa","10.00 kPa"],0,"1 m विलयन में 1 mol विलेय व 55.5 mol जल; x_विलेय = 1 / 56.5 = 0.0177; Δp = 12.3 × 0.0177 = 0.218; p₁ = 12.3 - 0.22 = 12.08 kPa।"],
+        ["समान सांद्रता के विलयनों में क्वथनांक तथा हिमांक के बीच क्या विपरीत संबंध होता है?",["विलेय कण बढ़ने पर क्वथनांक बढ़ता है जबकि हिमांक घटता है","दोनों बढ़ते हैं","दोनों घटते हैं","क्वथनांक घटता है और हिमांक बढ़ता है"],0,"अवाष्पशील विलेय मिलाने से वाष्प दाब घटता है, जिससे क्वथनांक में उन्नयन (+ΔTb) और हिमांक में अवनमन (-ΔTf) होता है।"],
+        ["किसी विलयन में यदि i = 1 हो, तो निम्नलिखित में से कौन-सा विलेय हो सकता है?",["NaCl","K₂SO₄","ग्लूकोस या यूरिया","बेन्जीन में बेन्ज़ोइक अम्ल"],2,"ग्लूकोस व यूरिया न वियोजित होते हैं न संगुणित, अतः इनके लिए i = 1 होता है।"],
+        ["यदि 1 M KCl विलयन तथा 1 M ग्लूकोस विलयन को एक अर्धपारगम्य झिल्ली से अलग किया जाए, तो जल का शुद्ध प्रवाह किस दिशा में होगा?",["ग्लूकोस विलयन से KCl विलयन की ओर","KCl विलयन से ग्लूकोस विलयन की ओर","प्रवाह नहीं होगा","दोनों ओर समान प्रवाह"],0,"KCl के लिए i ≈ 2 होने से उसकी प्रभावी कण सांद्रता (~2 M) ग्लूकोस (1 M) से अधिक है, अतः जल तनु (ग्लूकोस) से सांद्र (KCl) की ओर जाएगा।"],
+        ["विलयन का वाष्प दाब बढ़ाने के लिए निम्नलिखित में से क्या किया जा सकता है?",["विलयन का तापमान बढ़ाकर या अधिक वाष्पशील द्रव मिलाकर","अवाष्पशील विलेय मिलाकर","विलयन को ठंडा करके","पात्र का आकार बढ़ाकर"],0,"ताप बढ़ाने से अणुओं की गतिज ऊर्जा बढ़ती है और वाष्प दाब बढ़ता है।"],
+        ["राउल्ट का नियम केवल किन विलयनों पर सटीक रूप से लागू होता है?",["आदर्श विलयनों एवं अत्यंत तनु विलयनों पर","केवल सांद्र वैद्युत अपघट्य विलयनों पर","केवल निलंबनों पर","केवल कोलॉइडों पर"],0,"आदर्श विलयनों व अति तनु विलयनों में अंतरआण्विक बल समान रहने से राउल्ट नियम सटीक लागू होता है।"],
+        ["अभ्यास प्रश्न 1.15: विलायक (जल) के सामान्य क्वथनांक (1.013 bar) पर एक अवाष्पशील विलेय के 2% जलीय विलयन का वाष्प दाब 1.004 bar है। विलेय का मोलर द्रव्यमान लगभग क्या होगा?",["41.35 g mol⁻¹","82.7 g mol⁻¹","20.6 g mol⁻¹","180 g mol⁻¹"],0,"(1.013 - 1.004) / 1.013 = (2 × 18) / (M₂ × 98) ➔ 0.009 / 1.013 = 36 / (98 M₂) ➔ M₂ = 41.35 g mol⁻¹।"],
+        ["अभ्यास प्रश्न 1.20: शक्कर (M = 342) के 5% (w/w) जलीय विलयन का हिमांक 271 K है (शुद्ध जल = 273.15 K)। इसी स्थिति में ग्लूकोस (M = 180) के 5% जलीय विलयन का हिमांक कितना होगा?",["269.07 K","271.00 K","272.00 K","265.00 K"],0,"शक्कर हेतु ΔTf = 2.15 K; ग्लूकोस का मोलर द्रव्यमान लगभग आधा (180 vs 342) होने से मोललता व ΔTf लगभग दोगुना (4.085 K) होगा ➔ 273.15 - 4.085 = 269.07 K।"],
+        ["गोताखोरों के टैंकों में हीलियम मिलाने का मुख्य भौतिक-रासायनिक कारण क्या है?",["हीलियम का K_H बहुत अधिक होने से रक्त में इसकी विलेयता अत्यंत कम होती है, अतः सतह पर लौटते समय रक्त में बुलबुले नहीं बनते","हीलियम ऑक्सीजन बनाती है","हीलियम रक्त को ठंडा रखती है","हीलियम भारी गैस है"],0,"हीलियम की अत्यंत कम विलेयता के कारण दाब घटने पर भी यह रक्त में बुलबुले (बेंड्स) उत्पन्न नहीं करती।"],
+        ["जब किसी विलयन की मोलरता और मोललता में तुलना की जाती है (जलीय विलयनों के लिए जिनका घनत्व ~1 g mL⁻¹ हो), तो कौन-सा कथन सत्य है?",["मोललता तापमान से स्वतंत्र होने के कारण अधिक विश्वसनीय व यथार्थ मात्रक है","मोलरता तापमान से स्वतंत्र है","दोनों ताप पर निर्भर हैं","दोनों मात्रकहीन हैं"],0,"मोललता द्रव्यमान आधारित होने से ताप परिवर्तन पर स्थिर रहती है।"],
+        ["अंतिम मास्टर प्रश्न (400वाँ प्रश्न): इस पूरे एकक (विलयन) में अणुसंख्य गुणधर्मों के अध्ययन का सर्वोच्च व्यावहारिक लक्ष्य क्या है?",["अज्ञात अवाष्पशील विलेयों (विशेषतः जैव-अणुओं व बहुलकों) के सटीक आण्विक द्रव्यमान (M₂) तथा वियोजन/संगुणन की मात्रा ज्ञात करना","केवल गैस का आयतन मापना","केवल धातुओं को पिघलाना","केवल रंग पहचानना"],0,"अणुसंख्य गुणधर्मों तथा वान्ट हॉफ गुणक के समन्वय से अज्ञात विलेयों के मोलर द्रव्यमान और आयनन/संगुणन की सीमा का सटीक निर्धारण किया जाता है।"]
+      ]
+    };
+
+    /* =========================================================================
+       एप्लिकेशन स्टेट एवं ऑफलाइन स्टोरेज (localStorage) प्रबंधन
+       ========================================================================= */
+    const STORAGE_KEY = "ncert_chem_ch1_solutions_offline_v1";
+    const OPT_LABELS = ["A", "B", "C", "D"];
+
+    let appData = loadStorage();
+    let currentLevel = 1;
+    let currentIndex = 0;
+    let selectedTempOption = null;
+    let timerInterval = null;
+    let modalCallback = null;
+
+    function createEmptyLevelState() {
+      return {
+        answers: {},      // { qIdx: { chosen: 0..3, isCorrect: bool } }
+        bookmarks: {},    // { qIdx: true }
+        lastIndex: 0,
+        elapsedSec: 0
+      };
+    }
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          [1, 2, 3, 4].forEach(id => {
+            if (!parsed[id]) parsed[id] = createEmptyLevelState();
+          });
+          return parsed;
+        }
+      } catch (err) {
+        console.warn("Storage load error:", err);
+      }
+      return {
+        1: createEmptyLevelState(),
+        2: createEmptyLevelState(),
+        3: createEmptyLevelState(),
+        4: createEmptyLevelState(),
+        theme: "light"
+      };
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (err) {
+        console.warn("Storage save error:", err);
+      }
+    }
+
+    /* =========================================================================
+       थीम (लाइट / डार्क मोड)
+       ========================================================================= */
+    function applyTheme() {
+      const isDark = appData.theme === "dark";
+      document.body.classList.toggle("dark", isDark);
+      const btn = document.getElementById("themeBtn");
+      btn.textContent = isDark ? "☀️ लाइट मोड" : "🌙 डार्क मोड";
+    }
+
+    function toggleTheme() {
+      appData.theme = appData.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveStorage();
+    }
+
+    /* =========================================================================
+       नेविगेशन एवं होम डैशबोर्ड
+       ========================================================================= */
+    function showView(viewId) {
+      ["homeView", "testView", "resultView"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      document.getElementById("homeNavBtn").classList.toggle("hidden", viewId === "homeView");
+      if (viewId !== "testView") stopTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      stopTimer();
+      renderHome();
+      showView("homeView");
+    }
+
+    function getLevelStats(levelId) {
+      const state = appData[levelId];
+      const total = QUESTION_BANK[levelId].length;
+      let attempted = 0, correct = 0, wrong = 0;
+      Object.values(state.answers).forEach(a => {
+        attempted++;
+        if (a.isCorrect) correct++;
+        else wrong++;
+      });
+      const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
+      return { total, attempted, correct, wrong, skipped: total - attempted, accuracy };
+    }
+
+    function renderHome() {
+      let totalAtt = 0, totalCor = 0;
+      const grid = document.getElementById("levelsGrid");
+      grid.innerHTML = "";
+
+      LEVELS_META.forEach(meta => {
+        const st = getLevelStats(meta.id);
+        totalAtt += st.attempted;
+        totalCor += st.correct;
+        const pct = Math.round((st.attempted / st.total) * 100);
+
+        const card = document.createElement("div");
+        card.className = "card level-card";
+        card.innerHTML = `
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <span class="badge" style="background:${meta.bg};color:${meta.color};">${meta.tag}</span>
+              <span style="font-size:0.82rem;font-weight:700;color:var(--text-muted);">सही: ${st.correct} / ${st.total}</span>
+            </div>
+            <h2 style="margin:0 0 6px;font-size:1.15rem;font-weight:800;">${meta.name}</h2>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">${meta.desc}</p>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;margin-bottom:6px;">
+              <span>प्रगति: ${st.attempted} / ${st.total} प्रश्न</span>
+              <span style="color:${meta.color};">${pct}%</span>
+            </div>
+            <div class="progress-track" style="margin-bottom:14px;">
+              <div class="progress-fill" style="width:${pct}%;background:${meta.color};"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" style="flex:1;background:${meta.color};" onclick="startLevel(${meta.id})">
+                ${st.attempted > 0 ? "▶ टेस्ट जारी रखें" : "🚀 टेस्ट शुरू करें"}
+              </button>
+              ${st.attempted > 0 ? `<button class="btn btn-outline" onclick="openResultForLevel(${meta.id})" title="परिणाम देखें">📊</button>` : ""}
+              ${st.attempted > 0 ? `<button class="btn btn-outline" onclick="askResetLevel(${meta.id})" title="रीसेट करें">🔄</button>` : ""}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById("overallAttempted").textContent = `${totalAtt} / 400`;
+      document.getElementById("overallCorrect").textContent = totalCor;
+      document.getElementById("overallAccuracy").textContent = totalAtt ? `${Math.round((totalCor / totalAtt) * 100)}%` : "0%";
+    }
+
+    /* =========================================================================
+       टेस्ट इंजन (प्रश्न प्रदर्शन, चयन, सबमिट एवं व्याख्या)
+       ========================================================================= */
+    function startLevel(levelId) {
+      currentLevel = levelId;
+      const state = appData[currentLevel];
+      currentIndex = Math.min(state.lastIndex || 0, QUESTION_BANK[currentLevel].length - 1);
+      selectedTempOption = null;
+
+      const meta = LEVELS_META.find(m => m.id === levelId);
+      const badge = document.getElementById("activeLevelBadge");
+      badge.textContent = meta.name;
+      badge.style.background = meta.bg;
+      badge.style.color = meta.color;
+
+      showView("testView");
+      renderQuestion();
+      renderPalette();
+      updateLiveHeader();
+      startTimer();
+    }
+
+    function resumeCurrentLevel() {
+      startLevel(currentLevel);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      document.getElementById("liveTimer").textContent = formatTime(appData[currentLevel].elapsedSec);
+      timerInterval = setInterval(() => {
+        appData[currentLevel].elapsedSec++;
+        document.getElementById("liveTimer").textContent = formatTime(appData[currentLevel].elapsedSec);
+        if (appData[currentLevel].elapsedSec % 5 === 0) saveStorage();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      saveStorage();
+    }
+
+    function updateLiveHeader() {
+      const st = getLevelStats(currentLevel);
+      document.getElementById("qCounterText").textContent = `प्रश्न ${currentIndex + 1} / ${st.total}`;
+      document.getElementById("liveCorrect").textContent = st.correct;
+      document.getElementById("liveWrong").textContent = st.wrong;
+      const pct = Math.round((st.attempted / st.total) * 100);
+      document.getElementById("testProgressFill").style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      const qList = QUESTION_BANK[currentLevel];
+      const [qText, options, correctIdx, explanation] = qList[currentIndex];
+      const state = appData[currentLevel];
+      state.lastIndex = currentIndex;
+      const savedAns = state.answers[currentIndex];
+      selectedTempOption = null;
+
+      document.getElementById("qNumberBadge").textContent = `प्रश्न #${currentIndex + 1}`;
+      document.getElementById("questionText").textContent = qText;
+
+      // बुकमार्क बटन
+      const isBookmarked = !!state.bookmarks[currentIndex];
+      const bmBtn = document.getElementById("bookmarkBtn");
+      bmBtn.textContent = isBookmarked ? "★ चिह्नित" : "☆ चिह्नित करें";
+      bmBtn.style.borderColor = isBookmarked ? "var(--warn)" : "";
+      bmBtn.style.color = isBookmarked ? "var(--warn)" : "";
+
+      // चार विकल्प रेंडर करें
+      const optBox = document.getElementById("optionsContainer");
+      optBox.innerHTML = "";
+
+      options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-item";
+
+        if (savedAns) {
+          btn.classList.add("locked");
+          if (idx === correctIdx) btn.classList.add("correct");
+          else if (idx === savedAns.chosen && !savedAns.isCorrect) btn.classList.add("wrong");
+        } else {
+          btn.onclick = () => selectOption(idx);
+        }
+
+        btn.innerHTML = `
+          <span class="opt-letter">${OPT_LABELS[idx]}</span>
+          <span style="flex:1;">${optText}</span>
+          ${savedAns && idx === correctIdx ? '<span style="font-weight:800;color:var(--correct);">✔</span>' : ''}
+          ${savedAns && idx === savedAns.chosen && !savedAns.isCorrect ? '<span style="font-weight:800;color:var(--wrong);">✘</span>' : ''}
+        `;
+        optBox.appendChild(btn);
+      });
+
+      // सबमिट बटन एवं व्याख्या बॉक्स
+      const submitBtn = document.getElementById("submitBtn");
+      const solBox = document.getElementById("solutionContainer");
+
+      if (savedAns) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "✔ सबमिट हो चुका";
+        solBox.classList.remove("hidden", "is-correct", "is-wrong");
+        solBox.classList.add(savedAns.isCorrect ? "is-correct" : "is-wrong");
+
+        document.getElementById("resultVerdict").innerHTML = savedAns.isCorrect
+          ? '<span style="color:var(--correct);">🎉 बिल्कुल सही उत्तर!</span>'
+          : '<span style="color:var(--wrong);">❌ आपका उत्तर गलत है।</span>';
+
+        document.getElementById("correctAnswerLine").innerHTML =
+          `सही विकल्प: <span style="color:var(--correct);">(${OPT_LABELS[correctIdx]}) ${options[correctIdx]}</span>`;
+
+        document.getElementById("explanationText").innerHTML =
+          `<strong>हल / व्याख्या:</strong> ${explanation}`;
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "✔ उत्तर सबमिट करें";
+        solBox.classList.add("hidden");
+      }
+
+      // पिछला व अगला बटन
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.textContent = currentIndex === qList.length - 1 ? "परिणाम देखें 📊" : "अगला प्रश्न ➡";
+
+      updateLiveHeader();
+      highlightPaletteCurrent();
+      saveStorage();
+    }
+
+    function selectOption(idx) {
+      if (appData[currentLevel].answers[currentIndex]) return;
+      selectedTempOption = idx;
+      const items = document.querySelectorAll("#optionsContainer .option-item");
+      items.forEach((el, i) => el.classList.toggle("selected", i === idx));
+      document.getElementById("submitBtn").disabled = false;
+    }
+
+    function submitCurrentAnswer() {
+      if (selectedTempOption === null) return;
+      const state = appData[currentLevel];
+      if (state.answers[currentIndex]) return;
+
+      const correctIdx = QUESTION_BANK[currentLevel][currentIndex][2];
+      const isCorrect = selectedTempOption === correctIdx;
+
+      state.answers[currentIndex] = {
+        chosen: selectedTempOption,
+        isCorrect
+      };
+
+      saveStorage();
+      renderQuestion();
+      renderPalette();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      const total = QUESTION_BANK[currentLevel].length;
+      if (currentIndex < total - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResultScreen();
+      }
+    }
+
+    function toggleBookmark() {
+      const state = appData[currentLevel];
+      if (state.bookmarks[currentIndex]) delete state.bookmarks[currentIndex];
+      else state.bookmarks[currentIndex] = true;
+      saveStorage();
+      renderQuestion();
+      renderPalette();
+    }
+
+    function jumpNextUnanswered() {
+      const total = QUESTION_BANK[currentLevel].length;
+      const answers = appData[currentLevel].answers;
+      for (let offset = 1; offset <= total; offset++) {
+        const idx = (currentIndex + offset) % total;
+        if (!answers[idx]) {
+          currentIndex = idx;
+          renderQuestion();
+          return;
+        }
+      }
+      openInfoModal("सभी प्रश्न हल!", "इस लेवल के सभी 100 प्रश्न हल किए जा चुके हैं। आप अब परिणाम देख सकते हैं।");
+    }
+
+    /* =========================================================================
+       प्रश्न पैलेट (1 से 100)
+       ========================================================================= */
+    function renderPalette() {
+      const grid = document.getElementById("paletteGrid");
+      const total = QUESTION_BANK[currentLevel].length;
+      const state = appData[currentLevel];
+      grid.innerHTML = "";
+
+      for (let i = 0; i < total; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pal-btn";
+        btn.textContent = i + 1;
+        btn.dataset.idx = i;
+
+        const ans = state.answers[i];
+        if (ans) btn.classList.add(ans.isCorrect ? "ans-correct" : "ans-wrong");
+        if (state.bookmarks[i]) btn.classList.add("bookmarked");
+        if (i === currentIndex) btn.classList.add("current");
+
+        btn.onclick = () => {
+          currentIndex = i;
+          renderQuestion();
+        };
+        grid.appendChild(btn);
+      }
+    }
+
+    function highlightPaletteCurrent() {
+      document.querySelectorAll("#paletteGrid .pal-btn").forEach(btn => {
+        btn.classList.toggle("current", Number(btn.dataset.idx) === currentIndex);
+      });
+    }
+
+    /* =========================================================================
+       परिणाम एवं समीक्षा स्क्रीन
+       ========================================================================= */
+    function finishTestPrompt() {
+      const st = getLevelStats(currentLevel);
+      if (st.skipped > 0) {
+        openConfirmModal(
+          "परिणाम देखना चाहते हैं?",
+          `आपने अभी तक ${st.attempted} / ${st.total} प्रश्न हल किए हैं (${st.skipped} अनुत्तरित)। क्या आप वर्तमान परिणाम और सभी व्याख्याएँ देखना चाहते हैं?`,
+          () => showResultScreen()
+        );
+      } else {
+        showResultScreen();
+      }
+    }
+
+    function openResultForLevel(levelId) {
+      currentLevel = levelId;
+      showResultScreen();
+    }
+
+    function showResultScreen() {
+      stopTimer();
+      const st = getLevelStats(currentLevel);
+      const meta = LEVELS_META.find(m => m.id === currentLevel);
+      const pct = Math.round((st.correct / st.total) * 100);
+
+      document.getElementById("resultTitle").textContent = `${meta.name} — परिणाम`;
+      let msg = "अभ्यास जारी रखें! हर प्रश्न की व्याख्या ध्यान से पढ़ें।";
+      let emoji = "📘";
+      if (pct >= 85) { msg = "उत्कृष्ट प्रदर्शन! इस लेवल पर आपकी पकड़ शानदार है।"; emoji = "🏆"; }
+      else if (pct >= 65) { msg = "बहुत बढ़िया! थोड़े और अभ्यास से आप 100% अंक पा सकते हैं।"; emoji = "🌟"; }
+      else if (pct >= 40) { msg = "अच्छा प्रयास! गलत हुए प्रश्नों के हल अवश्य दोहराएँ।"; emoji = "💪"; }
+
+      document.getElementById("resultEmoji").textContent = emoji;
+      document.getElementById("resultSub").textContent = msg;
+      document.getElementById("resCorrect").textContent = st.correct;
+      document.getElementById("resWrong").textContent = st.wrong;
+      document.getElementById("resSkipped").textContent = st.skipped;
+      document.getElementById("resPercent").textContent = `${pct}% (${formatTime(appData[currentLevel].elapsedSec)})`;
+
+      showView("resultView");
+      renderReview("all");
+    }
+
+    function renderReview(filter) {
+      document.querySelectorAll(".review-filter-btn").forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.style.background = active ? "var(--primary)" : "";
+        btn.style.color = active ? "#fff" : "";
+        btn.style.borderColor = active ? "var(--primary)" : "";
+      });
+
+      const list = document.getElementById("reviewList");
+      const qList = QUESTION_BANK[currentLevel];
+      const answers = appData[currentLevel].answers;
+      list.innerHTML = "";
+
+      let shownCount = 0;
+
+      qList.forEach((item, idx) => {
+        const [qText, options, correctIdx, explanation] = item;
+        const ans = answers[idx];
+        const status = !ans ? "skipped" : (ans.isCorrect ? "correct" : "wrong");
+
+        if (filter !== "all" && filter !== status) return;
+        shownCount++;
+
+        const badgeColor = status === "correct" ? "var(--correct)" : (status === "wrong" ? "var(--wrong)" : "var(--warn)");
+        const badgeText = status === "correct" ? "✔ सही" : (status === "wrong" ? "✘ गलत" : "⬜ अनुत्तरित");
+
+        const div = document.createElement("div");
+        div.className = "review-item";
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+            <strong>प्रश्न ${idx + 1}</strong>
+            <span style="font-size:0.82rem;font-weight:800;color:${badgeColor};">${badgeText}</span>
+          </div>
+          <div style="font-weight:700;margin-bottom:8px;">${qText}</div>
+          <div style="font-size:0.9rem;margin-bottom:4px;">
+            ${ans ? `आपका उत्तर: <strong style="color:${ans.isCorrect ? 'var(--correct)' : 'var(--wrong)'};">(${OPT_LABELS[ans.chosen]}) ${options[ans.chosen]}</strong>` : 'आपका उत्तर: <em style="color:var(--text-muted);">नहीं दिया गया</em>'}
+          </div>
+          <div style="font-size:0.9rem;margin-bottom:8px;">
+            सही उत्तर: <strong style="color:var(--correct);">(${OPT_LABELS[correctIdx]}) ${options[correctIdx]}</strong>
+          </div>
+          <div style="font-size:0.88rem;color:var(--text-muted);padding-top:8px;border-top:1px dashed var(--border);">
+            <strong style="color:var(--text);">व्याख्या:</strong> ${explanation}
+          </div>
+        `;
+        list.appendChild(div);
+      });
+
+      if (shownCount === 0) {
+        list.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:20px;">इस श्रेणी में कोई प्रश्न नहीं है।</p>`;
+      }
+    }
+
+    /* =========================================================================
+       रीसेट एवं कस्टम मॉडल प्रबंधन (alert/confirm रहित)
+       ========================================================================= */
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      const confirmBtn = document.getElementById("modalConfirmBtn");
+      confirmBtn.classList.remove("hidden");
+      modalCallback = onConfirm;
+      document.getElementById("customModal").classList.remove("hidden");
+    }
+
+    function openInfoModal(title, message) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      document.getElementById("modalConfirmBtn").classList.add("hidden");
+      modalCallback = null;
+      document.getElementById("customModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("customModal").classList.add("hidden");
+      modalCallback = null;
+    }
+
+    document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+      const cb = modalCallback;
+      closeModal();
+      if (typeof cb === "function") cb();
+    });
+
+    function askResetLevel(levelId) {
+      openConfirmModal(
+        `लेवल ${levelId} रीसेट करें?`,
+        "इस लेवल के सभी सहेजे गए उत्तर और समय शून्य हो जाएँगे। क्या आप जारी रखना चाहते हैं?",
+        () => {
+          appData[levelId] = createEmptyLevelState();
+          saveStorage();
+          renderHome();
+        }
+      );
+    }
+
+    function askRestartCurrentLevel() {
+      openConfirmModal(
+        `लेवल ${currentLevel} पुनः शुरू करें?`,
+        "इस लेवल की पिछली प्रगति मिटाकर प्रश्न 1 से नया टेस्ट शुरू किया जाएगा।",
+        () => {
+          appData[currentLevel] = createEmptyLevelState();
+          saveStorage();
+          startLevel(currentLevel);
+        }
+      );
+    }
+
+    function askResetAll() {
+      openConfirmModal(
+        "सभी 4 लेवल रीसेट करें?",
+        "चारों लेवल (400 प्रश्न) की सभी सहेजी गई प्रगति मिट जाएगी। क्या आप निश्चित हैं?",
+        () => {
+          [1, 2, 3, 4].forEach(id => appData[id] = createEmptyLevelState());
+          saveStorage();
+          renderHome();
+        }
+      );
+    }
+
+    /* =========================================================================
+       कीबोर्ड शॉर्टकट्स (डेस्कटॉप उपयोगकर्ताओं के लिए)
+       ========================================================================= */
+    document.addEventListener("keydown", (e) => {
+      const testVisible = !document.getElementById("testView").classList.contains("hidden");
+      const modalVisible = !document.getElementById("customModal").classList.contains("hidden");
+      if (!testVisible || modalVisible) return;
+
+      const key = e.key.toLowerCase();
+      if (["1", "2", "3", "4"].includes(key)) selectOption(Number(key) - 1);
+      else if (["a", "b", "c", "d"].includes(key)) selectOption(["a", "b", "c", "d"].indexOf(key));
+      else if (e.key === "Enter") {
+        if (!appData[currentLevel].answers[currentIndex] && selectedTempOption !== null) {
+          submitCurrentAnswer();
+        } else if (appData[currentLevel].answers[currentIndex]) {
+          nextQuestion();
+        }
+      } else if (e.key === "ArrowRight") nextQuestion();
+      else if (e.key === "ArrowLeft") prevQuestion();
+    });
+
+    /* =========================================================================
+       प्रारंभीकरण
+       ========================================================================= */
+    window.onload = function () {
+      applyTheme();
+      renderHome();
+    };
+  </script>
+</body>
+</html>
