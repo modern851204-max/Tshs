@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>अध्याय 3: जनन स्वास्थ्य — ऑफलाइन टेस्ट (400 प्रश्न)</title>
+  <!-- ऑनलाइन होने पर Tailwind व Noto Sans Devanagari लोड होगा; ऑफलाइन में नीचे दिया गया कस्टम CSS पूरा डिज़ाइन संभालेगा -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       ऑफलाइन-फर्स्ट CSS डिज़ाइन सिस्टम (लाइट एवं डार्क थीम सहित)
+       ============================================================ */
+    :root {
+      --bg: #f3f4fa;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #e0e7ff;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --correct: #16a34a;
+      --correct-bg: #f0fdf4;
+      --wrong: #dc2626;
+      --wrong-bg: #fef2f2;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0b1020;
+      --surface: #131b31;
+      --surface-soft: #1a2542;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #2a3759;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(129, 140, 248, 0.16);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --correct: #4ade80;
+      --correct-bg: rgba(22, 163, 74, 0.18);
+      --wrong: #f87171;
+      --wrong-bg: rgba(220, 38, 38, 0.18);
+      --warn: #fbbf24;
+      --warn-bg: rgba(217, 119, 6, 0.18);
+      --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover:not(:disabled) {
+      filter: brightness(0.92);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hidden { display: none !important; }
+
+    /* शीर्ष पट्टी */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+    }
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    /* सांख्यिकी ग्रिड */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* लेवल कार्ड्स ग्रिड */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 768px) {
+      .levels-grid { grid-template-columns: 1fr; }
+    }
+    .level-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .level-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* प्रगति पट्टी */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f46e5, #818cf8);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* टेस्ट लेआउट */
+    .test-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .test-layout { grid-template-columns: 1fr; }
+    }
+
+    .question-box {
+      padding: 22px;
+    }
+    @media (max-width: 600px) {
+      .question-box { padding: 16px; }
+    }
+
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 14px 0 18px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* विकल्प कार्ड्स */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 500;
+      min-height: 54px;
+    }
+    .option-item:hover:not(.locked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .option-item.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+    }
+    .option-item.correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+    }
+    .option-item.wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-bg);
+    }
+    .option-item.locked {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .option-item.selected .opt-letter {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .option-item.correct .opt-letter {
+      background: var(--correct);
+      color: #fff;
+      border-color: var(--correct);
+    }
+    .option-item.wrong .opt-letter {
+      background: var(--wrong);
+      color: #fff;
+      border-color: var(--wrong);
+    }
+
+    /* व्याख्या / हल बॉक्स */
+    .solution-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border-left: 5px solid var(--primary);
+      background: var(--surface-soft);
+      animation: fadeIn 0.25s ease;
+    }
+    .solution-box.is-correct {
+      border-left-color: var(--correct);
+      background: var(--correct-bg);
+    }
+    .solution-box.is-wrong {
+      border-left-color: var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* प्रश्न पैलेट (1 से 100) */
+    .palette-card {
+      padding: 16px;
+      position: sticky;
+      top: 14px;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+    @media (max-width: 960px) {
+      .palette-grid {
+        grid-template-columns: repeat(10, 1fr);
+        max-height: 220px;
+      }
+    }
+    @media (max-width: 520px) {
+      .palette-grid { grid-template-columns: repeat(7, 1fr); }
+    }
+    .pal-btn {
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .pal-btn:hover { border-color: var(--accent); }
+    .pal-btn.current {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .pal-btn.ans-correct {
+      background: var(--correct);
+      color: #fff;
+      border-color: var(--correct);
+    }
+    .pal-btn.ans-wrong {
+      background: var(--wrong);
+      color: #fff;
+      border-color: var(--wrong);
+    }
+    .pal-btn.bookmarked::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+
+    /* मॉडल (Alert/Confirm का सुरक्षित विकल्प) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+      backdrop-filter: blur(3px);
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* समीक्षा सूची */
+    .review-item {
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      margin-bottom: 12px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- ==================== शीर्ष हेडर ==================== -->
+    <header class="card top-header">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:44px;height:44px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">
+          🩺
+        </div>
+        <div>
+          <h1 class="brand-title">अध्याय 3: जनन स्वास्थ्य — ऑफलाइन टेस्ट</h1>
+          <p class="brand-sub">कक्षा 12 जीव विज्ञान (NCERT अध्याय 3) • 4 लेवल • कुल 400 प्रश्न विस्तृत हल सहित</p>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button id="homeNavBtn" class="btn btn-outline hidden" onclick="goHome()">🏠 मुख्य पृष्ठ</button>
+        <button id="themeBtn" class="btn btn-outline" onclick="toggleTheme()" title="थीम बदलें">🌙 डार्क मोड</button>
+      </div>
+    </header>
+
+    <!-- ==================== 1. होम / लेवल चयन स्क्रीन ==================== -->
+    <section id="homeView">
+      <!-- समग्र प्रगति कार्ड्स -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">कुल उपलब्ध प्रश्न</div>
+          <div class="stat-val" style="color:var(--accent);">400</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">हल किए गए प्रश्न</div>
+          <div class="stat-val" id="overallAttempted">0 / 400</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">कुल सही उत्तर</div>
+          <div class="stat-val" id="overallCorrect" style="color:var(--correct);">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">समग्र सटीकता</div>
+          <div class="stat-val" id="overallAccuracy" style="color:var(--primary);">0%</div>
+        </div>
+      </div>
+
+      <!-- निर्देश पट्टी -->
+      <div class="card" style="padding:14px 18px;margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="font-size:0.9rem;color:var(--text-muted);">
+          <strong style="color:var(--text);">टेस्ट के नियम:</strong> किसी भी लेवल को चुनें ➔ 4 विकल्पों में से एक चुनें ➔ <strong>"उत्तर सबमिट करें"</strong> दबाएँ ➔ तुरंत सही उत्तर एवं व्याख्या देखें। आपकी प्रगति इस डिवाइस में ऑफलाइन सुरक्षित रहती है।
+        </div>
+        <button class="btn btn-outline" style="padding:7px 12px;font-size:0.82rem;" onclick="askResetAll()">🔄 सभी लेवल रीसेट करें</button>
+      </div>
+
+      <!-- चारों लेवल के कार्ड्स -->
+      <div id="levelsGrid" class="levels-grid"></div>
+    </section>
+
+    <!-- ==================== 2. लाइव टेस्ट स्क्रीन ==================== -->
+    <section id="testView" class="hidden">
+      <!-- टेस्ट स्टेटस बार -->
+      <div class="card" style="padding:14px 18px;margin-bottom:16px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="activeLevelBadge" class="badge" style="background:var(--primary-soft);color:var(--primary);">लेवल 1</span>
+            <span id="qCounterText" style="font-weight:700;font-size:0.95rem;">प्रश्न 1 / 100</span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:0.9rem;font-weight:700;">
+            <span style="color:var(--correct);">✔ सही: <span id="liveCorrect">0</span></span>
+            <span style="color:var(--wrong);">✘ गलत: <span id="liveWrong">0</span></span>
+            <span style="color:var(--accent);">⏱ <span id="liveTimer">00:00</span></span>
+            <button class="btn btn-accent" style="padding:7px 14px;font-size:0.85rem;" onclick="finishTestPrompt()">📊 परिणाम देखें</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="testProgressFill" class="progress-fill" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="test-layout">
+        <!-- बायाँ भाग: प्रश्न, विकल्प एवं हल -->
+        <div class="card question-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span id="qNumberBadge" class="badge" style="background:var(--accent-soft);color:var(--accent);">प्रश्न #1</span>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button id="bookmarkBtn" class="btn btn-outline" style="padding:6px 12px;font-size:0.82rem;" onclick="toggleBookmark()">☆ चिह्नित करें</button>
+            </div>
+          </div>
+
+          <div id="questionText" class="q-text">प्रश्न लोड हो रहा है...</div>
+
+          <!-- चार विकल्प -->
+          <div id="optionsContainer" class="options-list"></div>
+
+          <!-- सबमिट करने के बाद दिखने वाला उत्तर और व्याख्या बॉक्स -->
+          <div id="solutionContainer" class="solution-box hidden">
+            <div id="resultVerdict" style="font-weight:800;font-size:1rem;margin-bottom:6px;"></div>
+            <div id="correctAnswerLine" style="font-weight:700;font-size:0.94rem;margin-bottom:6px;"></div>
+            <div id="explanationText" style="font-size:0.94rem;color:var(--text);"></div>
+          </div>
+
+          <!-- नियंत्रण बटन -->
+          <div class="action-bar">
+            <button id="prevBtn" class="btn btn-outline" onclick="prevQuestion()">⬅ पिछला</button>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button id="submitBtn" class="btn btn-primary" onclick="submitCurrentAnswer()" disabled>✔ उत्तर सबमिट करें</button>
+              <button id="nextBtn" class="btn btn-accent" onclick="nextQuestion()">अगला प्रश्न ➡</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- दायाँ भाग: 1 से 100 प्रश्न पैलेट -->
+        <aside class="card palette-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <strong style="font-size:0.95rem;">प्रश्न पैलेट (1–100)</strong>
+            <button class="btn btn-outline" style="padding:4px 10px;font-size:0.78rem;" onclick="jumpNextUnanswered()">अगला अनुत्तरित</button>
+          </div>
+
+          <div id="paletteGrid" class="palette-grid"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:0.76rem;color:var(--text-muted);">
+            <span>🟢 सही</span>
+            <span>🔴 गलत</span>
+            <span>⬜ अनुत्तरित</span>
+            <span>🟠 चिह्नित</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. परिणाम एवं समीक्षा स्क्रीन ==================== -->
+    <section id="resultView" class="hidden">
+      <div class="card" style="padding:24px;margin-bottom:18px;text-align:center;">
+        <div id="resultEmoji" style="font-size:3rem;margin-bottom:6px;">🏆</div>
+        <h2 id="resultTitle" style="margin:0 0 6px;font-size:1.45rem;font-weight:800;">परीक्षा परिणाम</h2>
+        <p id="resultSub" style="margin:0 0 18px;color:var(--text-muted);font-size:0.95rem;"></p>
+
+        <div class="stats-grid" style="margin-bottom:18px;">
+          <div class="stat-box">
+            <div class="stat-label">सही उत्तर</div>
+            <div id="resCorrect" class="stat-val" style="color:var(--correct);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">गलत उत्तर</div>
+            <div id="resWrong" class="stat-val" style="color:var(--wrong);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">अनुत्तरित</div>
+            <div id="resSkipped" class="stat-val" style="color:var(--warn);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">प्रतिशत एवं समय</div>
+            <div id="resPercent" class="stat-val" style="color:var(--accent);">0%</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="resumeCurrentLevel()">📝 टेस्ट पर वापस जाएँ</button>
+          <button class="btn btn-outline" onclick="askRestartCurrentLevel()">🔄 यह लेवल पुनः शुरू करें</button>
+          <button class="btn btn-accent" onclick="goHome()">📚 अन्य लेवल चुनें</button>
+        </div>
+      </div>
+
+      <!-- विस्तृत समीक्षा -->
+      <div class="card" style="padding:20px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+          <h3 style="margin:0;font-size:1.1rem;font-weight:800;">सभी प्रश्नों के उत्तर एवं व्याख्या</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-outline review-filter-btn" data-filter="all" onclick="renderReview('all')">सभी (100)</button>
+            <button class="btn btn-outline review-filter-btn" data-filter="correct" onclick="renderReview('correct')">✔ सही</button>
+            <button class="btn btn-outline review-filter-btn" data-filter="wrong" onclick="renderReview('wrong')">✘ गलत</button>
+            <button class="btn btn-outline review-filter-btn" data-filter="skipped" onclick="renderReview('skipped')">⬜ अनुत्तरित</button>
+          </div>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== कस्टम कन्फर्मेशन मॉडल ==================== -->
+  <div id="customModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="modalTitle" style="margin:0 0 8px;font-size:1.12rem;font-weight:800;">पुष्टि करें</h3>
+      <p id="modalMessage" style="margin:0 0 18px;font-size:0.95rem;color:var(--text-muted);"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn btn-outline" onclick="closeModal()">रद्द करें</button>
+        <button id="modalConfirmBtn" class="btn btn-primary">हाँ, आगे बढ़ें</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       अध्याय 3: जनन स्वास्थ्य — 400 NCERT प्रश्न डेटाबैंक (4 लेवल × 100 प्रश्न)
+       प्रारूप: [प्रश्न, [विकल्प A, विकल्प B, विकल्प C, विकल्प D], सही_इंडेक्स (0-3), विस्तृत_हल]
+       ========================================================================= */
+
+    const LEVELS_META = [
+      {
+        id: 1,
+        name: "लेवल 1: आधारभूत स्तर",
+        tag: "Basic • 100 प्रश्न",
+        color: "#4f46e5",
+        bg: "rgba(79,70,229,0.12)",
+        desc: "जनन स्वास्थ्य (WHO), RCH कार्यक्रम, उल्बवेधन, जनसंख्या आंकड़े, प्राकृतिक, रोधक एवं IUD गर्भनिरोधक विधियाँ।"
+      },
+      {
+        id: 2,
+        name: "लेवल 2: मध्यम स्तर",
+        tag: "Intermediate • 100 प्रश्न",
+        color: "#0284c7",
+        bg: "rgba(2,132,199,0.12)",
+        desc: "गर्भनिरोधक गोलियाँ (सहेली सहित), टीके व अंतर्रोप, आपातकालिक उपाय, बंध्यकरण (नसबंदी) एवं MTP (1971 व 2017 अधिनियम)।"
+      },
+      {
+        id: 3,
+        name: "लेवल 3: उन्नत स्तर",
+        tag: "Advanced • 100 प्रश्न",
+        color: "#9333ea",
+        bg: "rgba(147,51,234,0.12)",
+        desc: "यौन संचारित संक्रमण (STI/VD/RTI), उपचार योग्य व लाइलाज रोग, जटिलताएँ (PID), बंध्यता एवं ART तकनीकें (IVF, ZIFT, IUT, GIFT, ICSI, AI/IUI)।"
+      },
+      {
+        id: 4,
+        name: "लेवल 4: बोर्ड एवं NEET मास्टर",
+        tag: "Master • 100 प्रश्न",
+        color: "#d97706",
+        bg: "rgba(217,119,6,0.14)",
+        desc: "सभी संक्षिप्त रूप, आंकड़े, क्लिनिकल केस-आधारित NEET प्रश्न, कथन-कारण, चित्र (3.1–3.4) एवं NCERT अभ्यास प्रश्न।"
+      }
+    ];
+
+    const QUESTION_BANK = {
+      /* ======================== लेवल 1 (100 प्रश्न) ======================== */
+      1: [
+        // 1-25: जनन स्वास्थ्य, समस्याएँ एवं कार्यनीतियाँ (3.1)
+        ["विश्व स्वास्थ्य संगठन (WHO) के अनुसार जनन स्वास्थ्य का अर्थ क्या है?",["केवल शारीरिक स्वास्थ्य","शारीरिक, भावनात्मक, व्यवहारात्मक तथा सामाजिक रूप से संपूर्ण स्वास्थ्य","केवल रोगों की अनुपस्थिति","केवल जनसंख्या नियंत्रण"],1,"WHO के अनुसार जनन स्वास्थ्य का अर्थ जनन के सभी पहलुओं सहित शारीरिक, भावनात्मक, व्यवहारात्मक तथा सामाजिक संपूर्ण स्वास्थ्य है।"],
+        ["विश्व में कौन-सा देश पहला था जिसने राष्ट्रीय स्तर पर संपूर्ण जनन स्वास्थ्य को लक्ष्य बनाकर कार्यक्रम शुरू किए?",["अमेरिका","चीन","भारत","जापान"],2,"विश्व में भारत पहला देश था जिसने राष्ट्रीय स्तर पर जनन स्वास्थ्य हेतु कार्ययोजना और कार्यक्रम प्रारंभ किए।"],
+        ["भारत में 'परिवार नियोजन' कार्यक्रम की शुरुआत किस वर्ष की गई थी?",["1947","1951","1971","2001"],1,"भारत में परिवार नियोजन (अब परिवार कल्याण) कार्यक्रमों की शुरुआत 1951 में हुई थी।"],
+        ["परिवार नियोजन कार्यक्रम को अब किस अन्य नाम से भी जाना जाता है?",["परिवार कल्याण","बाल विकास","जनन सुधार","आयुष कार्यक्रम"],0,"एनसीईआरटी के अनुसार 1951 में शुरू हुए 'परिवार नियोजन' कार्यक्रम को अब 'परिवार कल्याण' के नाम से जाना जाता है।"],
+        ["जनन संबंधित उन्नत व व्यापक कार्यक्रम वर्तमान में किस नाम से प्रसिद्ध है?",["जनन एवं बाल स्वास्थ्य सेवा कार्यक्रम (RCH)","राष्ट्रीय पोषण मिशन","पल्स पोलियो कार्यक्रम","स्वच्छ भारत अभियान"],0,"वर्तमान में उन्नत व व्यापक कार्यक्रम 'जनन एवं बाल स्वास्थ्य सेवा कार्यक्रम' (RCH) के नाम से प्रसिद्ध है।"],
+        ["RCH कार्यक्रम का मुख्य उद्देश्य क्या है?",["जनन संबंधी जागरूकता फैलाना तथा जननात्मक रूप से स्वस्थ समाज तैयार करना","केवल अस्पताल बनाना","केवल दवा बेचना","केवल जनगणना करना"],0,"RCH के अंतर्गत लोगों में जागरूकता पैदा करके व सुविधाएँ देकर जननात्मक रूप से स्वस्थ समाज तैयार किया जाता है।"],
+        ["जनता के बीच जनन संबंधी जागरूकता फैलाने के लिए सरकारी व गैर-सरकारी संगठन किसका उपयोग करते हैं?",["श्रव्य-दृश्य (ऑडियो-विजुअल) तथा मुद्रित सामग्री","केवल कानून","केवल परीक्षाएँ","केवल खेलकूद"],0,"श्रव्य-दृश्य तथा मुद्रित सामग्री की सहायता से जनन संबंधी पहलुओं के प्रति जागरूकता पैदा की जाती है।"],
+        ["विद्यालयों में यौन शिक्षा की पढ़ाई को क्यों बढ़ावा दिया जाना चाहिए?",["ताकि युवाओं को सही जानकारी मिले और वे यौन संबंधी भ्रांतियों व गलत धारणाओं से मुक्त हों","केवल अंक बढ़ाने के लिए","केवल खेल हेतु","किसी विशेष कारण के बिना"],0,"विद्यालयों में सही यौन शिक्षा से युवा भ्रांतियों व गलत धारणाओं से बचकर स्वस्थ जनन जीवन बिता सकते हैं।"],
+        ["किशोर आयुवर्ग को किन विषयों की जानकारी जनन संबंधी स्वस्थ जीवन बिताने में सहायक होती है?",["जनन अंगों व किशोरावस्था के परिवर्तन","सुरक्षित और स्वच्छ यौन क्रियाएँ","यौन संचारित रोग एवं एड्स","उपरोक्त सभी"],3,"इन सभी पहलुओं की सही जानकारी किशोरों को जनन संबंधी स्वस्थ जीवन बिताने में सहायता करती है।"],
+        ["विवाह योग्य आयु के लोगों और जननक्षम जोड़ों को किस विषय में शिक्षित करना आवश्यक है?",["उपलब्ध गर्भनिरोधक विकल्प","गर्भवती माताओं व प्रसवोत्तर देखभाल","स्तनपान का महत्व व लड़का-लड़की को समान अवसर","उपरोक्त सभी"],3,"इन सभी विषयों की शिक्षा से जागरूक एवं स्वस्थ परिवारों का निर्माण होता है।"],
+        ["मादा भ्रूण हत्या की कानूनी रोक के लिए किस जाँच द्वारा लिंग परीक्षण पर वैधानिक प्रतिबंध लगाया गया है?",["रक्त जाँच","उल्बवेधन (एमीनोसेंटैसिस)","एक्स-रे","ईसीजी"],1,"बढ़ती मादा भ्रूण हत्या को रोकने हेतु उल्बवेधन (एमीनोसेंटैसिस) द्वारा लिंग परीक्षण पर वैधानिक प्रतिबंध है।"],
+        ["उल्बवेधन (एमीनोसेंटैसिस) तकनीक में किसका विश्लेषण किया जाता है?",["माता के रक्त का","एमनीओटिक द्रव्य में घुले पदार्थों व विकासशील भ्रूण की कोशिकाओं का","पिता के वीर्य का","मूत्र का"],1,"एमीनोसेंटैसिस में भ्रूण के चारों ओर स्थित एमनीओटिक द्रव्य व उसमें मौजूद भ्रूण कोशिकाओं का विश्लेषण किया जाता है।"],
+        ["उल्बवेधन (एमीनोसेंटैसिस) का वास्तविक चिकित्सीय उद्देश्य किन विकारों का पता लगाना है?",["डाउन सिंड्रोम, हीमोफीलिया व सिकल सेल एनीमिया जैसे आनुवंशिक विकार","केवल जुकाम व बुखार","केवल त्वचा रोग","केवल मोटापा"],0,"इस विधि से भ्रूण में डाउन सिंड्रोम, हीमोफीलिया, सिकल सेल एनीमिया आदि आनुवंशिक विकारों का पता लगाया जाता है।"],
+        ["'सहेली' नामक गर्भनिरोधक गोली की खोज भारत के किस संस्थान ने की है?",["AIIMS दिल्ली","केंद्रीय औषध अनुसंधान संस्थान (CDRI), लखनऊ","ICMR मुंबई","IIT कानपुर"],1,"'सहेली' गर्भनिरोधक गोली की खोज लखनऊ के केंद्रीय औषध अनुसंधान संस्थान (CDRI) ने की है।"],
+        ["केंद्रीय औषध अनुसंधान संस्थान (CDRI) भारत के किस शहर में स्थित है?",["नई दिल्ली","मुंबई","लखनऊ","बेंगलुरु"],2,"CDRI (Central Drug Research Institute) लखनऊ में स्थित है।"],
+        ["मातृ एवं शिशु मृत्युदर में गिरावट का मुख्य कारण क्या है?",["चिकित्सा सहायता प्राप्त प्रसव एवं बेहतर प्रसवोत्तर देखभाल","चिकित्सा सुविधाओं की कमी","यौन शिक्षा का अभाव","बड़े परिवार"],0,"बेहतर जागरूकता, चिकित्सा सहायता प्राप्त प्रसव और बेहतर प्रसवोत्तर देखभाल से मातृ व शिशु मृत्युदर घटी है।"],
+        ["निम्नलिखित में से कौन समाज के बेहतर जनन स्वास्थ्य का सूचक है?",["मातृ एवं शिशु मृत्युदर में गिरावट","लघु परिवार वाले जोड़ों की संख्या में वृद्धि","यौन संचारित रोगों की सही जाँच व उपचार सुविधाएँ","उपरोक्त सभी"],3,"ये सभी संकेतक समाज में सुधरते हुए जनन स्वास्थ्य को दर्शाते हैं।"],
+        ["बच्चों को विभिन्न संक्रामक रोगों से बचाने के लिए जनन स्वास्थ्य कार्यक्रमों में किसे शामिल किया गया है?",["व्यापक बाल प्रतिरक्षीकरण (टीकाकरण)","केवल शल्यक्रिया","केवल दवा बंद करना","इनमें से कोई नहीं"],0,"व्यापक बाल प्रतिरक्षीकरण (टीकाकरण) आरसीएच व जनन स्वास्थ्य कार्यक्रमों का महत्वपूर्ण हिस्सा है।"],
+        ["जनन संबंधी जागरूकता प्रसारित करने में मीडिया के अतिरिक्त किनकी प्रमुख भूमिका होती है?",["माता-पिता, निकट संबंधी, शिक्षक एवं मित्र","केवल राजनेता","केवल व्यापारी","केवल खिलाड़ी"],0,"माता-पिता, निकट संबंधी, शिक्षक एवं मित्र सही जानकारी पहुँचाने में प्रमुख भूमिका निभाते हैं।"],
+        ["सामाजिक उत्पीड़नों जैसे यौन दुरुपयोग एवं यौन अपराधों को रोकने के लिए सबसे पहले क्या आवश्यक है?",["समाज में जागरूकता पैदा करना","इन पर चुप्पी साधना","शिक्षा बंद करना","जानकारी छिपाना"],0,"जागरूकता फैलाकर ही जिम्मेदार एवं सामाजिक रूप से स्वस्थ समाज तैयार किया जा सकता है।"],
+        ["निम्नलिखित में से कौन-सा आनुवंशिक विकार उल्बवेधन (एमीनोसेंटैसिस) द्वारा पहचाना जा सकता है?",["मलेरिया","डाउन सिंड्रोम","टाइफाइड","हैजा"],1,"डाउन सिंड्रोम एक गुणसूत्रीय/आनुवंशिक विकार है जिसकी पहचान उल्बवेधन से की जा सकती है।"],
+        ["प्रसव के बाद माँ और नवजात शिशु की देखभाल को क्या कहा जाता है?",["प्रसवपूर्व देखभाल","प्रसवोत्तर (पोस्टनेटल) देखभाल","अंतर्रोपण","युग्मकजनन"],1,"प्रसव के पश्चात् माता एवं शिशु की देखभाल प्रसवोत्तर (पोस्टनेटल) देखभाल कहलाती है।"],
+        ["जननात्मक रूप से स्वस्थ समाज से क्या आशय है?",["जहाँ लोगों के जनन अंग शारीरिक व प्रकार्यात्मक रूप से सामान्य हों तथा भावनात्मक व व्यावहारिक पारस्परिक क्रियाएँ सामान्य हों","जहाँ केवल अस्पताल हों","जहाँ जन्मदर शून्य हो","जहाँ केवल पुरुष स्वस्थ हों"],0,"एनसीईआरटी पृष्ठ 1 के अनुसार यही जननात्मक रूप से स्वस्थ समाज की परिभाषा है।"],
+        ["जनन स्वास्थ्य कार्ययोजनाओं के सफल क्रियान्वयन के लिए किसकी आवश्यकता होती है?",["मजबूत संरचनात्मक सुविधाएँ","व्यावसायिक विशेषज्ञता","भरपूर भौतिक सहारे","उपरोक्त सभी"],3,"इन तीनों के समन्वय से ही जनन स्वास्थ्य योजनाओं का सफल क्रियान्वयन संभव है।"],
+        ["निम्नलिखित में से कौन-सी समस्या जनन स्वास्थ्य चिकित्सा सहायता के अंतर्गत आती है?",["सगर्भता, प्रसव व गर्भपात","यौन संचारित रोग व ऋतुस्राव समस्याएँ","बंध्यता व गर्भनिरोधक परामर्श","उपरोक्त सभी"],3,"इन सभी समस्याओं हेतु उचित चिकित्सा सहायता व देखभाल उपलब्ध कराना जनन स्वास्थ्य का भाग है।"],
+
+        // 26-50: जनसंख्या स्थायीकरण एवं जन्म नियंत्रण (3.2)
+        ["सन् 1900 ई. में पूरे विश्व की जनसंख्या लगभग कितनी थी?",["1 अरब","2 अरब (2000 मिलियन)","6 अरब","7.2 अरब"],1,"सन् 1900 ई. में विश्व की जनसंख्या लगभग 2 अरब (2000 मिलियन) थी।"],
+        ["सन् 2000 ई. में पूरे विश्व की जनसंख्या तेजी से बढ़कर कितनी हो गई थी?",["2 अरब","4 अरब","6 अरब (6000 मिलियन)","10 अरब"],2,"सन् 2000 ई. में विश्व की जनसंख्या बढ़कर लगभग 6 अरब (6000 मिलियन) हो गई थी।"],
+        ["वर्ष 2011 में पूरे विश्व की जनसंख्या लगभग कितनी पाई गई?",["5 अरब","6 अरब","7.2 अरब","9 अरब"],2,"एनसीईआरटी के अनुसार 2011 में विश्व की जनसंख्या 7.2 अरब पाई गई।"],
+        ["देश की आजादी (1947) के समय भारत की जनसंख्या लगभग कितनी थी?",["100 मिलियन","350 मिलियन (35 करोड़)","700 मिलियन","1 अरब"],1,"आजादी के समय भारत की जनसंख्या लगभग 350 मिलियन (35 करोड़) थी।"],
+        ["सन् 2000 ई. में भारत की जनसंख्या किस आंकड़े को पार कर गई थी?",["50 करोड़","75 करोड़","1 अरब (1000 मिलियन)","2 अरब"],2,"सन् 2000 ई. में भारत की जनसंख्या 1 अरब के पार पहुँच गई थी।"],
+        ["वर्ष 2011 में भारत की जनसंख्या लगभग कितनी हो गई थी?",["0.8 बिलियन","1.0 बिलियन","1.2 बिलियन","1.8 बिलियन"],2,"2011 में भारत की जनसंख्या 1.2 बिलियन (120 करोड़) हो गई थी।"],
+        ["एनसीईआरटी के आंकड़ों के अनुसार दुनिया का हर कौन-सा व्यक्ति भारतीय है?",["हर दूसरा","हर चौथा","हर छठा","हर दसवाँ"],2,"विश्व की 7.2 अरब में 1.2 अरब भारतीय होने के कारण दुनिया का हर छठा आदमी भारतीय है।"],
+        ["भारत में तीव्र जनसंख्या वृद्धि का प्रमुख कारण क्या रहा है?",["मृत्युदर, मातृ मृत्युदर (MMR) व शिशु मृत्युदर (IMR) में तीव्र गिरावट","जनन आयु के लोगों की संख्या में वृद्धि","बेहतर स्वास्थ्य सुविधाएँ व जीवन स्तर","उपरोक्त सभी"],3,"इन सभी कारकों के संयुक्त प्रभाव से जनसंख्या में विस्फोटक वृद्धि हुई।"],
+        ["2001 ई. की जनगणना के अनुसार भारत की जनसंख्या वृद्धि दर लगभग कितनी थी?",["लगभग 0.5 प्रतिशत","लगभग 2 प्रतिशत (20 व्यक्ति प्रति 1000 प्रतिवर्ष)","लगभग 5 प्रतिशत","लगभग 10 प्रतिशत"],1,"2001 की जनगणना के अनुसार भारत की वृद्धि दर लगभग 2% अर्थात् प्रति 1000 में 20 व्यक्ति प्रतिवर्ष थी।"],
+        ["अनियंत्रित जनसंख्या वृद्धि से किन मूलभूत आवश्यकताओं का नितांत अभाव हो सकता है?",["अन्न, आवास तथा कपड़े","केवल मनोरंजन","केवल वाहन","केवल पर्यटन"],0,"तेज जनसंख्या वृद्धि से अन्न, आवास और कपड़े जैसी बुनियादी आवश्यकताओं की कमी हो सकती है।"],
+        ["लघु परिवार को बढ़ावा देने के लिए विज्ञापनों व पोस्टरों में कौन-सा प्रसिद्ध नारा प्रयुक्त किया गया?",["हम दो हमारे दो","सबके लिए शिक्षा","स्वच्छ भारत","जय किसान"],0,"दो बच्चों के सुखी परिवार हेतु 'हम दो हमारे दो' नारा लोकप्रिय किया गया।"],
+        ["शहरों के अनेक कामकाजी युवा दंपतियों ने कौन-सा नारा अपनाया है?",["हम दो हमारे चार","हम दो हमारा एक","हम दो हमारे तीन","कोई नारा नहीं"],1,"शहरी कामकाजी युवा दंपतियों ने 'हम दो हमारा एक' का नारा अपनाया है।"],
+        ["एनसीईआरटी अध्याय 3 के अनुसार भारत में विवाह की वैधानिक आयु स्त्री एवं पुरुष के लिए क्रमशः कितनी है?",["16 वर्ष एवं 18 वर्ष","18 वर्ष एवं 21 वर्ष","21 वर्ष एवं 25 वर्ष","18 वर्ष एवं 18 वर्ष"],1,"एनसीईआरटी पृष्ठ 4 के अनुसार विवाह की वैधानिक आयु स्त्री के लिए 18 वर्ष तथा पुरुष के लिए 21 वर्ष सुनिश्चित है।"],
+        ["एक आदर्श गर्भनिरोधक में निम्नलिखित में से कौन-सा गुण होना चाहिए?",["उपयोगकर्ता के हितकारी, आसानी से उपलब्ध व प्रभावी","दुष्प्रभाव रहित या न्यूनतम दुष्प्रभाव वाला","कामेच्छा, प्रेरणा व मैथुन में बाधक न हो","उपरोक्त सभी"],3,"एक आदर्श गर्भनिरोधक सुरक्षित, उपलब्ध, प्रभावी, न्यूनतम दुष्प्रभाव वाला व मैथुन में अबाध होना चाहिए।"],
+        ["IMR का पूरा नाम क्या है?",["इंडियन मेडिकल रिसर्च","इनफैंट मोर्टलिटी रेट (शिशु मृत्युदर)","इंटरनल मैटरनल रेट","इन-विट्रो मेडिकल रिपोर्ट"],1,"IMR का अर्थ इनफैंट मोर्टलिटी रेट (शिशु मृत्युदर) है।"],
+        ["MMR का पूरा नाम क्या है?",["मैटरनल मोर्टलिटी रेट (मातृ मृत्युदर)","मेडिकल मोर्टलिटी रेशियो","मंथली मेन्सट्रुअल रेट","मेल मोर्टलिटी रेट"],0,"MMR का अर्थ मैटरनल मोर्टलिटी रेट (मातृ मृत्युदर) है।"],
+        ["जन्म नियंत्रण की विधियों को एनसीईआरटी में किन प्रमुख श्रेणियों में वर्गीकृत किया गया है?",["प्राकृतिक, रोधक व आईयूडी","गोलियाँ, टीके व अंतर्रोप","शल्यक्रियात्मक विधियाँ","उपरोक्त सभी"],3,"ये सभी सातों श्रेणियाँ आधुनिक गर्भनिरोधक वर्गीकरण में शामिल हैं।"],
+        ["विश्व की जनसंख्या 1900 से 2000 के बीच कितने गुना बढ़ी?",["दो गुना","तीन गुना (2 अरब से 6 अरब)","पाँच गुना","दस गुना"],1,"1900 में 2 अरब से बढ़कर 2000 में 6 अरब होने का अर्थ 3 गुना वृद्धि है।"],
+        ["जनसंख्या वृद्धि को नियंत्रित करने का सबसे महत्वपूर्ण उपाय क्या बताया गया है?",["लघु परिवार हेतु गर्भनिरोधक उपायों को अपनाने के लिए प्रेरित करना","स्वास्थ्य सेवाएँ बंद करना","शिक्षा बंद करना","विवाह पर पूर्ण रोक"],0,"लघु परिवार को प्रोत्साहित करना व गर्भनिरोधक अपनाना सबसे प्रभावी उपाय है।"],
+        ["जनन स्वास्थ्य के रखरखाव हेतु गर्भनिरोधकों के उपयोग के बारे में क्या सही है?",["ये नियमित स्वास्थ्य हेतु अनिवार्य नहीं हैं, बल्कि गर्भाधान रोकने या अंतराल रखने हेतु प्रयुक्त होते हैं","ये भोजन की तरह अनिवार्य हैं","इनसे रोग ठीक होते हैं","ये केवल पुरुषों के लिए हैं"],0,"पृष्ठ 7 के अनुसार ये नियमित जनन स्वास्थ्य हेतु आवश्यक नहीं हैं, पर गर्भनिरोध या बच्चों में अंतराल हेतु उपयोगी हैं।"],
+        ["किस आयु वर्ग के लोगों की संख्या बढ़ने से जनसंख्या वृद्धि को और बल मिला है?",["जनन आयु के लोगों की संख्या","केवल शिशुओं की","केवल 80 वर्ष से ऊपर के लोगों की","किसी की नहीं"],0,"मृत्युदर में कमी के साथ-साथ जनन आयु के लोगों की संख्या बढ़ने से भी जनसंख्या तेजी से बढ़ी।"],
+        ["1947 से 2000 ई. तक भारत की जनसंख्या 35 करोड़ से बढ़कर कितनी हो गई?",["50 करोड़","100 करोड़ (1 अरब) से ऊपर","80 करोड़","200 करोड़"],1,"आजादी के समय 350 मिलियन (35 करोड़) से बढ़कर 2000 ई. में 1 अरब से ऊपर पहुँच गई।"],
+        ["प्रत्येक 1000 व्यक्तियों पर प्रतिवर्ष 20 व्यक्तियों की वृद्धि कितने प्रतिशत वृद्धि दर के बराबर है?",["0.2%","2%","20%","0.02%"],1,"(20 / 1000) × 100 = 2 प्रतिशत प्रतिवर्ष।"],
+        ["लघु परिवार अपनाने वाले जोड़ों को सरकार द्वारा किस प्रकार बढ़ावा दिया जाता है?",["प्रोत्साहन एवं जागरूकता द्वारा","दंड द्वारा","अस्पताल बंद करके","कोई प्रयास नहीं"],0,"लघु परिवार के लिए जोड़ों को विभिन्न प्रोत्साहन एवं जागरूकता अभियानों द्वारा प्रेरित किया जाता है।"],
+        ["एक आदर्श गर्भनिरोधक को किस प्रकार का होना चाहिए?",["अपरिवर्तनीय","प्रभावी एवं प्रतिवर्ती (रिवर्सिबल) व सरल","बहुत महँगा","अत्यधिक दुष्प्रभाव वाला"],1,"आदर्श गर्भनिरोधक प्रभावी, उपयोग में सरल, आसानी से उपलब्ध व न्यूनतम दुष्प्रभाव वाला होना चाहिए।"],
+
+        // 51-80: प्राकृतिक विधियाँ एवं रोध (बैरियर) विधियाँ
+        ["गर्भनिरोध की प्राकृतिक विधियाँ किस मूल सिद्धांत पर कार्य करती हैं?",["अंडाणु एवं शुक्राणु के संगम को रोकने के सिद्धांत पर","अंडाशय को हटाने पर","हार्मोन बढ़ाने पर","भ्रूण नष्ट करने पर"],0,"प्राकृतिक विधियाँ बिना किसी दवा या उपकरण के अंडाणु व शुक्राणु के मिलन को रोकने पर आधारित हैं।"],
+        ["आवधिक संयम (पीरियोडिक एब्सटीनेंस) में दंपति माहवारी चक्र के किन दिनों के दौरान मैथुन से बचते हैं?",["1ले से 5वें दिन","10वें से 17वें दिन","20वें से 28वें दिन","1ले से 28वें दिन"],1,"चक्र के 10वें से 17वें दिन को अंडोत्सर्ग की अपेक्षित अवधि मानकर इस दौरान मैथुन से बचा जाता है।"],
+        ["माहवारी चक्र के 10वें से 17वें दिन की अवधि को क्या कहा जाता है?",["आर्तव अवधि","निषेच्य अवधि (फर्टाइल पीरियड)","प्रसुप्ति अवधि","रजोनिवृत्ति"],1,"इस अवधि में निषेचन व गर्भधारण की संभावना अत्यधिक होने के कारण इसे निषेच्य अवधि कहते हैं।"],
+        ["संभोग के दौरान वीर्य स्खलन से ठीक पहले पुरुष साथी द्वारा लिंग बाहर निकालने की प्राकृतिक विधि क्या कहलाती है?",["आवधिक संयम","बाह्य स्खलन या अंतरित मैथुन (कोइटस इंटरप्शन)","स्तनपान अनार्तव","वासैक्टोमी"],1,"इसे बाह्य स्खलन या अंतरित मैथुन (कोइटस इंटरप्शन) कहते हैं, जिससे स्त्री जनन पथ में वीर्यसेचन से बचा जाता है।"],
+        ["स्तनपान अनार्तव (लैक्टेशनल एमेनोरिया) किस वैज्ञानिक तथ्य पर आधारित है?",["प्रसव के बाद भरपूर स्तनपान के दौरान अंडोत्सर्ग और आर्तव चक्र शुरू नहीं होता","स्तनपान से शुक्राणु मर जाते हैं","स्तनपान से अंडवाहिनी बंद हो जाती है","स्तनपान से गर्भाशय सिकुड़ता है"],0,"पूर्ण स्तनपान के दौरान अंडोत्सर्ग व आर्तव चक्र नहीं होता, अतः गर्भधारण की संभावना लगभग शून्य रहती है।"],
+        ["स्तनपान अनार्तव विधि प्रसव के बाद अधिकतम कितने समय तक कारगर मानी गई है?",["1 माह","2 माह","अधिकतम 6 माह (4–6 माह)","2 वर्ष"],2,"पूर्ण स्तनपान (बिना ऊपर का पानी या अतिरिक्त दूध दिए) की स्थिति में यह विधि अधिकतम 6 माह तक ही कारगर है।"],
+        ["प्राकृतिक गर्भनिरोधक विधियों का प्रमुख लाभ और प्रमुख कमी क्रमशः क्या है?",["दुष्प्रभाव लगभग शून्य, किंतु असफल रहने की दर काफी अधिक","असफलता दर शून्य, दुष्प्रभाव अधिक","बहुत महँगी","केवल डॉक्टर लगा सकते हैं"],0,"किसी दवा/उपकरण के न होने से दुष्प्रभाव लगभग शून्य हैं, पर इनकी असफलता दर काफी अधिक होती है।"],
+        ["रोध (बैरियर) विधियाँ किस प्रकार गर्भधारण को रोकती हैं?",["अंडोत्सर्ग रोककर","अंडाणु और शुक्राणु को भौतिक रूप से मिलने से रोककर","भ्रूण का रोपण रोककर","हार्मोन कम करके"],1,"रोधक साधन भौतिक अवरोध बनाकर शुक्राणु और अंडाणु के मिलन को रोकते हैं।"],
+        ["कंडोम (निरोध) किस सामग्री से बनाए जाते हैं?",["कठोर प्लास्टिक","पतली रबर या लेटेक्स से","ताँबे से","कागज से"],1,"कंडोम पतली रबर या लेटेक्स से बने रोधक उपाय हैं जो पुरुष व स्त्री दोनों के लिए उपलब्ध हैं।"],
+        ["पुरुषों के लिए भारत में कंडोम का मशहूर व लोकप्रिय ब्रांड नाम क्या है?",["सहेली","निरोध","लिप्पेस","प्रोजेस्टासर्ट"],1,"पुरुषों के लिए कंडोम का मशहूर ब्रांड नाम 'निरोध' है।"],
+        ["कंडोम के उपयोग से गर्भनिरोध के अलावा कौन-सा महत्वपूर्ण अतिरिक्त लाभ मिलता है?",["यौन संचारित रोगों (STIs) तथा एड्स से बचाव","अंडोत्सर्ग में वृद्धि","हार्मोन संतुलन","रक्तचाप नियंत्रण"],0,"कंडोम के उपयोग से यौन संचारित संक्रमणों एवं एड्स से भी सुरक्षा मिलती है।"],
+        ["कंडोम के संबंध में निम्नलिखित में से कौन-सा कथन सत्य है?",["इन्हें धोकर पुनः प्रयोग किया जाता है","ये उपयोग के बाद फेंकने वाले होते हैं और स्वयं लगाए जा सकते हैं","इन्हें केवल सर्जन लगाते हैं","ये केवल स्त्रियों के लिए हैं"],1,"स्त्री व पुरुष दोनों के कंडोम एक बार उपयोग के बाद फेंकने वाले होते हैं, स्वयं लगाए जा सकते हैं और गोपनीयता बनाए रखते हैं।"],
+        ["निम्नलिखित में से कौन-से रोधक साधन केवल स्त्रियों द्वारा गर्भाशय ग्रीवा को ढकने हेतु प्रयुक्त किए जाते हैं?",["डायाफ्रॉम, गर्भाशय ग्रीवा टोपी तथा वॉल्ट","कॉपर-टी व लिप्पेस लूप","सहेली व माला-डी","अंतर्रोप"],0,"डायाफ्रॉम, गर्भाशय ग्रीवा टोपी (सर्वाइकल कैप) तथा वॉल्ट रबर से बने स्त्री रोधक साधन हैं।"],
+        ["डायाफ्रॉम, गर्भाशय ग्रीवा टोपी और वॉल्ट की कौन-सी विशेषता उन्हें कंडोम से अलग करती है?",["ये पुनः इस्तेमाल किए जा सकते हैं","ये पुरुष पहनते हैं","ये हार्मोन छोड़ते हैं","ये ताँबे से बने होते हैं"],0,"कंडोम फेंकने वाले होते हैं जबकि डायाफ्रॉम, ग्रीवा टोपी व वॉल्ट पुनः इस्तेमाल किए जा सकते हैं।"],
+        ["डायाफ्रॉम व वॉल्ट आदि रोधक साधनों की गर्भनिरोधक क्षमता बढ़ाने हेतु इनके साथ क्या इस्तेमाल किया जाता है?",["शुक्राणुनाशक क्रीम, जेली एवं फोम (झाग)","एंटीबायोटिक","पेनकिलर","विटामिन"],0,"इनके साथ शुक्राणुनाशक क्रीम, जेली व फोम के प्रयोग से गर्भनिरोधक क्षमता काफी बढ़ जाती है।"],
+        ["चित्र 3.1 (अ) तथा चित्र 3.1 (ब) क्रमशः क्या दर्शाते हैं?",["पुरुष कंडोम तथा स्त्री कंडोम","कॉपर-टी तथा अंतर्रोप","वासैक्टोमी तथा टूबैक्टोमी","डायाफ्रॉम तथा वॉल्ट"],0,"चित्र 3.1 (अ) पुरुष के लिए कंडोम और चित्र 3.1 (ब) स्त्री के लिए कंडोम दर्शाता है।"],
+        ["कंडोम का उपयोग करने से उपयोगकर्ता को कौन-सा व्यक्तिगत लाभ मिलता है?",["स्वयं लगाने के कारण गोपनीयता बनी रहती है","अस्पताल में भर्ती होना पड़ता है","सर्जरी की जरूरत होती है","जीवन भर नहीं हटता"],0,"इन्हें स्वयं लगाया जा सकता है जिससे उपयोगकर्ता की गोपनीयता सुरक्षित रहती है।"],
+        ["स्त्री कंडोम सहवास से पूर्व किस भाग को ढकता है?",["योनि एवं गर्भाशय ग्रीवा को","अंडाशय को","अंडवाहिनी को","मूत्राशय को"],0,"स्त्री कंडोम संभोग से ठीक पहले योनि एवं गर्भाशय ग्रीवा को ढकता है ताकि शुक्राणु भीतर न जा सकें।"],
+        ["स्तनपान अनार्तव विधि के प्रभावी रहने के लिए शिशु को क्या दिया जाना चाहिए?",["केवल माँ का दूध (ऊपर से पानी या अतिरिक्त दूध भी नहीं)","गाय का दूध व पानी","फलों का रस","ठोस आहार"],0,"पृष्ठ 4 के अनुसार पूर्ण स्तनपान अवधि (4–6 माह) में शिशु को माँ के दूध के अलावा पानी या अतिरिक्त दूध भी नहीं दिया जाना चाहिए।"],
+        ["निम्नलिखित में से कौन-सी विधि प्राकृतिक गर्भनिरोधक विधि नहीं है?",["आवधिक संयम","अंतरित मैथुन","स्तनपान अनार्तव","डायाफ्रॉम"],3,"डायाफ्रॉम एक रोध (बैरियर) विधि है, न कि प्राकृतिक विधि।"],
+        ["कौन-सा रोधक साधन पुरुष और स्त्री दोनों के लिए अलग-अलग रूपों में उपलब्ध है?",["डायाफ्रॉम","कंडोम","वॉल्ट","गर्भाशय ग्रीवा टोपी"],1,"कंडोम पुरुष और स्त्री दोनों के लिए उपलब्ध हैं, जबकि डायाफ्रॉम, ग्रीवा टोपी व वॉल्ट केवल स्त्रियों के लिए हैं।"],
+        ["शुक्राणुनाशक क्रीम, जेली व फोम का मुख्य कार्य क्या है?",["शुक्राणुओं को निष्क्रिय/नष्ट कर रोधक साधनों की क्षमता बढ़ाना","अंडोत्सर्ग रोकना","रक्तस्राव रोकना","भ्रूण को पोषण देना"],0,"ये शुक्राणुओं को नष्ट करके रोधक साधनों की गर्भनिरोधक क्षमता बढ़ाते हैं।"],
+        ["गर्भाशय ग्रीवा टोपी (सर्वाइकल कैप) स्त्री जनन मार्ग में कब लगाई जाती है?",["सहवास के पूर्व","सहवास के 72 घंटे बाद","प्रसव के समय","आर्तव के दौरान"],0,"डायाफ्रॉम, ग्रीवा टोपी व वॉल्ट सहवास से पूर्व गर्भाशय ग्रीवा को ढकने के लिए लगाए जाते हैं।"],
+        ["आवधिक संयम विधि में 10वें से 17वें दिन को ही क्यों चुना गया है?",["क्योंकि सामान्य 28 दिवसीय चक्र में लगभग 14वें दिन अंडोत्सर्ग होता है","क्योंकि इन दिनों रक्तस्राव होता है","क्योंकि इन दिनों पीत पिंड नष्ट होता है","क्योंकि इन दिनों शुक्राणु नहीं बनते"],0,"14वें दिन के आसपास अंडोत्सर्ग की संभावना सबसे अधिक होती है, अतः 10–17 दिन निषेच्य अवधि मानी जाती है।"],
+        ["निम्नलिखित में से कौन-सा गर्भनिरोधक साधन उपयोग के बाद फेंका (डिस्पोजेबल) जाता है?",["डायाफ्रॉम","गर्भाशय ग्रीवा टोपी","वॉल्ट","कंडोम"],3,"कंडोम एक बार उपयोग के बाद फेंक दिए जाते हैं, जबकि बाकी तीनों पुनः उपयोगी हैं।"],
+        ["निम्नलिखित में से कौन-सा साधन STI से सुरक्षा देने के लिए सबसे अधिक अनुशंसित है?",["कॉपर-टी","सहेली गोली","कंडोम","लिप्पेस लूप"],2,"कंडोम भौतिक अवरोध बनकर गर्भनिरोध के साथ-साथ यौन संचारित संक्रमणों व एड्स से भी बचाता है।"],
+        ["'कोइटस इंटरप्शन' किस विधि का अंग्रेजी नाम है?",["आवधिक संयम","बाह्य स्खलन (अंतरित मैथुन)","स्तनपान अनार्तव","बंध्यकरण"],1,"बाह्य स्खलन या अंतरित मैथुन को कोइटस इंटरप्शन कहते हैं।"],
+        ["'लैक्टेशनल एमेनोरिया' किस विधि का अंग्रेजी नाम है?",["स्तनपान अनार्तव","आवधिक संयम","अंतः गर्भाशयी युक्ति","अंतर्रोप"],0,"स्तनपान के कारण आर्तव का न होना 'स्तनपान अनार्तव' (लैक्टेशनल एमेनोरिया) कहलाता है।"],
+        ["प्राकृतिक विधियों में असफलता दर अधिक क्यों होती है?",["क्योंकि इनमें किसी रासायनिक या भौतिक अवरोध का उपयोग नहीं होता और समय की थोड़ी चूक से गर्भधारण हो सकता है","क्योंकि इनमें दवाइयाँ महँगी होती हैं","क्योंकि ये सर्जरी हैं","क्योंकि इनसे हार्मोन बढ़ते हैं"],0,"अंडोत्सर्ग के समय में भिन्नता या नियंत्रण में चूक के कारण प्राकृतिक विधियों की असफलता दर अधिक रहती है।"],
+        ["गर्भाशय ग्रीवा को ढककर शुक्राणु प्रवेश रोकने वाले तीन रबर साधनों का सही समूह कौन-सा है?",["डायाफ्रॉम, ग्रीवा टोपी, वॉल्ट","कॉपर-टी, कॉपर-7, मल्टीलोड 375","प्रोजेस्टासर्ट, LNG-20, सहेली","लिप्पेस लूप, निरोध, अंतर्रोप"],0,"ये तीनों रबर के बने पुनः प्रयोज्य स्त्री रोधक साधन हैं।"],
+
+        // 81-100: अंतः गर्भाशयी युक्तियाँ (IUDs)
+        ["IUD का पूरा नाम क्या है?",["इंटरनल यूरेथ्रल डिवाइस","इंट्रा यूटेराइन डिवाइस (अंतः गर्भाशयी युक्ति)","इन-विट्रो यूटेराइन डेटा","इंडियन यूटेराइन ड्रग"],1,"IUD का पूरा नाम इंट्रा यूटेराइन डिवाइस (अंतः गर्भाशयी युक्ति) है।"],
+        ["अंतः गर्भाशयी युक्तियाँ (IUD) किसके द्वारा और किस मार्ग से लगाई जाती हैं?",["स्वयं उपयोगकर्ता द्वारा","डॉक्टरों या अनुभवी नर्सों द्वारा योनि मार्ग से गर्भाशय में","केवल मुँह से","त्वचा के नीचे"],1,"IUD विशेषज्ञ डॉक्टरों या अनुभवी नर्सों द्वारा योनि मार्ग से गर्भाशय में लगाई जाती हैं।"],
+        ["एनसीईआरटी के अनुसार IUD को कितने प्रमुख प्रकारों में बाँटा गया है?",["दो","तीन","चार","पाँच"],1,"तीन प्रकार: (1) औषधिरहित IUD, (2) ताँबा मोचक IUD, तथा (3) हार्मोन मोचक IUD।"],
+        ["औषधिरहित (नॉन-मेडिकेटेड) IUD का उदाहरण कौन-सा है?",["लिप्पेस लूप","कॉपर-टी","प्रोजेस्टासर्ट","LNG-20"],0,"लिप्पेस लूप औषधिरहित IUD का उदाहरण है।"],
+        ["ताँबा मोचक (कॉपर रिलीजिंग) IUD के सही उदाहरण कौन-से हैं?",["कॉपर-टी, कॉपर-7 तथा मल्टीलोड 375","लिप्पेस लूप व सहेली","प्रोजेस्टासर्ट व LNG-20","डायाफ्रॉम व वॉल्ट"],0,"कॉपर-टी, कॉपर-7 और मल्टीलोड 375 ताँबा मोचक IUD हैं।"],
+        ["हार्मोन मोचक IUD के उदाहरण कौन-से हैं?",["कॉपर-टी व कॉपर-7","प्रोजेस्टासर्ट तथा एलएनजी-20 (LNG-20)","लिप्पेस लूप","मल्टीलोड 375"],1,"प्रोजेस्टासर्ट तथा LNG-20 हार्मोन मोचक IUD के उदाहरण हैं।"],
+        ["सभी प्रकार की IUD गर्भाशय के भीतर मुख्य रूप से किस क्रिया को बढ़ा देती हैं?",["शुक्राणुओं की भक्षकाणुक्रिया (फैगोसाइटोसिस)","अंडोत्सर्ग","शुक्रजनन","भ्रूण विकास"],0,"IUD गर्भाशय के अंदर शुक्राणुओं की भक्षकाणुक्रिया (फैगोसाइटोसिस) बढ़ा देती हैं।"],
+        ["ताँबा मोचक IUD से मोचित कॉपर (Cu) आयनों का शुक्राणुओं पर क्या प्रभाव पड़ता है?",["शुक्राणुओं की गतिशीलता और निषेचन क्षमता को कम करते हैं","शुक्राणुओं की गति बढ़ाते हैं","अंडाणु को नष्ट करते हैं","स्तनपान रोकते हैं"],0,"Cu आयन शुक्राणुओं की गतिशीलता तथा उनकी निषेचन क्षमता को संदमित (कम) कर देते हैं।"],
+        ["हार्मोन मोचक IUD (प्रोजेस्टासर्ट, LNG-20) का अतिरिक्त कार्य क्या होता है?",["गर्भाशय को भ्रूण रोपण हेतु अनुपयुक्त बनाना तथा ग्रीवा को शुक्राणुओं का विरोधी बनाना","अंडाशय को हटाना","कॉपर आयन छोड़ना","केवल भौतिक अवरोध"],0,"हार्मोन मोचक IUD गर्भाशय को रोपण हेतु अनुपयुक्त व गर्भाशय ग्रीवा को शुक्राणु विरोधी बना देते हैं।"],
+        ["जो महिलाएँ गर्भावस्था में देरी या बच्चों के जन्म में अंतराल चाहती हैं, उनके लिए भारत में सबसे आदर्श एवं प्रचलित विधि कौन-सी है?",["बंध्यकरण (टूबैक्टोमी)","अंतः गर्भाशयी युक्ति (IUD)","उल्बवेधन","MTP"],1,"गर्भावस्था में देरी या बच्चों में अंतराल चाहने वाली महिलाओं के लिए IUD आदर्श गर्भनिरोधक हैं।"],
+        ["चित्र 3.2 में किस अंतः गर्भाशयी युक्ति को दर्शाया गया है?",["लिप्पेस लूप","कॉपर-टी","LNG-20","अंतर्रोप"],1,"चित्र 3.2 में 'T' आकार की कॉपर-टी (ताँबा मोचक IUD) को दर्शाया गया है।"],
+        ["'मल्टीलोड 375' किस श्रेणी का गर्भनिरोधक है?",["हार्मोन मोचक IUD","ताँबा मोचक IUD","औषधिरहित IUD","गर्भनिरोधक गोली"],1,"मल्टीलोड 375 एक ताँबा मोचक अंतः गर्भाशयी युक्ति है।"],
+        ["'प्रोजेस्टासर्ट' किस श्रेणी के अंतर्गत आता है?",["औषधिरहित IUD","ताँबा मोचक IUD","हार्मोन मोचक IUD","रोधक विधि"],2,"प्रोजेस्टासर्ट और LNG-20 हार्मोन मोचक IUD हैं।"],
+        ["निम्नलिखित में से कौन-सा IUD किसी भी प्रकार का आयन या हार्मोन मोचित नहीं करता?",["लिप्पेस लूप","कॉपर-7","LNG-20","प्रोजेस्टासर्ट"],0,"लिप्पेस लूप एक औषधिरहित IUD है।"],
+        ["क्या IUD का उपयोग यौन संचारित रोगों (STIs) से बचाव करता है?",["हाँ, पूर्णतः","नहीं, यह गर्भाशय के भीतर रहता है और STI से सुरक्षा नहीं देता","केवल एड्स से","केवल सिफिलिस से"],1,"IUD गर्भनिरोधक है, किंतु STI से बचाव हेतु कंडोम का उपयोग आवश्यक है।"],
+        ["LNG-20 में 'LNG' किस हार्मोन की ओर संकेत करता है?",["लिवोनॉर्जेस्ट्रेल (एक प्रोजेस्टोजन)","ल्यूटिनाइजिंग हार्मोन","लैक्टोजन","लिपिड"],0,"LNG-20 एक हार्मोन मोचक IUD है जो प्रोजेस्टोजन (लिवोनॉर्जेस्ट्रेल) मोचित करता है।"],
+        ["क्या IUD को उपयोगकर्ता स्वयं घर पर लगा सकती है?",["हाँ","नहीं, इसे डॉक्टरों या अनुभवी नर्सों द्वारा लगाया जाता है","केवल मुँह से खाया जाता है","केवल त्वचा पर चिपकाया जाता है"],1,"IUD को सदैव प्रशिक्षित डॉक्टर या अनुभवी नर्स द्वारा योनि मार्ग से गर्भाशय में लगाया जाता है।"],
+        ["कॉपर-7 किस वर्ग से संबंधित है?",["ताँबा मोचक IUD","हार्मोन मोचक IUD","गोलियाँ","अंतर्रोप"],0,"कॉपर-टी, कॉपर-7 और मल्टीलोड 375 तीनों ताँबा मोचक IUD हैं।"],
+        ["गर्भाशय के भीतर शुक्राणुओं की भक्षकाणुक्रिया बढ़ाने वाला सामान्य गुण किनमें पाया जाता है?",["सभी IUD में","केवल कंडोम में","केवल वासैक्टोमी में","केवल सहेली में"],0,"IUD गर्भाशय के अंदर शुक्राणुओं की भक्षकाणुक्रिया बढ़ाकर निषेचन रोकती हैं।"],
+        ["लेवल 1 का अंतिम प्रश्न: बच्चों के जन्म में अंतराल रखने हेतु भारत में सर्वाधिक व्यापक रूप से स्वीकृत विधि कौन-सी है?",["अंतः गर्भाशयी युक्तियाँ (IUDs)","उल्बवेधन","MTP","जनन ग्रंथि हटाना"],0,"भारत में बच्चों में अंतराल व गर्भावस्था में देरी हेतु IUD सर्वाधिक प्रचलित और आदर्श विधि है।"]
+      ],
+
+      /* ======================== लेवल 2 (100 प्रश्न) ======================== */
+      2: [
+        // 1-30: गर्भनिरोधक गोलियाँ, सहेली, टीके, अंतर्रोप एवं आपातकालिक उपाय
+        ["महिलाओं द्वारा मुँह से ली जाने वाली गर्भनिरोधक गोलियों (पिल्स) में मुख्यतः कौन-से हार्मोन होते हैं?",["केवल एंड्रोजन","प्रोजेस्टोजन अथवा प्रोजेस्टोजन और एस्ट्रोजन का संयोजन","केवल ऑक्सीटोसिन","केवल रिलैक्सिन"],1,"गर्भनिरोधक गोलियों में प्रोजेस्टोजन अकेले या प्रोजेस्टोजन व एस्ट्रोजन का संयोजन थोड़ी मात्रा में होता है।"],
+        ["सामान्य गर्भनिरोधक गोलियाँ लगातार कितने दिन तक प्रतिदिन ली जाती हैं?",["7 दिन","14 दिन","21 दिन","30 दिन"],2,"ये गोलियाँ लगातार 21 दिन तक प्रतिदिन ली जाती हैं, फिर 7 दिनों का अंतराल रखा जाता है।"],
+        ["गर्भनिरोधक गोलियाँ लेना आर्तव चक्र के किन दिनों में शुरू करना चाहिए?",["प्रथम पाँच दिनों (मुख्यतः पहले दिन) से","14वें दिन से","21वें दिन से","28वें दिन से"],0,"इन्हें आर्तव चक्र के प्रथम पाँच दिनों, विशेषतः पहले दिन से ही शुरू करना चाहिए।"],
+        ["21 दिन गोलियाँ समाप्त होने के बाद कितने दिनों का अंतराल दिया जाता है जिसमें पुनः ऋतुस्राव शुरू होता है?",["2 दिन","7 दिन","14 दिन","21 दिन"],1,"21 दिन के बाद 7 दिनों के अंतराल (जब पुनः ऋतुस्राव होता है) के पश्चात् फिर नया पैक शुरू किया जाता है।"],
+        ["गर्भनिरोधक गोलियाँ किस क्रियाविधि द्वारा गर्भधारण को रोकती हैं?",["अंडोत्सर्ग और रोपण को संदमित करती हैं","गर्भाशय ग्रीवा के श्लेष्मा की गुणता बदलकर शुक्राणु प्रवेश रोकती या मंद करती हैं","उपर्युक्त दोनों","केवल शुक्राणुओं की भक्षकाणुक्रिया बढ़ाकर"],2,"ये गोलियाँ अंडोत्सर्ग व रोपण को रोकती हैं तथा ग्रीवा श्लेष्मा को गाढ़ा कर शुक्राणु प्रवेश बाधित करती हैं।"],
+        ["'सहेली' गर्भनिरोधक गोली की रासायनिक प्रकृति कैसी है?",["स्टेरॉइडल","गैर-स्टेरॉइडली (नॉन-स्टेरॉइडल) सामग्री","ताँबा आधारित","एंटीबायोटिक"],1,"सहेली एक गैर-स्टेरॉइडली (नॉन-स्टेरॉइडल) गर्भनिरोधक गोली है।"],
+        ["'सहेली' गोली लेने की आवृत्ति क्या है?",["दिन में दो बार","प्रतिदिन एक बार","हफ्ते में एक बार","महीने में एक बार"],2,"सहेली 'हफ्ते में एक बार' ली जाने वाली गोली है, जिसके दुष्प्रभाव बहुत कम और निरोधक क्षमता उच्च है।"],
+        ["'सहेली' के बारे में निम्नलिखित में से कौन-सा कथन असत्य है?",["इसकी खोज CDRI लखनऊ ने की","यह गैर-स्टेरॉइडल है","यह हफ्ते में एक बार ली जाती है","इसमें उच्च मात्रा में स्टेरॉइड व अधिक दुष्प्रभाव होते हैं"],3,"सहेली गैर-स्टेरॉइडल है और इसके दुष्प्रभाव अत्यंत कम होते हैं।"],
+        ["प्रोजेस्टोजन अकेले या एस्ट्रोजन के साथ संयोजन को गोलियों के अलावा अन्य किन रूपों में लिया जा सकता है?",["टीके (इंजेक्शन) या त्वचा के नीचे अंतर्रोप (इंप्लांट) के रूप में","केवल क्रीम के रूप में","केवल भाप के रूप में","केवल आँख की बूँद के रूप में"],0,"स्त्रियों द्वारा इन्हें टीके या त्वचा के नीचे अंतर्रोप (इंप्लांट) के रूप में भी उपयोग किया जा सकता है।"],
+        ["चित्र 3.3 में हाथ की अंगुलियों में पकड़ी गई छह पतली छड़नुमा संरचनाएँ क्या दर्शाती हैं?",["कॉपर-टी","अंतर्रोप (इंप्लांट)","सुइयाँ","कंडोम"],1,"चित्र 3.3 त्वचा के नीचे लगाए जाने वाले अंतर्रोप (इंप्लांट) को दर्शाता है।"],
+        ["टीके और अंतर्रोप (इंप्लांट) की कार्यविधि किस गर्भनिरोधक के समान होती है?",["कंडोम के","गर्भनिरोधक गोलियों (पिल्स) के","वासैक्टोमी के","आवधिक संयम के"],1,"इनकी कार्यविधि ठीक गर्भनिरोधक गोलियों की भाँति होती है, किंतु ये काफी लंबी अवधि तक प्रभावशाली रहते हैं।"],
+        ["अंतर्रोप (इंप्लांट) को शरीर के किस भाग में लगाया जाता है?",["गर्भाशय में","त्वचा के नीचे","अंडवाहिनी में","रक्त शिरा में"],1,"अंतर्रोप को त्वचा के नीचे रोपित किया जाता है जिससे हार्मोन धीरे-धीरे स्रावित होते रहते हैं।"],
+        ["आपातकालिक गर्भनिरोधक का उपयोग असुरक्षित मैथुन के कितने समय के भीतर करना प्रभावी होता है?",["12 घंटे के भीतर","24 घंटे के भीतर","72 घंटे के भीतर","7 दिन के भीतर"],2,"मैथुन के 72 घंटे के भीतर आपातकालिक गर्भनिरोधक का प्रयोग अत्यंत प्रभावी पाया गया है।"],
+        ["आपातकालिक गर्भनिरोधक के रूप में 72 घंटे के भीतर किन साधनों का उपयोग किया जा सकता है?",["प्रोजेस्टोजन या प्रोजेस्टोजन-एस्ट्रोजन संयोजन अथवा IUD","केवल कंडोम","केवल वासैक्टोमी","केवल स्तनपान"],0,"72 घंटे के भीतर प्रोजेस्टोजन, प्रोजेस्टोजन-एस्ट्रोजन संयोजन या IUD का उपयोग आपातकालिक गर्भनिरोधक है।"],
+        ["आपातकालिक गर्भनिरोधक किन परिस्थितियों में संभावित सगर्भता से बचने हेतु उपयोग किए जाते हैं?",["बलात्कार की स्थिति में","लापरवाहीपूर्ण असुरक्षित यौन संबंध की स्थिति में","दोनों स्थितियों में","नियमित मासिक चक्र के लिए"],2,"बलात्कार या सामान्य लापरवाहीपूर्ण असुरक्षित सहवास से संभावित सगर्भता रोकने हेतु इनका प्रयोग किया जाता है।"],
+        ["गर्भनिरोधक गोलियाँ गर्भाशय ग्रीवा के श्लेष्मा पर क्या प्रभाव डालती हैं?",["श्लेष्मा की गुणता बदल देती हैं जिससे शुक्राणुओं का प्रवेश रुक या मंद हो जाता है","श्लेष्मा को पूर्णतः समाप्त कर देती हैं","शुक्राणुओं की गति बढ़ाती हैं","कोई प्रभाव नहीं डालतीं"],0,"ग्रीवा श्लेष्मा की गुणता बदलने से शुक्राणुओं का गर्भाशय में प्रवेश बाधित होता है।"],
+        ["सामान्य मौखिक गोलियों की तुलना में अंतर्रोप का प्रमुख लाभ क्या है?",["इन्हें प्रतिदिन खाना नहीं पड़ता और ये काफी लंबी अवधि तक प्रभावी होते हैं","ये STI रोकते हैं","इनमें कोई हार्मोन नहीं होता","ये सर्जरी से अंडवाहिनी काट देते हैं"],0,"अंतर्रोप व टीके लंबी अवधि के लिए प्रभावी रहते हैं।"],
+        ["महिलाओं द्वारा गर्भनिरोधक गोलियों की स्वीकार्यता अधिक क्यों है?",["ये बहुत प्रभावशाली तथा बहुत कम दुष्प्रभाव वाली होती हैं","इन्हें केवल एक बार जीवन में लेना होता है","ये मुफ्त शल्यक्रिया हैं","इनसे जुड़वाँ बच्चे होते हैं"],0,"उच्च प्रभावशीलता और कम दुष्प्रभाव के कारण महिलाएँ इन्हें खूब स्वीकार करती हैं।"],
+        ["निम्नलिखित में से कौन-सा विकल्प आपातकालिक गर्भनिरोधक नहीं है?",["72 घंटे में प्रोजेस्टोजन गोली","72 घंटे में प्रोजेस्टोजन-एस्ट्रोजन संयोजन","72 घंटे में IUD","आवधिक संयम"],3,"आवधिक संयम सहवास के बाद आपातकालिक रूप से कार्य नहीं कर सकता।"],
+        ["क्या गर्भनिरोधक गोलियाँ पुरुषों के लिए बनाई जाती हैं?",["हाँ, सभी गोलियाँ","नहीं, अध्याय में वर्णित ये गोलियाँ महिलाओं द्वारा खाई जाती हैं","केवल बच्चों के लिए","दोनों के लिए समान"],1,"प्रोजेस्टोजन/एस्ट्रोजन संयोजन व सहेली गोलियाँ महिलाओं द्वारा उपयोग की जाती हैं।"],
+        ["सहेली गोली में किस पदार्थ की अनुपस्थिति के कारण इसके दुष्प्रभाव अत्यंत कम होते हैं?",["स्टेरॉइड हार्मोन की","जल की","कैल्सियम की","विटामिन की"],0,"सहेली एक गैर-स्टेरॉइडली तैयारी है, अतः इसके दुष्प्रभाव बहुत कम होते हैं।"],
+        ["21 + 7 दिन के चक्र का कुल समय कितने दिन होता है जो एक सामान्य आर्तव चक्र के बराबर है?",["21 दिन","28 दिन","35 दिन","14 दिन"],1,"21 दिन गोली + 7 दिन अंतराल = 28 दिन का चक्र।"],
+        ["निम्नलिखित में से कौन-सी विधि अंडोत्सर्ग को संदमित करती है?",["कंडोम","कॉपर-टी","गर्भनिरोधक गोलियाँ (पिल्स)","वासैक्टोमी"],2,"हार्मोनल गोलियाँ, टीके और अंतर्रोप अंडोत्सर्ग तथा रोपण को संदमित करते हैं।"],
+        ["यदि कोई महिला 7 दिनों के अंतराल के बाद अगली गोली का पैक शुरू न करे, तो क्या होगा?",["अंडोत्सर्ग पुनः सामान्य रूप से प्रारंभ हो सकता है","वह स्थायी बंध्य हो जाएगी","आर्तव चक्र हमेशा के लिए रुक जाएगा","कुछ नहीं होगा"],0,"गोलियाँ प्रतिवर्ती विधि हैं; इन्हें बंद करते ही सामान्य जनन क्षमता लौट आती है।"],
+        ["गर्भनिरोधक उपायों का चुनाव एवं उपयोग किसके परामर्श से किया जाना चाहिए?",["शिक्षित चिकित्सा कर्मी या विशेषज्ञ के परामर्श से","अकुशल नीम-हकीम से","बिना किसी जानकारी के","केवल विज्ञापन देखकर"],0,"एनसीईआरटी के अनुसार उपयुक्त गर्भनिरोधक का चुनाव शिक्षित चिकित्सा कर्मी या विशेषज्ञ के परामर्श से करना चाहिए।"],
+        ["गर्भनिरोधक उपायों के संभावित दुष्प्रभावों में निम्नलिखित में से कौन शामिल हो सकता है?",["मतली एवं उदरीय पीड़ा","बीच-बीच में रक्तस्राव एवं अनियमित आर्तव रक्तस्राव","यहाँ तक कि स्तन कैंसर की संभावना","उपरोक्त सभी"],3,"पृष्ठ 7 के अनुसार मतली, उदरीय पीड़ा, बीच-बीच में रक्तस्राव, अनियमित आर्तव व स्तन कैंसर संभावित दुष्प्रभाव हो सकते हैं।"],
+        ["गर्भनिरोधकों के संभावित दुष्प्रभावों के संदर्भ में एनसीईआरटी क्या सलाह देती है?",["यद्यपि ये बहुत महत्वपूर्ण नहीं हैं, फिर भी इनकी पूरी तरह उपेक्षा नहीं की जा सकती","इन्हें पूर्णतः नजरअंदाज करें","गर्भनिरोधक पर पूर्ण प्रतिबंध लगाएँ","इन्हें बिना डॉक्टर लें"],0,"दुष्प्रभाव कम होने के बावजूद इनकी पूरी तरह उपेक्षा नहीं करनी चाहिए और विशेषज्ञ परामर्श लेना चाहिए।"],
+        ["आपातकालिक गर्भनिरोधक किस प्रक्रिया को रोककर असुरक्षित सहवास के बाद गर्भधारण टालते हैं?",["संभावित अंडोत्सर्ग या निषेचित अंडे के रोपण को रोककर","प्रसव कराकर","शुक्रजनन रोककर","स्तनपान बढ़ाकर"],0,"72 घंटे में लिए गए हार्मोन या IUD अंडोत्सर्ग में देरी या भ्रूण के रोपण को रोक देते हैं।"],
+        ["हफ्ते में एक बार ली जाने वाली स्वदेशी भारतीय गर्भनिरोधक गोली कौन-सी है?",["निरोध","सहेली","लिप्पेस","कॉपर-7"],1,"'सहेली' भारत के CDRI लखनऊ द्वारा विकसित साप्ताहिक गैर-स्टेरॉइडल गोली है।"],
+        ["चित्र 3.3 में दिखाए गए अंतर्रोप (इंप्लांट) में किस प्रकार का हार्मोन भरा होता है?",["प्रोजेस्टोजन अकेले या एस्ट्रोजन के साथ संयोजन","केवल इंसुलिन","केवल ऑक्सीटोसिन","केवल थाइरॉक्सिन"],0,"अंतर्रोप में प्रोजेस्टोजन अकेले या एस्ट्रोजन के साथ संयोजन होता है।"],
+
+        // 31-55: शल्यक्रिया विधियाँ (बंध्यकरण / नसबंदी)
+        ["गर्भनिरोध की शल्यक्रिया विधियों को अन्य किस नाम से जाना जाता है?",["बंध्यकरण (स्टरिलाइजेशन)","उल्बवेधन","अंतर्रोपण","अंडोत्सर्ग"],0,"शल्यक्रियात्मक गर्भनिरोधक विधियों को बंध्यकरण कहते हैं।"],
+        ["शल्यक्रिया विधियाँ (बंध्यकरण) किन दंपतियों के लिए सुझाई जाती हैं?",["जो बच्चों में 1 वर्ष का अंतराल चाहते हैं","जिन्हें आगे गर्भावस्था बिल्कुल नहीं चाहिए और वे स्थाई माध्यम अपनाना चाहते हैं","जो विवाह से पहले हैं","जो बंध्य हैं"],1,"यह स्थाई गर्भनिरोधक माध्यम है उन लोगों के लिए जिन्हें भविष्य में और संतान नहीं चाहिए।"],
+        ["शल्यक्रियात्मक बंध्यकरण विधि किस प्रकार गर्भाधान को रोकती है?",["युग्मक निर्माण को रोककर","युग्मक परिवहन (संचार) को रोककर","हार्मोन निर्माण बंद करके","गर्भाशय निकालकर"],1,"शल्यक्रिया से युग्मकों का परिवहन रुक जाता है (युग्मक निर्माण जारी रहता है), फलतः गर्भाधान नहीं होता।"],
+        ["पुरुषों में की जाने वाली बंध्यकरण शल्यक्रिया को विज्ञान की भाषा में क्या कहते हैं?",["टूबैक्टोमी","शुक्रवाहक-उच्छेदन (वासैक्टोमी)","उल्बवेधन","हिसटेरेक्टोमी"],1,"पुरुषों में बंध्यकरण को शुक्रवाहक-उच्छेदन (वासैक्टोमी) या पुरुष नसबंदी कहते हैं।"],
+        ["महिलाओं में की जाने वाली बंध्यकरण शल्यक्रिया को क्या कहा जाता है?",["वासैक्टोमी","डिंबवाहिनी (फैलोपी) नलिका उच्छेदन (टूबैक्टोमी)","एमीनोसेंटैसिस","IUI"],1,"महिलाओं में बंध्यकरण को डिंबवाहिनी नलिका उच्छेदन (टूबैक्टोमी) या महिला नसबंदी कहते हैं।"],
+        ["शुक्रवाहक-उच्छेदन (वासैक्टोमी) में किस संरचना का छोटा-सा भाग काटकर निकाल या बाँध दिया जाता है?",["मूत्रमार्ग","शुक्रवाहक (वास डेफेरेंस)","वृषण","अधिवृषण"],1,"वृषणकोष में छोटा चीरा लगाकर शुक्रवाहक का छोटा भाग काटकर बाँध दिया जाता है।"],
+        ["डिंबवाहिनी नलिका उच्छेदन (टूबैक्टोमी) में किस संरचना का छोटा-सा भाग काटकर बाँध दिया जाता है?",["अंडाशय","गर्भाशय","डिंबवाहिनी नली (फैलोपी नलिका)","योनि"],2,"उदर में छोटा चीरा लगाकर या योनि द्वारा फैलोपी नलिका का छोटा भाग निकाल या बाँध दिया जाता है।"],
+        ["वासैक्टोमी के लिए चीरा शरीर के किस भाग में लगाया जाता है?",["अंडकोष (वृषणकोष/स्क्रोटम) में","वक्ष में","कमर में","गर्दन में"],0,"वासैक्टोमी में वृषणकोष (स्क्रोटम) में छोटा चीरा लगाकर शुक्रवाहक को काटा व बाँधा जाता है।"],
+        ["टूबैक्टोमी की प्रक्रिया किस मार्ग से की जाती है?",["उदर में छोटा चीरा लगाकर अथवा योनि द्वारा","केवल वक्ष द्वारा","केवल मुँह द्वारा","त्वचा के नीचे"],0,"टूबैक्टोमी उदर में छोटे चीरे अथवा योनि मार्ग द्वारा की जाती है।"],
+        ["शल्यक्रियात्मक बंध्यकरण तकनीकों की प्रभावशीलता और प्रतिवर्तनीयता (पूर्वस्थिति में लाना) कैसी होती है?",["बहुत प्रभावशाली, पर पूर्वस्थिति में लाने की गुंजाइश बहुत कम","कम प्रभावशाली, आसानी से प्रतिवर्ती","दोनों कम","प्रभावशीलता शून्य"],0,"ये तकनीकें अत्यंत प्रभावी हैं, किंतु इनमें पूर्वस्थिति में लाने की गुंजाइश बहुत कम होती है।"],
+        ["वासैक्टोमी के बाद पुरुष के वीर्य के संबंध में क्या सत्य है?",["वीर्य निकलना बंद हो जाता है","वीर्य में शुक्रीय प्लाज्मा होता है लेकिन शुक्राणु नहीं होते","वीर्य में दोगुने शुक्राणु होते हैं","एंड्रोजन बनना बंद हो जाता है"],1,"सहायक ग्रंथियाँ शुक्रीय प्लाज्मा बनाती रहती हैं, बस शुक्रवाहक बंद होने से वीर्य में शुक्राणु नहीं पहुँचते।"],
+        ["टूबैक्टोमी के बाद स्त्री के शरीर में क्या जारी रहता है?",["अंडाशय में अंडोत्सर्ग और आर्तव चक्र सामान्य रूप से जारी रहते हैं","अंडाशय गायब हो जाता है","हार्मोन बंद हो जाते हैं","रजोनिवृत्ति तुरंत हो जाती है"],0,"टूबैक्टोमी केवल अंडाणु के परिवहन को रोकती है; अंडोत्सर्ग व आर्तव चक्र प्रभावित नहीं होते।"],
+        ["चित्र 3.4 (अ) तथा चित्र 3.4 (ब) क्रमशः किन शल्यक्रिया विधियों को दर्शाते हैं?",["शुक्रवाहिका-उच्छेदन (वासैक्टोमी) तथा डिंबवाहिनी नली-उच्छेदन (टूबैक्टोमी)","टूबैक्टोमी तथा वासैक्टोमी","कंडोम तथा कॉपर-टी","ZIFT तथा GIFT"],0,"चित्र 3.4 (अ) वासैक्टोमी और चित्र 3.4 (ब) टूबैक्टोमी को दर्शाता है।"],
+        ["अध्याय 3 के प्रथम पृष्ठ पर शीर्ष चित्र में 'Fallopian tubes cut and tied' किसे प्रदर्शित करता है?",["वासैक्टोमी","टूबैक्टोमी (डिंबवाहिनी नलिका उच्छेदन)","कॉपर-टी","MTP"],1,"फैलोपी नलिकाओं को काटकर बाँधना टूबैक्टोमी (महिला नसबंदी) को दर्शाता है।"],
+        ["जनसाधारण में वासैक्टोमी और टूबैक्टोमी को किस नाम से जाना जाता है?",["पुरुष या महिला नसबंदी","टेस्ट ट्यूब बेबी","उल्बवेधन","प्रसव"],0,"आम बोलचाल में इन्हें पुरुष नसबंदी और महिला नसबंदी कहा जाता है।"],
+        ["निम्नलिखित में से किस विधि की असफलता दर सबसे कम (प्रभावशीलता सर्वाधिक) है?",["आवधिक संयम","बाह्य स्खलन","बंध्यकरण (वासैक्टोमी/टूबैक्टोमी)","स्तनपान अनार्तव"],2,"शल्यक्रियात्मक बंध्यकरण लगभग स्थायी और सर्वाधिक प्रभावशाली विधि है।"],
+        ["क्या वासैक्टोमी के बाद पुरुष में शुक्राणुजनन रुक जाता है?",["हाँ","नहीं, वृषण में शुक्राणुजनन होता रहता है, केवल परिवहन रुकता है","केवल 1 साल तक","केवल लीडिग कोशिकाएँ रुकती हैं"],1,"वासैक्टोमी से युग्मक निर्माण नहीं रुकता, केवल उनका बाहर परिवहन अवरुद्ध होता है।"],
+        ["स्थायी गर्भनिरोधक के रूप में दंपति में से किसे बंध्यकरण कराना होता है?",["पुरुष और स्त्री दोनों को अनिवार्यतः","पुरुष या स्त्री में से किसी एक को","किसी को नहीं","केवल डॉक्टर को"],1,"पुरुष या स्त्री में से किसी एक के बंध्यकरण से गर्भाधान स्थायी रूप से रुक जाता है।"],
+        ["शल्यक्रियात्मक विधियों से क्या यौन संचारित रोगों (STIs) से बचाव होता है?",["हाँ","नहीं","केवल हेपेटाइटिस-बी से","केवल सिफिलिस से"],1,"बंध्यकरण केवल गर्भधारण रोकता है, यह यौन संचारित संक्रमणों से सुरक्षा नहीं देता।"],
+        ["अभ्यास प्रश्न 7 का मूल भाव: जनन ग्रंथि (वृषण/अंडाशय) को हटाना गर्भनिरोधक का विकल्प क्यों नहीं माना जा सकता?",["क्योंकि इससे आवश्यक लिंग हार्मोन समाप्त हो जाएँगे, यह अपरिवर्तनीय है और स्वास्थ्य व कामेच्छा पर गंभीर दुष्प्रभाव डालेगा","क्योंकि यह बहुत सस्ता है","क्योंकि इससे संतान जल्दी होती है","क्योंकि यह प्राकृतिक विधि है"],0,"जनन ग्रंथियाँ महत्वपूर्ण हार्मोन बनाती हैं; इन्हें हटाना स्थायी अक्षमता व हार्मोन असंतुलन पैदा करेगा, अतः यह गर्भनिरोधक नहीं है।"],
+        ["निम्नलिखित में से किस विधि में पुनर्व्युत्क्रमण (रिवर्सिबिलिटी) की संभावना सबसे कम होती है?",["कंडोम","कॉपर-टी","गर्भनिरोधक गोलियाँ","टूबैक्टोमी एवं वासैक्टोमी"],3,"शल्यक्रिया विधियों में पूर्वस्थिति में लाने की गुंजाइश बहुत ही कम होती है।"],
+        ["वासैक्टोमी में किस वाहिनी को काटा और बाँधा जाता है?",["मूत्रवाहिनी","शुक्रवाहक","अधिवृषण","स्खलनीय वाहिनी"],1,"चित्र 3.4 (अ) में स्पष्ट रूप से 'शुक्रवाहक बाँधा और कटा हुआ' नामांकित है।"],
+        ["टूबैक्टोमी में किस नलिका को काटा और बाँधा जाता है?",["फैलोपी नलिकाएँ (अंडवाहिनियाँ)","गर्भाशय ग्रीवा","मूत्रवाहिनी","दुग्ध वाहिनी"],0,"चित्र 3.4 (ब) में 'फैलोपी नलिकाएँ बाँधी और काटी हुई' नामांकित है।"],
+        ["गर्भनिरोध की कौन-सी श्रेणी प्राकृतिक प्रक्रिया जनन के विरुद्ध होकर भी जनसंख्या नियंत्रण में बड़ी भूमिका निभा रही है?",["गर्भनिरोधक विधियों का व्यापक उपयोग","उल्बवेधन","बाल विवाह","निरक्षरता"],0,"एनसीईआरटी के अनुसार गर्भनिरोधक विधियों ने अनियंत्रित जनसंख्या वृद्धि को रोकने में महत्वपूर्ण भूमिका निभाई है।"],
+        ["अस्थायी और प्रतिवर्ती गर्भनिरोधक की श्रेणी में निम्नलिखित में से कौन नहीं आता?",["कंडोम","IUD","सहेली गोली","टूबैक्टोमी"],3,"टूबैक्टोमी एक स्थायी (लगभग अपरिवर्तनीय) शल्यक्रिया विधि है।"],
+
+        // 56-100: सगर्भता का चिकित्सीय समापन (MTP) (3.3)
+        ["गर्भावस्था पूर्ण होने से पहले जानबूझकर या स्वैच्छिक रूप से गर्भ के समापन को क्या कहते हैं?",["प्रसव","प्रेरित गर्भपात या चिकित्सीय सगर्भता समापन (MTP)","अंतर्रोपण","बंध्यकरण"],1,"स्वैच्छिक रूप से गर्भ समापन को प्रेरित गर्भपात या MTP (मेडिकल टर्मिनेशन ऑफ प्रेग्नेंसी) कहते हैं।"],
+        ["MTP का पूरा नाम क्या है?",["मेडिकल ट्रीटमेंट ऑफ प्रेग्नेंसी","मेडिकल टर्मिनेशन ऑफ प्रेग्नेंसी","मैटरनल टेस्टिंग प्रोसेस","मंथली टाइम पीरियड"],1,"MTP = मेडिकल टर्मिनेशन ऑफ प्रेग्नेंसी (सगर्भता का चिकित्सीय समापन)।"],
+        ["पूरी दुनिया में प्रतिवर्ष लगभग कितने चिकित्सीय सगर्भता समापन (MTP) कराए जाते हैं?",["4.5 से 5 लाख","45 से 50 मिलियन (4.5–5 करोड़)","10 करोड़","1 करोड़"],1,"पूरी दुनिया में हर साल लगभग 45 से 50 मिलियन MTP कराए जाते हैं।"],
+        ["प्रतिवर्ष विश्व में होने वाले MTP संसार भर की कुल सगर्भताओं का लगभग कितना भाग हैं?",["1/2 भाग","1/5 भाग (20%)","1/10 भाग","1/100 भाग"],1,"45–50 मिलियन MTP विश्व की कुल सगर्भताओं का लगभग 1/5 भाग हैं।"],
+        ["भारत सरकार ने चिकित्सीय सगर्भता समापन (MTP) को किस वर्ष कानूनी स्वीकृति प्रदान की थी?",["1951 ई.","1964 ई.","1971 ई.","2001 ई."],2,"भारत सरकार ने इसके दुरुपयोग को रोकने हेतु सख्त शर्तों के साथ 1971 ई. में MTP को कानूनी स्वीकृति दी।"],
+        ["भारत में MTP कानून में सख्त प्रतिबंध क्यों लगाए गए?",["अंधाधुंध और गैरकानूनी मादा भ्रूण हत्या तथा भेदभाव को रोकने के लिए","जनसंख्या बढ़ाने के लिए","अस्पताल बंद करने के लिए","विवाह रोकने के लिए"],0,"अंधाधुंध व गैरकानूनी मादा भ्रूण हत्या और लिंग भेदभाव रोकने हेतु कड़े प्रतिबंध बनाए गए।"],
+        ["MTP किन स्थितियों में कराया जाना चिकित्सीय व कानूनी रूप से उचित है?",["लापरवाहीपूर्ण असुरक्षित संबंध या गर्भनिरोधक असफल रहने से अनचाही सगर्भता","बलात्कार के कारण हुई सगर्भता","जब सगर्भता जारी रखना माँ या भ्रूण या दोनों के लिए घातक हो","उपरोक्त सभी"],3,"इन सभी विशेष व आवश्यक परिस्थितियों में MTP कराया जाता है।"],
+        ["सगर्भता की किस अवधि तक कराया गया MTP अपेक्षाकृत काफी सुरक्षित माना जाता है?",["पहली तिमाही (सगर्भता के 12 सप्ताह तक)","दूसरी तिमाही (24 सप्ताह के बाद)","आठवें माह में","नौवें माह में"],0,"पहली तिमाही अर्थात् 12 सप्ताह तक की अवधि में MTP अपेक्षाकृत सुरक्षित होता है।"],
+        ["दूसरी तिमाही में कराया जाने वाला गर्भपात कैसा होता है?",["पूर्णतः सुरक्षित","बहुत ही संकटपूर्ण एवं घातक","बिना किसी जोखिम के","अत्यंत सरल"],1,"पहली तिमाही के बाद द्वितीय तिमाही में गर्भपात बहुत ही संकटपूर्ण एवं घातक होता है।"],
+        ["भारत सरकार द्वारा सगर्भता का चिकित्सीय समापन (संशोधन) अधिनियम किस वर्ष अधिनियमित किया गया (पृष्ठ 7 बॉक्स)?",["1991","2005","2017","2025"],2,"एनसीईआरटी पृष्ठ 7 के बॉक्स के अनुसार भारत सरकार ने MTP (संशोधन) अधिनियम 2017 अधिनियमित किया।"],
+        ["MTP (संशोधन) अधिनियम 2017 के अनुसार गर्भावस्था के पहले 12 हफ्तों के भीतर गर्भ समापन के लिए कितने पंजीकृत चिकित्सकों की राय आवश्यक है?",["एक पंजीकृत चिकित्सक की","दो पंजीकृत चिकित्सकों की","पाँच चिकित्सकों की","किसी की नहीं"],0,"पहले 12 हफ्तों के भीतर कुछ निश्चित आधारों पर एक पंजीकृत चिकित्सक की राय पर गर्भ समाप्त किया जा सकता है।"],
+        ["MTP (संशोधन) अधिनियम 2017 के अनुसार यदि गर्भावस्था 12 हफ्तों से अधिक लेकिन 24 हफ्तों से कम हो, तो कितने पंजीकृत चिकित्सकों की एकराय आवश्यक है?",["एक","दो","तीन","चार"],1,"12 से 24 सप्ताह की अवधि में विशेष आधारों पर दो पंजीकृत चिकित्सकों की एकराय आवश्यक है।"],
+        ["MTP संशोधन अधिनियम 2017 में 12–24 सप्ताह के बीच MTP की अनुमति किन आधारों पर दी जाती है?",["गर्भवती महिला के जीवन, गंभीर शारीरिक चोट या शारीरिक-मानसिक स्वास्थ्य का खतरा","गंभीर शारीरिक व मानसिक असामान्यताओं या विकलांग बच्चे के जन्म का खतरा","उपरोक्त दोनों में से किसी आधार पर","भ्रूण के मादा होने पर"],2,"दोनों चिकित्सीय आधारों पर दो पंजीकृत चिकित्सकों की सहमति से अनुमति दी जाती है (लिंग के आधार पर कदापि नहीं)।"],
+        ["MTP (संशोधन) अधिनियम 2017 का मुख्य उद्देश्य क्या है?",["अनैच्छिक गर्भपात, मातृ मृत्युदर और विकृतियों की घटनाओं को कम करना","मादा भ्रूण हत्या बढ़ाना","गर्भनिरोधक बंद करना","जनसंख्या बढ़ाना"],0,"अनैच्छिक/असुरक्षित गर्भपात, मातृ मृत्युदर और विकृतियों को कम करने हेतु यह संशोधन लाया गया।"],
+        ["अधिकतर गैरकानूनी MTP अकुशल किन लोगों द्वारा कराए जाते हैं जो जानलेवा सिद्ध होते हैं?",["नीम-हकीमों (अप्रशिक्षित लोगों) द्वारा","पंजीकृत विशेषज्ञों द्वारा","वैज्ञानिकों द्वारा","अध्यापकों द्वारा"],0,"अकुशल नीम-हकीमों से कराए गए गैरकानूनी गर्भपात असुरक्षित व जानलेवा होते हैं।"],
+        ["शिशु के लिंग निर्धारण के लिए उल्बवेधन (एमीनोसेंटैसिस) का दुरुपयोग विशेष रूप से किन क्षेत्रों में अधिक देखा गया है?",["शहरी क्षेत्रों में","केवल जंगलों में","केवल द्वीपों में","विदेशों में नहीं"],0,"एनसीईआरटी पृष्ठ 8 के अनुसार लिंग निर्धारण हेतु उल्बवेधन का दुरुपयोग शहरी क्षेत्रों में अधिक देखा गया है।"],
+        ["भ्रूण के मादा होने का पता चलने पर MTP कराना कानून की दृष्टि से क्या है?",["पूरी तरह गैरकानूनी (अपराध)","कानूनी अधिकार","सामान्य चिकित्सा","सुरक्षित उपाय"],0,"मादा भ्रूण का पता लगाकर गर्भपात कराना पूरी तरह गैरकानूनी है और माँ व भ्रूण दोनों के लिए खतरनाक है।"],
+        ["MTP को कानूनी बनाने पर अनेक देशों में बहस क्यों जारी है?",["क्योंकि इससे भावनात्मक, नैतिक, धार्मिक एवं सामाजिक पहलू जुड़े हैं","क्योंकि यह बहुत सस्ता है","क्योंकि डॉक्टर कम हैं","क्योंकि दवा उपलब्ध नहीं है"],0,"भावनात्मक, नैतिक, धार्मिक और सामाजिक पहलुओं के कारण कई देशों में MTP पर बहस चलती रहती है।"],
+        ["असुरक्षित व गैरकानूनी गर्भपातों को रोकने के लिए क्या आवश्यक है?",["असुरक्षित मैथुन से बचाव हेतु प्रभावी परामर्श सेवाएँ","गैरकानूनी गर्भपात की जान के जोखिम की जागरूकता","अधिक से अधिक सुरक्षित चिकित्सा सुविधाएँ उपलब्ध कराना","उपरोक्त सभी"],3,"इन तीनों कदमों से गैरकानूनी व असुरक्षित गर्भपातों को रोका जा सकता है।"],
+        ["क्या MTP जनसंख्या नियंत्रण का प्राथमिक या सामान्य गर्भनिरोधक साधन है?",["हाँ, इसे हर बार उपयोग करना चाहिए","नहीं, यह केवल अनचाही/जोखिमपूर्ण सगर्भता समाप्त करने का चिकित्सीय उपाय है","यह एक प्राकृतिक विधि है","यह एक IUD है"],1,"MTP गर्भनिरोधक नहीं है बल्कि विशेष परिस्थितियों में गर्भ समापन की चिकित्सीय प्रक्रिया है।"],
+        ["क्या गर्भपात बिना किसी हस्तक्षेप के स्वतः भी हो सकता है?",["हाँ, गर्भपात स्वतः (स्वाभाविक) भी हो सकता है","नहीं, यह कभी स्वतः नहीं होता","केवल औषधि से होता है","केवल शल्यक्रिया से होता है"],0,"अभ्यास प्रश्न 11 (क) के अनुसार गर्भपात स्वतः (मिसकैरेज) भी हो सकता है।"],
+        ["MTP की सुरक्षा की दृष्टि से 'पहली तिमाही' कितने सप्ताह तक मानी जाती है?",["4 सप्ताह","8 सप्ताह","12 सप्ताह","16 सप्ताह"],2,"पहली तिमाही 12 सप्ताह (लगभग 3 माह) तक की होती है।"],
+        ["MTP अधिनियम 1971 के अंतर्गत किस कार्य को रोकने पर विशेष बल दिया गया?",["गैरकानूनी मादा भ्रूण हत्या","टीकाकरण","स्तनपान","रक्ताधान"],0,"सख्त शर्तों के साथ मादा भ्रूण हत्या और दुरुपयोग को रोकना मुख्य लक्ष्य था।"],
+        ["यदि किसी महिला को गर्भनिरोधक असफल होने के कारण 8 सप्ताह की अनचाही सगर्भता हो, तो MTP की स्थिति क्या होगी?",["पहली तिमाही होने से 1 पंजीकृत चिकित्सक की राय पर सुरक्षित रूप से संभव","पूर्णतः असंभव","बिना डॉक्टर के घर पर संभव","केवल 24 सप्ताह बाद संभव"],0,"12 सप्ताह से कम अवधि में 1 पंजीकृत चिकित्सक की राय पर सुरक्षित MTP किया जा सकता है।"],
+        ["यदि किसी भ्रूण में 18वें सप्ताह में गंभीर शारीरिक विकृति पाई जाए, तो MTP 2017 अधिनियम के तहत क्या नियम है?",["1 चिकित्सक की राय पर्याप्त है","2 पंजीकृत चिकित्सकों की एकराय से MTP की अनुमति है","MTP बिल्कुल नहीं हो सकता","नीम-हकीम से करा सकते हैं"],1,"12 से 24 सप्ताह के बीच गंभीर विकृति होने पर 2 पंजीकृत चिकित्सकों की एकराय आवश्यक है।"],
+        ["दूसरी तिमाही में MTP अधिक घातक क्यों होता है?",["क्योंकि तब तक भ्रूण मातृ ऊतकों (अपरा) से गहराई से जुड़ चुका होता है और बड़ा हो जाता है","क्योंकि तब तक अंडोत्सर्ग नहीं होता","क्योंकि तब तक निषेचन नहीं होता","क्योंकि तब तक युग्मनज 2 कोशिका का होता है"],0,"12 सप्ताह के बाद भ्रूण काफी विकसित होकर मातृ ऊतकों से मजबूती से जुड़ जाता है, जिससे अत्यधिक रक्तस्राव व जान का खतरा बढ़ता है।"],
+        ["उल्बवेधन तकनीक का सही उपयोग क्या है?",["भ्रूण का लिंग जानना","भ्रूण के आनुवंशिक/उपापचयी विकारों की जाँच करना","गर्भपात करना","अंडोत्सर्ग कराना"],1,"उल्बवेधन का वैध उपयोग डाउन सिंड्रोम, हीमोफीलिया, सिकल सेल एनीमिया आदि आनुवंशिक रोगों का पता लगाना है।"],
+        ["निम्नलिखित में से किस विकार का पता उल्बवेधन से नहीं लगाया जाता?",["डाउन सिंड्रोम","हीमोफीलिया","सिकल सेल एनीमिया","पीलिया (संक्रामक वायरल)"],3,"उल्बवेधन मुख्यतः गुणसूत्रीय व आनुवंशिक विकारों (जैसे डाउन सिंड्रोम, हीमोफीलिया, सिकल सेल एनीमिया) की जाँच हेतु है।"],
+        ["भारत में अवैध मादा भ्रूण हत्या का सीधा नकारात्मक परिणाम समाज में क्या हो रहा है?",["स्त्री-पुरुष लिंग अनुपात में खतरनाक गिरावट","जनसंख्या वृद्धि रुकना","शिक्षा बढ़ना","मातृ स्वास्थ्य सुधरना"],0,"मादा भ्रूण हत्या से बालिकाओं की संख्या घटती है और समाज का लिंग अनुपात बिगड़ता है।"],
+        ["गर्भावस्था के 24 सप्ताह कितने महीनों के लगभग बराबर होते हैं?",["2 माह","3 माह","6 माह","9 माह"],2,"24 सप्ताह = लगभग 6 माह (दूसरी तिमाही का अंत)।"],
+        ["सगर्भता समापन के लिए वैधानिक रूप से कौन अधिकृत है?",["पंजीकृत चिकित्सक","केवल दाई","नीम-हकीम","कोई भी दवा विक्रेता"],0,"केवल पंजीकृत एवं प्रशिक्षित चिकित्सक ही वैधानिक रूप से MTP कर सकते हैं।"],
+        ["पृष्ठ 7 के अनुसार निम्नलिखित में से कौन-सा लक्षण गर्भनिरोधक का संभावित दुष्प्रभाव नहीं है?",["मतली","उदरीय पीड़ा","अनियमित आर्तव रक्तस्राव","सिकल सेल एनीमिया"],3,"सिकल सेल एनीमिया एक आनुवंशिक रोग है, गर्भनिरोधक का दुष्प्रभाव नहीं।"],
+        ["असुरक्षित सहवास के 48 घंटे बाद गर्भधारण से बचने के लिए निम्नलिखित में से कौन-सा सही कदम है?",["आपातकालिक गर्भनिरोधक (प्रोजेस्टोजन/संयोजन या IUD) लेना","12 सप्ताह तक इंतजार कर MTP कराना","आवधिक संयम","टूबैक्टोमी"],0,"72 घंटे के भीतर आपातकालिक गर्भनिरोधक सबसे सुरक्षित व प्रभावी विकल्प है।"],
+        ["निम्नलिखित में से कौन-सी विधि केवल महिलाओं द्वारा ही अपनाई जा सकती है?",["कंडोम","वासैक्टोमी","सहेली, अंतर्रोप, IUD व टूबैक्टोमी","बाह्य स्खलन"],2,"सहेली, अंतर्रोप, IUD और टूबैक्टोमी केवल महिलाओं के लिए हैं।"],
+        ["निम्नलिखित में से कौन-सी विधियाँ केवल पुरुषों द्वारा अपनाई जाती हैं?",["वासैक्टोमी एवं बाह्य स्खलन","IUD एवं सहेली","टूबैक्टोमी एवं अंतर्रोप","डायाफ्रॉम एवं वॉल्ट"],0,"शुक्रवाहक-उच्छेदन (वासैक्टोमी) और बाह्य स्खलन पुरुषों से संबंधित हैं।"],
+        ["यदि किसी दंपति के दो बच्चे हो चुके हैं और वे आगे कोई बच्चा नहीं चाहते, तो डॉक्टर किस स्थायी उपाय की सलाह देंगे?",["आवधिक संयम","बंध्यकरण (वासैक्टोमी या टूबैक्टोमी)","आपातकालिक गोली","उल्बवेधन"],1,"परिवार पूर्ण होने पर स्थायी विधि के रूप में बंध्यकरण सुझाया जाता है।"],
+        ["यदि कोई नवविवाहित दंपति 2–3 वर्ष तक बच्चा नहीं चाहता और STI से भी सुरक्षित रहना चाहता है, तो कौन-सा उपाय उत्तम है?",["वासैक्टोमी","कंडोम","टूबैक्टोमी","MTP"],1,"कंडोम प्रतिवर्ती है, दुष्प्रभाव रहित है और STI से भी सुरक्षा देता है।"],
+        ["MTP को प्रेरित गर्भपात क्यों कहा जाता है?",["क्योंकि यह स्वतः नहीं होता, बल्कि जानबूझकर या स्वैच्छिक रूप से चिकित्सीय हस्तक्षेप द्वारा कराया जाता है","क्योंकि यह 9वें माह में होता है","क्योंकि यह केवल पुरुषों में होता है","क्योंकि यह प्राकृतिक प्रसव है"],0,"स्वैच्छिक रूप से कराए जाने के कारण इसे प्रेरित गर्भपात कहते हैं।"],
+        ["MTP संशोधन अधिनियम 2017 के तहत 24 सप्ताह के बाद सामान्यतः MTP की अनुमति क्यों नहीं होती?",["क्योंकि तब तक भ्रूण अत्यधिक विकसित हो चुका होता है और गर्भपात अत्यंत घातक हो जाता है","क्योंकि तब तक भ्रूण बनता नहीं","क्योंकि तब अंडोत्सर्ग होता है","कोई कारण नहीं"],0,"द्वितीय तिमाही के बाद गर्भपात माँ के जीवन के लिए अत्यंत संकटपूर्ण व घातक होता है।"],
+        ["लेवल 2 का अंतिम प्रश्न: विश्व भर में होने वाले 45–50 मिलियन वार्षिक MTP में भारत का 1971 का कानून किस उद्देश्य से लाया गया?",["असुरक्षित व गैरकानूनी गर्भपात तथा मादा भ्रूण हत्या पर रोक लगाने हेतु","गर्भपात को बढ़ावा देने हेतु","जनसंख्या बढ़ाने हेतु","केवल विदेशियों के लिए"],0,"1971 के कानून का उद्देश्य सख्त शर्तों के तहत सुरक्षित MTP सुनिश्चित करना व गैरकानूनी मादा भ्रूण हत्या रोकना था।"]
+      ],
+
+      /* ======================== लेवल 3 (100 प्रश्न) ======================== */
+      3: [
+        // 1-50: यौन संचारित संक्रमण (STI / VD / RTI) (3.4)
+        ["वे रोग या संक्रमण जो मैथुन (यौन संबंध) द्वारा संचारित होते हैं, उन्हें सामूहिक रूप से क्या कहा जाता है?",["यौन संचारित संक्रमण (STI)","रतिजरोग (VD)","जनन मार्ग संक्रमण (RTI)","उपरोक्त सभी"],3,"इन्हें सामूहिक रूप से यौन संचारित संक्रमण (STI), रतिजरोग (VD) या जनन मार्ग संक्रमण (RTI) कहा जाता है।"],
+        ["निम्नलिखित में से कौन-से रोग सामान्य यौन संचारित संक्रमणों (STIs) के उदाहरण हैं?",["सुजाक (गोनोरिया) व सिफिलिस","जननिक परिसर्प व क्लेमिडियता","ट्राइकोमोनसता, लैंगिक मस्से, यकृतशोथ-बी व HIV/एड्स","उपरोक्त सभी"],3,"एनसीईआरटी पृष्ठ 8 के अनुसार ये सभी सामान्य यौन संचारित रोग हैं।"],
+        ["सभी यौन संचारित संक्रमणों में सर्वाधिक चर्चित एवं घातक संक्रमण कौन-सा है?",["ट्राइकोमोनसता","एचआईवी (HIV) / एड्स","क्लेमिडियता","सुजाक"],1,"एनसीईआरटी के अनुसार इन सबमें एचआईवी (HIV) संक्रमण सर्वाधिक खतरनाक है।"],
+        ["यकृतशोथ-बी (हेपेटाइटिस-B) तथा HIV के संक्रमण यौन संबंध के अतिरिक्त अन्य किन माध्यमों से फैल सकते हैं?",["संक्रमित व्यक्ति के साथ साझी सुइयों व शल्यक्रिया औजारों से","संदूषित रक्ताधान (ब्लड ट्रांसफ्यूजन) से","संक्रमित माता से उसके गर्भस्थ शिशु में","उपरोक्त सभी"],3,"ये दोनों रोग साझी सुई, शल्य औजार, संदूषित रक्त तथा संक्रमित माता से गर्भस्थ शिशु में भी संचारित हो सकते हैं।"],
+        ["निम्नलिखित में से कौन-से तीन यौन संचारित संक्रमण पूरी तरह से उपचार योग्य नहीं हैं?",["यकृतशोथ-बी, जननिक परिसर्प (जेनाइटल हर्पीज) तथा HIV संक्रमण","सुजाक, सिफिलिस व क्लेमिडियता","ट्राइकोमोनसता, सुजाक व मस्से","सिफिलिस, ट्राइकोमोनसता व क्लेमिडियता"],0,"यकृतशोथ-बी, जननिक परिसर्प तथा HIV को छोड़कर बाकी सभी यौन रोग प्रारंभिक अवस्था में पूर्णतः उपचार योग्य हैं।"],
+        ["निम्नलिखित में से कौन-सा यौन संचारित रोग प्रारंभिक पहचान पर पूर्णतः उपचार योग्य है?",["HIV संक्रमण","यकृतशोथ-बी","जननिक परिसर्प","सुजाक (गोनोरिया)"],3,"सुजाक, सिफिलिस, क्लेमिडियता, ट्राइकोमोनसता आदि शुरुआती अवस्था में उचित इलाज से पूरी तरह ठीक हो जाते हैं।"],
+        ["यौन संचारित संक्रमणों के शुरुआती लक्षण सामान्यतः कैसे होते हैं?",["बहुत हल्के-फुल्के (गुप्तांग में खुजली, तरल स्राव, हल्का दर्द व सूजन)","तुरंत तेज बुखार व बेहोशी","बाल झड़ना","हड्डी टूटना"],0,"इनके शुरुआती लक्षण हल्के होते हैं—जननिक क्षेत्र में खुजली, तरल स्राव, हल्का दर्द व सूजन।"],
+        ["संक्रमित स्त्रियों में यौन संचारित संक्रमण का लंबे समय तक पता क्यों नहीं चल पाता?",["क्योंकि संक्रमित स्त्रियाँ प्रायः अलक्षणी (एसिम्प्टोमैटिक) हो सकती हैं","क्योंकि स्त्रियों में ये रोग नहीं होते","क्योंकि जांच मशीन नहीं है","क्योंकि ये 1 दिन में ठीक हो जाते हैं"],0,"संक्रमित स्त्रियों में अक्सर प्रारंभिक लक्षण प्रकट नहीं होते (अलक्षणी), जिससे लंबे समय तक पता नहीं चलता।"],
+        ["संक्रमित व्यक्ति समय पर STI की जाँच तथा उपचार क्यों नहीं कराते?",["प्रारंभिक लक्षण हल्के या अनुपस्थित होने के कारण","यौन संचारित संक्रमणों से जुड़े सामाजिक कलंक के डर के कारण","उपरोक्त दोनों कारणों से","क्योंकि दवाइयाँ स्वाद में कड़वी होती हैं"],2,"हल्के/अनुपस्थित लक्षण तथा सामाजिक कलंक का डर समय पर जाँच व उपचार में मुख्य बाधा हैं।"],
+        ["समय पर उपचार न कराने पर यौन संचारित संक्रमणों से आगे चलकर कौन-सी गंभीर जटिलताएँ हो सकती हैं?",["श्रोणि-शोथज रोग (PID) व बंध्यता","गर्भपात, मृतशिशु जन्म व अस्थानिक सगर्भता","जनन मार्ग का कैंसर","उपरोक्त सभी"],3,"अनुपचारित STI से PID, गर्भपात, मृतशिशु जन्म, अस्थानिक सगर्भता, बंध्यता अथवा जनन मार्ग कैंसर हो सकता है।"],
+        ["PID का पूरा नाम क्या है?",["पेल्विक इंफ्लेमेटरी डिजीज (श्रोणि-शोथज रोग)","पर्सनल इम्यूनिटी डिसऑर्डर","पब्लिक इंफेक्शन डेटा","प्राइमरी इंटरनल डिजीज"],0,"PID का अर्थ श्रोणि-शोथज रोग (Pelvic Inflammatory Disease) है।"],
+        ["अस्थानिक सगर्भता (एक्टोपिक प्रेग्नेंसी) का अर्थ क्या होता है?",["भ्रूण का गर्भाशय के सामान्य अंतःस्तर के अलावा कहीं और (जैसे अंडवाहिनी में) रोपित हो जाना","जुड़वाँ बच्चों का जन्म","सामान्य प्रसव","बंध्यता"],0,"गर्भाशय गुहा के बाहर (सामान्यतः अंडवाहिनी में) भ्रूण का रोपण अस्थानिक सगर्भता कहलाता है, जो STI की जटिलता हो सकती है।"],
+        ["एनसीईआरटी के अनुसार किस आयु वर्ग के लोगों में यौन संचारित संक्रमणों की घटनाएँ बहुत अधिक दर्ज की गई हैं?",["5 से 10 वर्ष","15 से 24 वर्ष","50 से 60 वर्ष","70 से 80 वर्ष"],1,"यद्यपि सभी अतिसंवेदनशील हैं, फिर भी 15 से 24 वर्ष के आयु वर्ग में इनकी घटनाएँ बहुत अधिक दर्ज की गई हैं।"],
+        ["यौन संचारित संक्रमणों से पूरी तरह मुक्त रहने के लिए एनसीईआरटी में दिए गए तीन सरल नियमों में कौन शामिल है?",["अनजान व्यक्ति या बहुत से साथियों के साथ यौन संबंध न रखना","मैथुन के समय सदैव कंडोम का इस्तेमाल करने की कोशिश करना","आशंका होने पर तुरंत योग्य डॉक्टर से जाँच व पूरा इलाज कराना","उपरोक्त सभी"],3,"इन तीन सरल नियमों का पालन करके STI से पूरी तरह बचा जा सकता है।"],
+        ["निम्नलिखित में से कौन-सा एक जीवाणुजनित यौन संचारित रोग है?",["सुजाक (गोनोरिया) एवं सिफिलिस","HIV / एड्स","यकृतशोथ-बी","जननिक परिसर्प"],0,"सुजाक (Neisseria gonorrhoeae), सिफिलिस (Treponema pallidum) और क्लेमिडियता जीवाणुजनित हैं।"],
+        ["निम्नलिखित में से कौन-सा एक प्रोटोजोआ जनित यौन संचारित संक्रमण है?",["ट्राइकोमोनसता (ट्राइकोमोनिएसिस)","सिफिलिस","सुजाक","यकृतशोथ-बी"],0,"ट्राइकोमोनसता प्रोटोजोआ (Trichomonas vaginalis) से होता है।"],
+        ["निम्नलिखित में से कौन-सा एक विषाणु (वायरस) जनित यौन संचारित रोग है?",["यकृतशोथ-बी, जननिक परिसर्प, लैंगिक मस्से व HIV/एड्स","केवल सुजाक","केवल सिफिलिस","केवल ट्राइकोमोनसता"],0,"हेपेटाइटिस-B, जेनाइटल हर्पीज, जेनाइटल वार्ट्स (लैंगिक मस्से) तथा HIV सभी विषाणुजनित हैं।"],
+        ["यदि कोई व्यक्ति संक्रमित सुई का साझा उपयोग करता है, तो उसे निम्नलिखित में से किन रोगों का गंभीर खतरा रहता है?",["यकृतशोथ-बी तथा HIV","केवल ट्राइकोमोनसता","केवल मस्से","केवल PID"],0,"एनसीईआरटी के अनुसार यकृतशोथ-बी व HIV साझी सुई और संदूषित रक्ताधान से भी फैल सकते हैं।"],
+        ["STI से संबंधित 'VD' का पूरा नाम क्या है?",["वेनेरियल डिजीज (रतिजरोग)","वायरल डिसऑर्डर","वैक्सीन डोज","वाइटल डेटा"],0,"VD = वेनेरियल डिजीज (रतिजरोग)।"],
+        ["'RTI' का पूरा नाम जनन स्वास्थ्य के संदर्भ में क्या है?",["राइट टू इंफॉर्मेशन","रिप्रोडक्टिव ट्रैक्ट इंफेक्शन (जनन मार्ग संक्रमण)","रेस्पिरेटरी ट्रैक्ट इंफेक्शन","रैपिड टेस्ट इंडेक्स"],1,"जनन स्वास्थ्य में RTI का अर्थ जनन मार्ग संक्रमण (Reproductive Tract Infection) है।"],
+        ["HIV/एड्स के बारे में कक्षा 12 एनसीईआरटी जीव विज्ञान के किस अध्याय में विस्तार से चर्चा की गई है (पृष्ठ 8 के अनुसार)?",["अध्याय 1","अध्याय 4","अध्याय 8 (मानव स्वास्थ्य तथा रोग)","अध्याय 12"],2,"पृष्ठ 8 पर स्पष्ट उल्लेख है कि एचआईवी संक्रमण के बारे में पुस्तक के आठवें अध्याय में विस्तार से चर्चा की गई है।"],
+        ["लैंगिक मस्से (जेनाइटल वार्ट्स) किस श्रेणी का रोग है?",["आनुवंशिक रोग","यौन संचारित संक्रमण (STI)","कमी से होने वाला रोग","हार्मोनल विकार"],1,"लैंगिक मस्से एक सामान्य यौन संचारित संक्रमण है।"],
+        ["यदि किसी व्यक्ति को गुप्तांग में खुजली, तरल स्राव या हल्का दर्द महसूस हो, तो उसे सबसे पहले क्या करना चाहिए?",["शर्म के कारण छिपाना चाहिए","तुरंत प्रारंभिक जाँच के लिए किसी योग्य डॉक्टर से मिलना और पूरा इलाज कराना चाहिए","नीम-हकीम से दवा लेनी चाहिए","अपने आप ठीक होने का इंतजार करना चाहिए"],1,"प्रारंभिक अवस्था में पहचान व पूर्ण उपचार से अधिकांश यौन रोग पूरी तरह ठीक हो जाते हैं।"],
+        ["यौन संचारित संक्रमण स्वस्थ समाज के लिए खतरा क्यों माने जाते हैं?",["क्योंकि ये PID, बंध्यता, मृतशिशु जन्म, कैंसर और एड्स जैसी जानलेवा जटिलताएँ पैदा करते हैं","क्योंकि ये केवल बुजुर्गों को होते हैं","क्योंकि इनका कोई लक्षण नहीं होता","क्योंकि ये हवा से फैलते हैं"],0,"इनसे गंभीर जनन जटिलताएँ और जीवन का खतरा पैदा होता है, अतः आरसीएच कार्यक्रम में इनकी पहचान व उपचार को प्रमुखता दी गई है।"],
+        ["गर्भवती संक्रमित माता से गर्भस्थ शिशु में कौन-से यौन संचारित संक्रमण स्थानांतरित हो सकते हैं?",["यकृतशोथ-बी तथा HIV","केवल जुकाम","केवल मलेरिया","केवल अस्थमा"],0,"संदूषित रक्त या संक्रमित माता से गर्भस्थ शिशु में हेपेटाइटिस-B व HIV संचारित हो सकते हैं।"],
+        ["निम्नलिखित में से किस यौन रोग का पूरा इलाज संभव नहीं है यद्यपि दवाओं से इसे नियंत्रित किया जा सकता है?",["सुजाक","सिफिलिस","जननिक परिसर्प (जेनाइटल हर्पीज)","क्लेमिडियता"],2,"तीन रोग—यकृतशोथ-बी, जननिक परिसर्प व HIV—पूर्णतः उपचार योग्य नहीं हैं।"],
+        ["रक्ताधान (ब्लड ट्रांसफ्यूजन) से पहले रक्त की जाँच किस खतरनाक STI से बचाव हेतु अनिवार्य है?",["HIV तथा यकृतशोथ-बी","केवल ट्राइकोमोनसता","केवल मस्से","केवल क्लेमिडियता"],0,"संदूषित रक्ताधान द्वारा HIV और यकृतशोथ-बी का संचरण हो सकता है।"],
+        ["निम्नलिखित में से कौन-सी जटिलता अनुपचारित STI का परिणाम नहीं है?",["श्रोणि-शोथज रोग (PID)","अस्थानिक सगर्भता","बंध्यता","डाउन सिंड्रोम"],3,"डाउन सिंड्रोम एक गुणसूत्रीय विकार है, न कि STI की जटिलता।"],
+        ["एक ऐसे व्यक्ति को जो एक से अधिक अनजान साथियों से असुरक्षित यौन संबंध रखता है, किसका सर्वाधिक जोखिम है?",["यौन संचारित संक्रमण (STI) व HIV का","डाउन सिंड्रोम का","हीमोफीलिया का","सिकल सेल एनीमिया का"],0,"अनजान या अनेक साथियों के साथ असुरक्षित सहवास STI व HIV का प्रमुख कारण है।"],
+        ["क्या किसी STI का इलाज अधूरा छोड़ देना सुरक्षित है?",["हाँ, लक्षण कम होते ही दवा बंद कर दें","नहीं, रोग का पता चलने पर योग्य डॉक्टर की सलाह से पूरा इलाज कराना आवश्यक है","दवा लेने की जरूरत नहीं","केवल एक दिन दवा लें"],1,"अधूरा इलाज संक्रमण को जटिल बना सकता है; पूरा इलाज कराना अनिवार्य है।"],
+        ["निम्नलिखित में से कौन-सा युग्म 'पूर्णतः उपचार योग्य STI' को दर्शाता है?",["सुजाक व सिफिलिस","HIV व जननिक परिसर्प","यकृतशोथ-बी व HIV","जननिक परिसर्प व यकृतशोथ-बी"],0,"सुजाक, सिफिलिस, क्लेमिडियता व ट्राइकोमोनसता प्रारंभिक अवस्था में पूर्णतः उपचार योग्य हैं।"],
+        ["निम्नलिखित में से कौन-सा युग्म 'गैर-पूर्णतः उपचार योग्य (लाइलाज) STI' को दर्शाता है?",["सुजाक व क्लेमिडियता","यकृतशोथ-बी व जननिक परिसर्प","सिफिलिस व ट्राइकोमोनसता","सुजाक व ट्राइकोमोनसता"],1,"यकृतशोथ-बी, जननिक परिसर्प तथा HIV पूर्णतः उपचार योग्य नहीं हैं।"],
+        ["शल्यक्रिया के औजारों को भली-भाँति विसंक्रमित (स्टरलाइज) करना किन संक्रमणों से बचने के लिए अत्यंत आवश्यक है?",["यकृतशोथ-बी तथा HIV","केवल हीमोफीलिया","केवल सिकल सेल एनीमिया","केवल बंध्यता"],0,"संक्रमित शल्यक्रिया औजारों के साझा प्रयोग से हेपेटाइटिस-B व HIV फैल सकते हैं।"],
+        ["आरसीएच (RCH) कार्यक्रम के अंतर्गत यौन संचारित संक्रमणों के लिए किस बात को प्रमुखता दी गई है?",["प्रारंभिक अवस्था में पहचान तथा रोग का उचित उपचार","रोगियों का सामाजिक बहिष्कार","जाँच पर रोक","लक्षण छिपाना"],0,"प्रारंभिक पहचान व उचित उपचार को RCH कार्यक्रम में प्रमुखता दी गई है।"],
+        ["'मृतशिशु जन्म' (स्टिल बर्थ) किसका एक गंभीर परिणाम हो सकता है?",["समय पर उपचार न कराए गए यौन संचारित संक्रमणों का","स्तनपान का","टीकाकरण का","संतुलित आहार का"],0,"अनुपचारित STI की जटिलताओं में गर्भपात व मृतशिशु जन्म शामिल हैं।"],
+        ["'जनन मार्ग का कैंसर' किस कारण से उत्पन्न जटिलताओं में शामिल है?",["लंबे समय तक अनुपचारित यौन संचारित संक्रमणों के कारण","कंडोम के उपयोग से","स्तनपान से","आवधिक संयम से"],0,"पृष्ठ 8 के अनुसार अनुपचारित STI से जनन मार्ग का कैंसर भी हो सकता है।"],
+        ["15–24 वर्ष के युवाओं को STI के प्रति विशेष सावधानी क्यों रखनी चाहिए?",["क्योंकि इस आयु वर्ग में इन संक्रमणों की घटनाएँ सर्वाधिक दर्ज की गई हैं","क्योंकि इस उम्र में डॉक्टर नहीं मिलते","क्योंकि इस उम्र में कंडोम काम नहीं करता","क्योंकि केवल इसी उम्र में रोग होता है"],0,"15–24 वर्ष आयु वर्ग में STI के मामले सबसे अधिक देखे गए हैं।"],
+        ["'सामाजिक कलंक का डर' यौन स्वास्थ्य को कैसे प्रभावित करता है?",["यह संक्रमित व्यक्ति को समय पर जाँच और इलाज कराने से रोकता है","यह रोग को ठीक करता है","यह जागरूकता बढ़ाता है","यह प्रतिरक्षा बढ़ाता है"],0,"कलंक के डर से लोग जाँच नहीं कराते और रोग जटिल अवस्था में पहुँच जाता है।"],
+        ["क्या कॉपर-टी या सहेली गोली का उपयोग यौन संचारित संक्रमणों को रोक सकता है?",["हाँ","नहीं, वे केवल गर्भधारण रोकते हैं; STI से बचाव हेतु कंडोम आवश्यक है","केवल HIV को","केवल सुजाक को"],1,"केवल रोधक साधन कंडोम ही गर्भधारण के साथ-साथ STI से बचाव करता है।"],
+        ["निम्नलिखित में से कौन-सा लक्षण STI के प्रारंभिक लक्षणों में शामिल नहीं है?",["जननिक क्षेत्र में खुजली","तरल स्राव आना","हल्का दर्द एवं सूजन","हृदय की धड़कन रुकना"],3,"खुजली, तरल स्राव, हल्का दर्द व सूजन STI के शुरुआती हल्के लक्षण हैं।"],
+        ["सुजाक (गोनोरिया) किस प्रकार का रोग है?",["यौन संचारित संक्रमण","आनुवंशिक विकार","पोषण अभाव रोग","स्वप्रतिरक्षी रोग"],0,"सुजाक एक प्रमुख यौन संचारित संक्रमण है जो प्रारंभिक उपचार से ठीक हो जाता है।"],
+        ["क्लेमिडियता (Chlamydiasis) के बारे में क्या सत्य है?",["यह एक यौन संचारित संक्रमण है जो प्रारंभिक अवस्था में पूर्णतः उपचार योग्य है","यह लाइलाज है","यह केवल साझी सुई से होता है","यह एक गर्भनिरोधक है"],0,"क्लेमिडियता प्रारंभिक पहचान व इलाज से पूर्णतः ठीक होने वाला STI है।"],
+        ["सिफिलिस किस श्रेणी के अंतर्गत आता है?",["उपचार योग्य यौन संचारित संक्रमण","लाइलाज विषाणु रोग","आनुवंशिक रोग","गर्भनिरोधक विधि"],0,"सिफिलिस शुरुआती अवस्था में उचित उपचार से पूर्णतः ठीक हो जाने वाला STI है।"],
+        ["ट्राइकोमोनसता का संचरण मुख्यतः कैसे होता है?",["मैथुन (यौन संपर्क) द्वारा","वायु द्वारा","मच्छर द्वारा","दूषित भोजन द्वारा"],0,"ट्राइकोमोनसता एक यौन संचारित संक्रमण है।"],
+        ["यकृतशोथ-बी (हेपेटाइटिस-B) शरीर के किस प्रमुख अंग को मुख्यतः प्रभावित करता है?",["यकृत (लीवर)","फेफड़े","कान","आँख"],0,"यकृतशोथ-बी नाम से ही स्पष्ट है कि यह यकृत (लीवर) का संक्रमण है जो यौन व रक्त मार्ग से फैलता है।"],
+        ["जननिक परिसर्प को अंग्रेजी में क्या कहा जाता है?",["जेनाइटल हर्पीज","जेनाइटल वार्ट्स","गोनोरिया","सिफिलिस"],0,"जननिक परिसर्प का अंग्रेजी नाम जेनाइटल हर्पीज है।"],
+        ["लैंगिक मस्से को अंग्रेजी में क्या कहा जाता है?",["जेनाइटल हर्पीज","जेनाइटल वार्ट्स","ट्राइकोमोनिएसिस","क्लेमिडिएसिस"],1,"लैंगिक मस्से को अंग्रेजी में जेनाइटल वार्ट्स कहते हैं।"],
+        ["संक्रमित व्यक्ति के साथ हाथ मिलाने या साथ भोजन करने से क्या HIV या यकृतशोथ-बी फैलता है?",["हाँ","नहीं, ये यौन संपर्क, संदूषित रक्त, साझी सुई या संक्रमित माँ से शिशु में फैलते हैं","केवल सर्दियों में","केवल गर्मियों में"],1,"ये सामान्य सामाजिक संपर्क से नहीं फैलते।"],
+        ["STI से बचाव का सबसे सरल, सुरक्षित व व्यावहारिक उपाय क्या है?",["संयम/एकविवाह, कंडोम का उपयोग एवं शंका होने पर तुरंत चिकित्सीय जाँच","अंधविश्वास","लक्षण छिपाना","दवा स्वयं चुनना"],0,"एनसीईआरटी के तीनों नियमों का पालन ही सर्वोत्तम बचाव है।"],
+        ["आरटीआई (RTI), वीडी (VD) तथा एसटीआई (STI) में क्या संबंध है?",["तीनों यौन संचारित जनन मार्ग के संक्रमणों के ही नाम हैं","ये तीन अलग-अलग गर्भनिरोधक हैं","ये बंध्यता की तकनीकें हैं","इनका आपस में कोई संबंध नहीं"],0,"पृष्ठ 8 के प्रथम वाक्य के अनुसार इन तीनों शब्दों का प्रयोग यौन संचारित संक्रमणों के लिए होता है।"],
+
+        // 51-100: बंध्यता (Infertility) एवं सहायक जनन प्रौद्योगिकियाँ (ART) (3.5)
+        ["सारांश के अनुसार कितने वर्ष तक मुक्त या असुरक्षित सहवास के बावजूद गर्भाधान न हो पाने की स्थिति को बंध्यता कहते हैं?",["6 माह","1 वर्ष","2 वर्ष","5 वर्ष"],2,"पृष्ठ 11 के सारांश के अनुसार दो वर्ष तक मुक्त या असुरक्षित सहवास के बावजूद गर्भाधान न हो पाने को बंध्यता कहते हैं।"],
+        ["बंध्यता (बाँझपन) के क्या कारण हो सकते हैं?",["शारीरिक एवं जन्मजात","रोगजन्य एवं औषधिक","प्रतिरक्षात्मक एवं मनोवैज्ञानिक","उपरोक्त सभी"],3,"बंध्यता शारीरिक, जन्मजात, रोगजन्य, औषधिक, प्रतिरक्षात्मक अथवा मनोवैज्ञानिक कारणों से हो सकती है।"],
+        ["भारत में दंपतियों को संतान न होने के बारे में कौन-सी सामाजिक भ्रांति प्रचलित है?",["प्रायः दोष स्त्रियों को ही दिया जाता है, जबकि समस्या पुरुष साथी में भी हो सकती है","दोष केवल डॉक्टर को दिया जाता है","बंध्यता केवल शहरों में होती है","बंध्यता का कोई उपचार नहीं"],0,"बंध्यता का दोष प्रायः स्त्री को दिया जाता है, जो गलत है; समस्या पुरुष साथी में भी हो सकती है।"],
+        ["जब सामान्य उपचार से बंध्यता के दोष ठीक न हो सकें, तो संतान प्राप्ति हेतु प्रयुक्त विशेष तकनीकों को क्या कहते हैं?",["सहायक जनन प्रौद्योगिकियाँ (ART)","गर्भनिरोधक विधियाँ","उल्बवेधन","बंध्यकरण"],0,"इन विशेष तकनीकों को सहायक जनन प्रौद्योगिकियाँ (Assisted Reproductive Technologies - ART) कहते हैं।"],
+        ["ART का पूरा नाम क्या है?",["असिस्टेड रिप्रोडक्टिव टेक्नोलॉजीज (सहायक जनन प्रौद्योगिकियाँ)","आर्टिफिशियल रिप्रोडक्शन टेस्ट","एडवांस्ड रिसर्च थेरेपी","एनुअल रिप्रोडक्टिव ट्रीटमेंट"],0,"ART = असिस्टेड रिप्रोडक्टिव टेक्नोलॉजीज (सहायक जनन प्रौद्योगिकियाँ)।"],
+        ["शरीर से बाहर प्रयोगशाला में लगभग शरीर जैसी स्थितियों में निषेचन कराने की प्रक्रिया क्या कहलाती है?",["पात्रे निषेचन (IVF / इन-विट्रो फर्टिलाइजेशन)","जीवे निषेचन (इन-विवो)","अंतरित मैथुन","उल्बवेधन"],0,"शरीर से बाहर प्रयोगशाला में निषेचन को पात्रे निषेचन (IVF) कहते हैं।"],
+        ["IVF के पश्चात् भ्रूण स्थानांतरण (ET) की विधि लोकप्रिय रूप से किस नाम से जानी जाती है?",["टेस्ट ट्यूब बेबी कार्यक्रम","क्लोनिंग कार्यक्रम","उल्बवेधन कार्यक्रम","परिवार कल्याण"],0,"पात्रे निषेचन (IVF) एवं भ्रूण स्थानांतरण (ET) को लोकप्रिय रूप से टेस्ट ट्यूब बेबी कार्यक्रम कहते हैं।"],
+        ["टेस्ट ट्यूब बेबी कार्यक्रम में अंडाणु और शुक्राणु किनसे प्राप्त किए जा सकते हैं?",["पत्नी या दाता स्त्री से अंडाणु तथा पति या दाता पुरुष से शुक्राणु","केवल अन्य प्रजाति से","केवल कृत्रिम रसायनों से","केवल माता से दोनों"],0,"पत्नी या दाता स्त्री के अंडे और पति या दाता पुरुष के शुक्राणु एकत्रित कर प्रयोगशाला में युग्मनज बनाया जाता है।"],
+        ["प्रयोगशाला में बने युग्मनज या प्रारंभिक भ्रूण (8 ब्लास्टोमियर तक) को कहाँ स्थानांतरित किया जाता है?",["गर्भाशय में","फैलोपी नलिका (अंडवाहिनी) में","योनि में","अंडाशय में"],1,"युग्मनज या 8 ब्लास्टोमियर तक के प्रारंभिक भ्रूण को फैलोपी नलिका में स्थानांतरित किया जाता है (ZIFT)।"],
+        ["युग्मनज या 8 ब्लास्टोमियर तक के भ्रूण को फैलोपी नलिका में स्थानांतरित करने की तकनीक को क्या कहते हैं?",["ZIFT (जाइगोट इंट्रा फैलोपियन ट्रांसफर)","IUT","GIFT","IUI"],0,"इसे युग्मनज अंतः डिंबवाहिनी स्थानांतरण या ZIFT कहते हैं।"],
+        ["यदि प्रयोगशाला में निर्मित भ्रूण 8 ब्लास्टोमियर से अधिक का हो, तो उसे आगे परिवर्धन हेतु कहाँ स्थानांतरित किया जाता है?",["फैलोपी नलिका में","गर्भाशय में","अंडाशय में","ग्रीवा में"],1,"8 ब्लास्टोमियर से अधिक के भ्रूण को सीधे गर्भाशय में स्थानांतरित किया जाता है (IUT)।"],
+        ["8 ब्लास्टोमियर से अधिक के भ्रूण को गर्भाशय में स्थानांतरित करने की तकनीक को क्या कहते हैं?",["ZIFT","IUT (इंट्रा यूटेराइन ट्रांसफर)","GIFT","ICSI"],1,"इसे अंतः गर्भाशयी स्थानांतरण या IUT (Intra Uterine Transfer) कहते हैं।"],
+        ["स्त्री के शरीर के भीतर ही युग्मकों के संलयन को क्या कहा जाता है?",["पात्रे निषेचन (इन-विट्रो)","जीवे निषेचन (इन-विवो फर्टिलाइजेशन)","ICSI","टेस्ट ट्यूब निषेचन"],1,"स्त्री के भीतर ही युग्मकों का संलयन जीवे निषेचन (इन-विवो फर्टिलाइजेशन) कहलाता है।"],
+        ["क्या जीवे निषेचन (इन-विवो) से बनने वाले भ्रूणों का उपयोग भी गर्भधारण समस्या वाली स्त्रियों हेतु स्थानांतरण में किया जा सकता है?",["हाँ, किया जा सकता है","नहीं, कभी नहीं","केवल पुरुषों में","केवल जानवरों में"],0,"पृष्ठ 9 के अनुसार जीवे निषेचन से बने भ्रूणों को भी स्थानांतरण हेतु प्रयोग किया जा सकता है।"],
+        ["जो स्त्रियाँ अंडाणु उत्पन्न नहीं कर सकतीं, लेकिन निषेचन और भ्रूण परिवर्धन हेतु उपयुक्त वातावरण प्रदान कर सकती हैं, उनके लिए कौन-सी तकनीक उपयुक्त है?",["GIFT (गैमीट इंट्रा फैलोपियन ट्रांसफर)","वासैक्टोमी","टूबैक्टोमी","MTP"],0,"ऐसी स्त्रियों में दाता से अंडाणु लेकर उनकी फैलोपी नलिका में स्थानांतरित (GIFT) कर दिया जाता है।"],
+        ["GIFT तकनीक में दाता स्त्री से क्या लेकर प्राप्तकर्ता स्त्री की फैलोपी नलिका में स्थानांतरित किया जाता है?",["युग्मनज","अंडाणु (युग्मक)","16-कोशीय भ्रूण","केवल हार्मोन"],1,"GIFT (युग्मक अंतः फैलोपी स्थानांतरण) में दाता से अंडाणु लेकर फैलोपी नलिका में स्थानांतरित किया जाता है।"],
+        ["GIFT में निषेचन (अंडाणु व शुक्राणु का मिलन) कहाँ संपन्न होता है?",["प्रयोगशाला की परखनली में","प्राप्तकर्ता स्त्री के शरीर के भीतर (इन-विवो, फैलोपी नलिका में)","गर्भाशय ग्रीवा के बाहर","अंडाशय के भीतर"],1,"GIFT में अंडाणु को फैलोपी नलिका में रखा जाता है और निषेचन स्त्री के शरीर के भीतर ही होता है।"],
+        ["प्रयोगशाला में शुक्राणु को सीधे ही अंडाणु के कोशिकाद्रव्य में अंतःक्षेपित (इंजेक्ट) करके भ्रूण बनाने की विशिष्ट प्रक्रिया क्या कहलाती है?",["GIFT","ICSI (अंतः कोशिकीय शुक्राणु निक्षेपण)","AI","IUD"],1,"ICSI (Intra Cytoplasmic Sperm Injection) में एक शुक्राणु को सीधे अंडाणु में अंतःक्षेपित किया जाता है।"],
+        ["ICSI का पूरा नाम क्या है?",["इंट्रा साइटोप्लाज्मिक स्पर्म इंजेक्शन","इंटरनल सेल्युलर स्पर्म आइसोलेशन","इन-विट्रो सेल सिंथेसिस इंडेक्स","इंडियन क्लिनिकल स्पर्म इंस्टीट्यूट"],0,"ICSI = अंतः कोशिकीय शुक्राणु निक्षेपण (Intra Cytoplasmic Sperm Injection)।"],
+        ["जब पुरुष साथी स्त्री को वीर्यसेचित करने योग्य न हो या उसके स्खलित वीर्य में शुक्राणुओं की संख्या बहुत कम हो, तो कौन-सी तकनीक प्रयोग की जाती है?",["कृत्रिम वीर्यसेचन (AI) तकनीक","GIFT","टूबैक्टोमी","MTP"],0,"ऐसे पुरुष बंध्यता के मामलों में कृत्रिम वीर्यसेचन (Artificial Insemination - AI) तकनीक प्रयोग की जाती है।"],
+        ["कृत्रिम वीर्यसेचन (AI) तकनीक में पति या स्वस्थ दाता से प्राप्त शुक्र को कृत्रिम रूप से कहाँ प्रविष्ट किया जाता है?",["स्त्री की योनि अथवा उसके गर्भाशय में","अंडाशय में","रक्त में","त्वचा के नीचे"],0,"AI में शुक्र को कृत्रिम रूप से स्त्री की योनि या गर्भाशय में प्रविष्ट किया जाता है।"],
+        ["कृत्रिम वीर्यसेचन के अंतर्गत जब शुक्र को सीधे स्त्री के गर्भाशय में प्रविष्ट किया जाता है, तो उसे क्या कहते हैं?",["IUT","IUI (अंतः गर्भाशय वीर्यसेचन)","ZIFT","GIFT"],1,"गर्भाशय में सीधे शुक्र प्रविष्ट करने को अंतः गर्भाशय वीर्यसेचन (Intra Uterine Insemination - IUI) कहते हैं।"],
+        ["IUI का पूरा नाम क्या है?",["इंट्रा यूटेराइन इंसेमिनेशन","इंट्रा यूटेराइन इंप्लांट","इन-विट्रो यूटेराइन इंजेक्शन","इंटरनल यूरेथ्रल इंफेक्शन"],0,"IUI = इंट्रा यूटेराइन इंसेमिनेशन (अंतः गर्भाशय वीर्यसेचन)।"],
+        ["निम्नलिखित में से किन ART तकनीकों में निषेचन शरीर के बाहर (इन-विट्रो) होता है?",["IVF-ET (ZIFT, IUT) तथा ICSI","GIFT तथा AI/IUI","केवल GIFT","केवल IUI"],0,"IVF-ET (ZIFT/IUT) और ICSI में निषेचन प्रयोगशाला में (इन-विट्रो) होता है।"],
+        ["निम्नलिखित में से किन ART तकनीकों में निषेचन स्त्री के शरीर के भीतर (इन-विवो) होता है?",["GIFT तथा AI/IUI","केवल ICSI","केवल ZIFT","केवल IUT"],0,"GIFT और AI/IUI दोनों में युग्मकों का संलयन स्त्री शरीर के भीतर होता है।"],
+        ["ART तकनीकों की प्रमुख व्यावहारिक सीमाएँ क्या हैं?",["अति उच्च परिशुद्धता व विशेषीकृत विशेषज्ञों की आवश्यकता","ये तकनीकें बहुत महँगी होती हैं","फिलहाल ये सुविधाएँ देश के कुछ शहरों में ही सीमित हैं","उपरोक्त सभी"],3,"उच्च लागत, विशेषज्ञता की आवश्यकता और सीमित शहरों में उपलब्धता के कारण सीमित लोग ही इनका लाभ उठा पाते हैं।"],
+        ["ART उपायों को अपनाने में किन घटकों की भी महत्वपूर्ण निर्धारक भूमिका होती है?",["भावनात्मक, धार्मिक तथा सामाजिक घटक","केवल मौसम","केवल भाषा","केवल दूरी"],0,"इन तकनीकों को अपनाने में भावनात्मक, धार्मिक तथा सामाजिक घटक काफी निर्धारक होते हैं।"],
+        ["निःसंतान दंपतियों के लिए संतान प्राप्ति का एनसीईआरटी द्वारा सुझाया गया सर्वोत्तम एवं मानवीय उपाय क्या है?",["अनाथ एवं दीनहीन बच्चों को कानूनन गोद लेना","विदेश जाना","दूसरा विवाह करना","उपाय न करना"],0,"भारत में अनेक अनाथ व दीनहीन बच्चे हैं; कानूनन गोद लेना संतान प्राप्ति का सर्वोत्तम उपाय है।"],
+        ["भारत में शिशु को गोद लेने के संबंध में क्या स्थिति है?",["हमारे देश का कानून शिशु को कानूनन गोद लेने की इजाजत देता है","यह गैरकानूनी है","केवल विदेशियों के लिए है","केवल 60 वर्ष बाद संभव है"],0,"भारतीय कानून निःसंतान व इच्छुक दंपतियों को वैधानिक रूप से बच्चा गोद लेने की अनुमति देता है।"],
+        ["क्या 'टेस्ट ट्यूब बेबी' का संपूर्ण विकास (9 महीने तक) प्रयोगशाला की परखनली में होता है?",["हाँ","नहीं, केवल निषेचन व प्रारंभिक विदलन प्रयोगशाला में होता है; आगे का संपूर्ण विकास माता के गर्भाशय में होता है","केवल 6 माह परखनली में","केवल 8 माह परखनली में"],1,"टेस्ट ट्यूब बेबी में केवल निषेचन व प्रारंभिक भ्रूण निर्माण प्रयोगशाला में होता है, फिर भ्रूण गर्भाशय/फैलोपी नली में रोपित होता है।"],
+        ["बंध्यता के नैदानिक जाँच और कुछ विकारों के उपचार हेतु कौन-सी विशिष्ट स्वास्थ्य सेवा इकाइयाँ सहायक होती हैं?",["बंध्यता क्लीनिक (इनफर्टिलिटी क्लीनिक)","नेत्र क्लीनिक","दंत क्लीनिक","अस्थि क्लीनिक"],0,"विशिष्ट बंध्यता क्लीनिक नैदानिक जाँच व उपचार में सहायता करते हैं।"],
+        ["ET का पूरा नाम ART के संदर्भ में क्या है?",["एम्ब्रियो ट्रांसफर (भ्रूण स्थानांतरण)","एग ट्रीटमेंट","एंडोमेट्रियम टेस्ट","अर्ली टर्मिनेशन"],0,"ET = एम्ब्रियो ट्रांसफर (भ्रूण स्थानांतरण), जिसके दो रूप ZIFT व IUT हैं।"],
+        ["ZIFT और IUT के बीच प्रमुख अंतर किस आधार पर किया जाता है?",["भ्रूण की ब्लास्टोमियर संख्या (8 तक vs 8 से अधिक) तथा स्थानांतरण स्थल (फैलोपी नलिका vs गर्भाशय)","लिंग के आधार पर","माता की आयु पर","पिता के रक्त समूह पर"],0,"8 ब्लास्टोमियर तक ➔ फैलोपी नलिका (ZIFT); 8 ब्लास्टोमियर से अधिक ➔ गर्भाशय (IUT)।"],
+        ["यदि किसी भ्रूण में 16 ब्लास्टोमियर (तूतक अवस्था) हैं, तो IVF के बाद उसे किस तकनीक से स्थानांतरित किया जाएगा?",["ZIFT","IUT","GIFT","IUI"],1,"8 ब्लास्टोमियर से अधिक होने के कारण इसे IUT द्वारा सीधे गर्भाशय में स्थानांतरित किया जाएगा।"],
+        ["यदि किसी भ्रूण में 4 ब्लास्टोमियर हैं, तो IVF के बाद उसे कहाँ स्थानांतरित किया जाएगा?",["फैलोपी नलिका (ZIFT)","गर्भाशय (IUT)","योनि","अंडाशय"],0,"8 ब्लास्टोमियर तक के प्रारंभिक भ्रूण को ZIFT द्वारा फैलोपी नलिका में स्थानांतरित करते हैं।"],
+        ["GIFT का पूरा नाम क्या है?",["गैमीट इंट्रा फैलोपियन ट्रांसफर","गैमीट इन-विट्रो फर्टिलाइजेशन टेस्ट","गोनैड इंटरनल फ्यूजन तकनीक","ग्रोथ इन फैलोपियन ट्यूब"],0,"GIFT = गैमीट इंट्रा फैलोपियन ट्रांसफर (युग्मक अंतः फैलोपी स्थानांतरण)।"],
+        ["ZIFT का पूरा नाम क्या है?",["जाइगोट इंट्रा फैलोपियन ट्रांसफर","जोनल इन-विट्रो फर्टिलाइजेशन टेस्ट","जाइगोट इंटरनल फ्यूजन तकनीक","जीरो इनफर्टिलिटी तकनीक"],0,"ZIFT = जाइगोट इंट्रा फैलोपियन ट्रांसफर (युग्मनज अंतः डिंबवाहिनी स्थानांतरण)।"],
+        ["IUT तथा IUI में मुख्य अंतर क्या है?",["IUT में >8 ब्लास्टोमियर भ्रूण गर्भाशय में रखा जाता है, जबकि IUI में शुक्र (वीर्य) गर्भाशय में प्रविष्ट किया जाता है","दोनों एक ही हैं","IUI में अंडाणु रखते हैं","IUT में शुक्राणु रखते हैं"],0,"IUT = भ्रूण का गर्भाशय स्थानांतरण; IUI = शुक्र का गर्भाशय में कृत्रिम वीर्यसेचन।"],
+        ["यदि किसी पुरुष के वीर्य में शुक्राणुओं की संख्या अत्यंत कम है या गतिशीलता नहीं है, तो प्रयोगशाला में सीधे अंडाणु निषेचन हेतु कौन-सी तकनीक सर्वश्रेष्ठ है?",["ICSI","GIFT","आवधिक संयम","टूबैक्टोमी"],0,"ICSI में एकल शुक्राणु को सीधे अंडाणु के भीतर इंजेक्ट कर निषेचन कराया जाता है।"],
+        ["निम्नलिखित में से किस कारण से बंध्यता उत्पन्न हो सकती है?",["औषधिक व प्रतिरक्षात्मक कारण","मनोवैज्ञानिक व जन्मजात कारण","रोगजन्य व शारीरिक कारण","उपरोक्त सभी"],3,"एनसीईआरटी के अनुसार ये सभी छहों श्रेणियाँ बंध्यता के संभावित कारण हैं।"],
+        ["किस ART तकनीक में दाता के अंडाणु का उपयोग उस स्त्री में किया जाता है जो अंडाणु तो नहीं बना सकती पर भ्रूण धारण कर सकती है?",["GIFT","AI","IUI","वासैक्टोमी"],0,"GIFT में दाता अंडाणु उस स्त्री की फैलोपी नलिका में रखा जाता है।"],
+        ["क्या सभी बंध्य दंपतियों को तुरंत महँगी ART तकनीकों की आवश्यकता होती है?",["हाँ","नहीं, कई विकारों का सामान्य नैदानिक जाँच व उपचार बंध्यता क्लीनिक में संभव है; ठीक न होने पर ही ART प्रयुक्त होती है","केवल शल्यक्रिया चाहिए","कोई उपचार संभव नहीं"],1,"पहले सामान्य दोषों का उपचार किया जाता है; जहाँ वे ठीक न हो सकें वहाँ ART का सहारा लिया जाता है।"],
+        ["IUT (इंट्रा यूटेराइन ट्रांसफर) में स्थानांतरित भ्रूण का आगे का परिवर्धन कहाँ होता है?",["परखनली में","गर्भाशय में","अंडवाहिनी में","अंडाशय में"],1,"IUT में >8 ब्लास्टोमियर वाला भ्रूण गर्भाशय में रखकर आगे परिवर्धन कराया जाता है।"],
+        ["अंतः कोशिकीय शुक्राणु निक्षेपण (ICSI) के बाद बने भ्रूण को आगे किस प्रक्रिया द्वारा माता के जनन मार्ग में स्थापित किया जाता है?",["भ्रूण स्थानांतरण (ET — ZIFT या IUT)","GIFT","IUI","वासैक्टोमी"],0,"ICSI से प्रयोगशाला में भ्रूण बनने के बाद उसे ET द्वारा फैलोपी नलिका या गर्भाशय में स्थानांतरित करते हैं।"],
+        ["कृत्रिम वीर्यसेचन (AI) में प्रयुक्त शुक्र किससे प्राप्त किया जा सकता है?",["पति अथवा स्वस्थ दाता पुरुष से","केवल प्रयोगशाला रसायन से","केवल अंडाशय से","किसी से नहीं"],0,"AI में पति अथवा किसी स्वस्थ दाता से शुक्र एकत्रित कर उपयोग किया जाता है।"],
+        ["निम्नलिखित में से किस तकनीक में 'भ्रूण स्थानांतरण (ET)' शामिल नहीं होता?",["IVF-ZIFT","IVF-IUT","ICSI-ET","GIFT एवं AI"],3,"GIFT में युग्मक (अंडाणु) तथा AI में शुक्र स्थानांतरित होता है, न कि पहले से बना भ्रूण।"],
+        ["क्या अनियंत्रित STI (जैसे PID) भविष्य में बंध्यता का कारण बन सकता है?",["हाँ, अनुपचारित STI की जटिलताओं में बंध्यता प्रमुख है","नहीं, कोई संबंध नहीं","केवल पुरुषों में","केवल 60 वर्ष के बाद"],0,"पृष्ठ 8 के अनुसार अनुपचारित STI से PID और बंध्यता जैसी गंभीर जटिलताएँ हो सकती हैं।"],
+        ["सभी ART प्रक्रियाओं का अंतिम लक्ष्य क्या है?",["संतान प्राप्ति","गर्भनिरोध","जनसंख्या घटाना","रोग फैलाना"],0,"इन सभी प्रक्रियाओं का अंतिम लक्ष्य निःसंतान दंपति को संतान प्राप्ति में सहायता करना है।"],
+        ["अभ्यास प्रश्न 12 (घ) का संदर्भ: क्या ET तकनीकों में भ्रूण को सदैव गर्भाशय में ही स्थानांतरित किया जाता है?",["हाँ","नहीं, 8 ब्लास्टोमियर तक के भ्रूण को फैलोपी नलिका में (ZIFT) तथा 8 से अधिक वाले को गर्भाशय में (IUT) स्थानांतरित किया जाता है","सदैव योनि में","सदैव अंडाशय में"],1,"ET में भ्रूण की अवस्था के अनुसार फैलोपी नलिका (ZIFT) या गर्भाशय (IUT) दोनों स्थानों पर स्थानांतरण होता है।"],
+        ["लेवल 3 का अंतिम प्रश्न: भारत में अनाथ बच्चों को जीवन और निःसंतान दंपतियों को संतान सुख देने वाला सर्वोत्तम कानूनी विकल्प क्या है?",["कानूनन गोद लेना (एडॉप्शन)","उल्बवेधन","असुरक्षित गर्भपात","केवल प्रतीक्षा करना"],0,"एनसीईआरटी के अनुसार कानूनन शिशु को गोद लेना संतान इच्छुक दंपतियों के लिए सर्वोत्तम उपाय है।"]
+      ],
+
+      /* ======================== लेवल 4 (100 प्रश्न — बोर्ड एवं NEET मास्टर) ======================== */
+      4: [
+        // 1-25: संक्षिप्त रूप (Acronyms) एवं महत्वपूर्ण वर्ष/आंकड़े
+        ["निम्नलिखित संक्षिप्त रूपों में से कौन-सा सही सुमेलित नहीं है?",["RCH — जनन एवं बाल स्वास्थ्य सेवा कार्यक्रम","CDRI — केंद्रीय औषध अनुसंधान संस्थान","MTP — सगर्भता का चिकित्सीय समापन","ZIFT — जाइगोट इंट्रा यूटेराइन ट्रांसफर"],3,"ZIFT का सही पूर्ण रूप जाइगोट इंट्रा फैलोपियन ट्रांसफर है, न कि इंट्रा यूटेराइन।"],
+        ["1951, 1971 तथा 2017 वर्ष क्रमशः किन महत्वपूर्ण घटनाओं से जुड़े हैं?",["परिवार नियोजन, MTP वैधानिकता, MTP संशोधन अधिनियम","MTP कानून, परिवार नियोजन, जनगणना","CDRI स्थापना, सहेली खोज, WHO स्थापना","आजादी, RCH, जनगणना"],0,"1951 में परिवार नियोजन शुरू हुआ, 1971 में MTP को वैधानिक स्वीकृति मिली और 2017 में MTP संशोधन अधिनियम आया।"],
+        ["सन् 1900, 2000 तथा 2011 में विश्व की जनसंख्या क्रमशः लगभग कितनी थी?",["2 अरब, 6 अरब, 7.2 अरब","1 अरब, 3 अरब, 5 अरब","3.5 अरब, 6 अरब, 8 अरब","2 अरब, 4 अरब, 6 अरब"],0,"1900 में ~2 अरब, 2000 में ~6 अरब तथा 2011 में ~7.2 अरब।"],
+        ["आजादी के समय (1947), सन् 2000 तथा 2011 में भारत की जनसंख्या क्रमशः लगभग कितनी थी?",["350 मिलियन, >1 बिलियन, 1.2 बिलियन","200 मिलियन, 500 मिलियन, 1 बिलियन","500 मिलियन, 1 बिलियन, 1.5 बिलियन","350 मिलियन, 700 मिलियन, 1 बिलियन"],0,"1947 में ~350 मिलियन (35 करोड़), 2000 में 1 अरब से ऊपर, और 2011 में 1.2 बिलियन।"],
+        ["निम्नलिखित में से किस आंकड़े का मिलान गलत है?",["निषेच्य अवधि — चक्र के 10वें से 17वें दिन","स्तनपान अनार्तव अधिकतम अवधि — 6 माह","आपातकालिक गर्भनिरोधक समय सीमा — 72 घंटे","पहली तिमाही सुरक्षित MTP — 24 सप्ताह"],3,"पहली तिमाही (सुरक्षित MTP) 12 सप्ताह तक होती है; 24 सप्ताह दूसरी तिमाही का अंत है।"],
+        ["यदि 2001 की जनगणना की वृद्धि दर (2% प्रतिवर्ष अर्थात् 20 प्रति 1000) जारी रहे, तो 1,00,000 की जनसंख्या में 1 वर्ष में कितने नए व्यक्ति जुड़ेंगे?",["20","200","2,000","20,000"],2,"1,00,000 का 2% = (1,00,000 × 2) / 100 = 2,000 व्यक्ति प्रतिवर्ष।"],
+        ["विश्व में यदि प्रतिवर्ष कुल सगर्भताओं की संख्या लगभग 25 करोड़ मानी जाए और उसका 1/5 भाग MTP हो, तो वार्षिक MTP कितने होंगे?",["1 करोड़","5 करोड़ (50 मिलियन)","10 करोड़","2.5 करोड़"],1,"25 करोड़ का 1/5 = 5 करोड़ (50 मिलियन), जो एनसीईआरटी के 45–50 मिलियन आंकड़े के अनुरूप है।"],
+        ["निम्नलिखित में से किस संक्षिप्त रूप का संबंध 'बंध्यता उपचार (ART)' से नहीं है?",["ZIFT","GIFT","ICSI","PID"],3,"PID (श्रोणि-शोथज रोग) यौन संचारित संक्रमण की जटिलता है, न कि ART तकनीक।"],
+        ["निम्नलिखित में से किस संक्षिप्त रूप का संबंध 'यौन संचारित संक्रमण' से नहीं है?",["STI","VD","RTI","IUT"],3,"IUT (इंट्रा यूटेराइन ट्रांसफर) बंध्यता उपचार की ART तकनीक है।"],
+        ["सामान्य गर्भनिरोधक गोलियों के एक 28-दिवसीय चक्र में गोली खाने के दिन तथा अंतराल के दिनों का अनुपात क्या है?",["3 : 1 (21 दिन : 7 दिन)","1 : 1 (14 : 14)","2 : 1 (20 : 10)","4 : 1 (24 : 6)"],0,"21 दिन गोली और 7 दिन अंतराल ➔ 21 : 7 = 3 : 1।"],
+        ["विवाह की वैधानिक आयु (पृष्ठ 4) में पुरुष व स्त्री की न्यूनतम आयु के बीच कितने वर्ष का अंतर है?",["2 वर्ष","3 वर्ष (21 − 18)","4 वर्ष","5 वर्ष"],1,"पुरुष 21 वर्ष और स्त्री 18 वर्ष ➔ अंतर = 3 वर्ष।"],
+        ["एनसीईआरटी के अनुसार किस आयु वर्ग में STI की घटनाएँ सर्वाधिक हैं और उस वर्ग का विस्तार कितने वर्ष का है?",["15–24 वर्ष (10 वर्ष का अंतराल)","10–15 वर्ष","25–40 वर्ष","40–60 वर्ष"],0,"15 से 24 वर्ष आयु वर्ग में STI के मामले सबसे अधिक दर्ज किए गए हैं।"],
+        ["MTP संशोधन अधिनियम 2017 में 1 चिकित्सक तथा 2 चिकित्सकों की आवश्यकता हेतु अधिकतम सप्ताह सीमाएँ क्रमशः क्या हैं?",["12 सप्ताह तथा 24 सप्ताह","8 सप्ताह तथा 16 सप्ताह","6 सप्ताह तथा 12 सप्ताह","12 सप्ताह तथा 36 सप्ताह"],0,"12 सप्ताह तक 1 पंजीकृत चिकित्सक तथा 12 से 24 सप्ताह के बीच 2 पंजीकृत चिकित्सक।"],
+        ["ZIFT व IUT के बीच विभाजक कोशिका संख्या (ब्लास्टोमियर सीमा) कितनी है?",["2 ब्लास्टोमियर","4 ब्लास्टोमियर","8 ब्लास्टोमियर","32 ब्लास्टोमियर"],2,"8 ब्लास्टोमियर तक ➔ ZIFT; 8 ब्लास्टोमियर से अधिक ➔ IUT।"],
+        ["स्तनपान अनार्तव की प्रभावी अवधि (4–6 माह) में अधिकतम कितने महीने शामिल हैं?",["3 माह","6 माह","9 माह","12 माह"],1,"यह विधि प्रसव के बाद अधिकतम 6 माह तक ही कारगर मानी गई है।"],
+        ["'सहेली' गोली को एक महीने (4 सप्ताह) में कुल कितनी बार खाया जाता है?",["28 बार","21 बार","4 बार (सप्ताह में एक बार)","1 बार"],2,"सहेली 'हफ्ते में एक बार' ली जाने वाली गैर-स्टेरॉइडल गोली है।"],
+        ["आपातकालिक गर्भनिरोधक की समय सीमा 72 घंटे कितने दिनों के बराबर होती है?",["1 दिन","2 दिन","3 दिन","7 दिन"],2,"72 / 24 = 3 दिन।"],
+        ["निम्नलिखित में से किस संक्षिप्त रूप में 'U' का अर्थ 'Uterine' (गर्भाशयी) है?",["IUD, IUT तथा IUI तीनों में","केवल IUD में","केवल IUT में","केवल IUI में"],0,"IUD (Intra Uterine Device), IUT (Intra Uterine Transfer) व IUI (Intra Uterine Insemination) तीनों में U = Uterine है।"],
+        ["निम्नलिखित में से किस संक्षिप्त रूप में 'F' का अर्थ 'Fallopian' (फैलोपी नलिका) है?",["ZIFT तथा GIFT दोनों में","IVF में","FSH में","केवल ZIFT में"],0,"ZIFT (Zygote Intra Fallopian Transfer) और GIFT (Gamete Intra Fallopian Transfer) दोनों में F = Fallopian है (IVF में F = Fertilisation)।"],
+        ["IMR और MMR में 'M' का अर्थ क्रमशः क्या है?",["मोर्टलिटी (मृत्युदर) तथा मैटरनल (मातृ)","मेडिकल तथा मासिक","मातृ तथा मृत्युदर","दोनों में मेडिकल"],0,"IMR = Infant Mortality Rate; MMR = Maternal Mortality Rate।"],
+        ["'मल्टीलोड 375' व 'LNG-20' क्रमशः किस प्रकार के IUD हैं?",["ताँबा मोचक व हार्मोन मोचक","हार्मोन मोचक व ताँबा मोचक","दोनों औषधिरहित","दोनों ताँबा मोचक"],0,"मल्टीलोड 375 ताँबा मोचक और LNG-20 हार्मोन मोचक IUD है।"],
+        ["बंध्यता की मानक परिभाषा में कितने वर्ष तक असुरक्षित सहवास के बावजूद गर्भधारण न होना माना गया है?",["1 वर्ष","2 वर्ष","3 वर्ष","5 वर्ष"],1,"पृष्ठ 11 के सारांश के अनुसार 2 वर्ष तक असुरक्षित सहवास के बावजूद गर्भाधान न होना बंध्यता है।"],
+        ["2011 में भारत की 1.2 बिलियन जनसंख्या विश्व की 7.2 बिलियन जनसंख्या का कौन-सा भिन्न थी?",["1/4","1/6","1/8","1/10"],1,"1.2 / 7.2 = 1/6, अर्थात् विश्व का हर छठा व्यक्ति भारतीय।"],
+        ["CDRI का सही पूर्ण रूप क्या है?",["सेंट्रल ड्रग रिसर्च इंस्टीट्यूट","कंट्रोल ऑफ डिजीज रिसर्च इंस्टीट्यूट","चाइल्ड डेवलपमेंट रिसर्च इंस्टीट्यूट","कॉन्ट्रासेप्टिव ड्रग रजिस्ट्री इंडिया"],0,"CDRI = Central Drug Research Institute (केंद्रीय औषध अनुसंधान संस्थान), लखनऊ।"],
+        ["WHO का पूरा नाम क्या है?",["वर्ल्ड हेल्थ ऑर्गेनाइजेशन (विश्व स्वास्थ्य संगठन)","वर्ल्ड ह्यूमन ऑर्गेनाइजेशन","वुमन हेल्थ ऑर्गेनाइजेशन","वर्ल्ड हॉस्पिटल ऑफिस"],0,"WHO = विश्व स्वास्थ्य संगठन।"],
+
+        // 26-50: क्लिनिकल केस एवं अनुप्रयोगात्मक NEET प्रश्न
+        ["केस 1: एक स्त्री अंडाणु उत्पन्न करने में असमर्थ है, किंतु उसकी फैलोपी नलिका व गर्भाशय निषेचन तथा भ्रूण विकास के लिए बिल्कुल स्वस्थ हैं। डॉक्टर किस तकनीक की सलाह देंगे?",["GIFT","AI","IUI","वासैक्टोमी"],0,"दाता स्त्री से अंडाणु लेकर उसकी फैलोपी नलिका में स्थानांतरित करने वाली GIFT तकनीक सर्वाधिक उपयुक्त है।"],
+        ["केस 2: एक पुरुष के वीर्य में शुक्राणुओं की संख्या बहुत कम है और वह सामान्य वीर्यसेचन में असमर्थ है, जबकि स्त्री पूर्णतः स्वस्थ है। कौन-सी तकनीक सर्वोत्तम प्रारंभिक विकल्प होगी?",["कृत्रिम वीर्यसेचन (AI / IUI)","GIFT","टूबैक्टोमी","MTP"],0,"पुरुष में कम शुक्राणु संख्या या वीर्यसेचन अक्षमता पर AI/IUI तकनीक का प्रयोग किया जाता है।"],
+        ["केस 3: एक स्त्री की दोनों फैलोपी नलिकाएँ अवरुद्ध हैं, पर अंडाशय स्वस्थ अंडाणु बनाते हैं और गर्भाशय स्वस्थ है। IVF के बाद 16-कोशीय भ्रूण हेतु कौन-सी तकनीक उपयुक्त होगी?",["IUT (गर्भाशय में भ्रूण स्थानांतरण)","GIFT","ZIFT","AI"],0,"नलिका अवरुद्ध होने व भ्रूण >8 ब्लास्टोमियर (16-कोशीय) होने से सीधे गर्भाशय में IUT किया जाएगा।"],
+        ["केस 4: प्रयोगशाला में IVF द्वारा निर्मित 8-ब्लास्टोमियर अवस्था का भ्रूण किस तकनीक से और कहाँ स्थानांतरित किया जाएगा?",["ZIFT द्वारा फैलोपी नलिका में","IUT द्वारा गर्भाशय में","GIFT द्वारा अंडाशय में","IUI द्वारा योनि में"],0,"8 ब्लास्टोमियर तक के प्रारंभिक भ्रूण को ZIFT द्वारा फैलोपी नलिका में स्थानांतरित किया जाता है।"],
+        ["केस 5: एक दंपति के पास एक 1 वर्षीय बच्चा है और वे अगले 4–5 वर्षों तक दूसरा बच्चा नहीं चाहते, पर भविष्य में दूसरा बच्चा चाहते हैं। सबसे आदर्श विधि कौन-सी होगी?",["टूबैक्टोमी","वासैक्टोमी","अंतः गर्भाशयी युक्ति (IUD)","MTP"],2,"बच्चों के जन्म में अंतराल रखने के लिए IUD भारत में सबसे आदर्श व प्रतिवर्ती विधि है।"],
+        ["केस 6: एक महिला को असुरक्षित सहवास के 30 घंटे बाद अनचाहे गर्भधारण की आशंका है। उसे क्या करना चाहिए?",["72 घंटे के भीतर आपातकालिक गर्भनिरोधक (प्रोजेस्टोजन/संयोजन या IUD) लेना चाहिए","14 दिन प्रतीक्षा करनी चाहिए","उल्बवेधन कराना चाहिए","टूबैक्टोमी करानी चाहिए"],0,"72 घंटे के भीतर आपातकालिक गर्भनिरोधक लेने से संभावित सगर्भता से बचा जा सकता है।"],
+        ["केस 7: एक महिला प्रतिदिन गोली खाना भूल जाती है और स्टेरॉइड हार्मोन के दुष्प्रभावों से बचना चाहती है। कौन-सी गोली उसके लिए सर्वोत्तम है?",["सहेली","कोई भी दैनिक स्टेरॉइड गोली","आपातकालिक गोली","एंटीबायोटिक"],0,"सहेली गैर-स्टेरॉइडल है, हफ्ते में केवल एक बार ली जाती है और इसके दुष्प्रभाव बहुत कम हैं।"],
+        ["केस 8: एक युवक अनजान साथी के साथ यौन संपर्क के दौरान गर्भधारण और एड्स दोनों से बचना चाहता है। कौन-सा उपाय एकमात्र सुरक्षित विकल्प है?",["कंडोम का उपयोग","सहेली गोली","कॉपर-टी","आवधिक संयम"],0,"कंडोम एकमात्र रोधक उपाय है जो गर्भधारण के साथ-साथ HIV/एड्स व अन्य STI से भी बचाता है।"],
+        ["केस 9: एक पुरुष में शुक्राणु अत्यंत कम व लगभग अचल हैं, जिससे सामान्य IVF भी असफल हो रहा है। प्रयोगशाला में निषेचन हेतु कौन-सी विशिष्ट तकनीक उपयोग होगी?",["ICSI (अंतः कोशिकीय शुक्राणु निक्षेपण)","GIFT","IUI","आवधिक संयम"],0,"ICSI में एकल शुक्राणु को सीधे अंडाणु के कोशिकाद्रव्य में अंतःक्षेपित किया जाता है।"],
+        ["केस 10: एक नवप्रसूता महिला शिशु को जन्म के बाद से केवल अपना दूध पिला रही है (पानी या अतिरिक्त दूध भी नहीं) और उसे आर्तव चक्र शुरू नहीं हुआ है। यह प्राकृतिक सुरक्षा अधिकतम कब तक प्रभावी मानी जाती है?",["प्रसव के अधिकतम 6 माह तक","प्रसव के 2 वर्ष तक","प्रसव के 5 वर्ष तक","केवल 15 दिन तक"],0,"स्तनपान अनार्तव अधिकतम 6 माह की अवधि तक ही कारगर मानी गई है।"],
+        ["केस 11: एक महिला को 16 सप्ताह की सगर्भता में पता चलता है कि गर्भ जारी रहने से उसके जीवन को गंभीर खतरा है। MTP संशोधन अधिनियम 2017 के अनुसार क्या प्रक्रिया होगी?",["दो पंजीकृत चिकित्सकों की एकराय से वैधानिक MTP","एक चिकित्सक की राय पर्याप्त है","MTP गैरकानूनी है","नीम-हकीम से गर्भपात"],0,"12 से 24 सप्ताह की अवधि में जीवन के जोखिम पर 2 पंजीकृत चिकित्सकों की सहमति से MTP किया जा सकता है।"],
+        ["केस 12: एक दंपति को 10 सप्ताह की सगर्भता में गर्भनिरोधक असफल होने के कारण MTP कराना है। MTP संशोधन अधिनियम 2017 के अनुसार कितने चिकित्सकों की राय चाहिए?",["एक पंजीकृत चिकित्सक की","दो पंजीकृत चिकित्सकों की","पाँच चिकित्सकों की","अदालत की"],0,"12 सप्ताह के भीतर एक पंजीकृत चिकित्सक की राय पर MTP किया जा सकता है।"],
+        ["केस 13: एक गर्भवती महिला का परिवार भ्रूण में डाउन सिंड्रोम की आशंका के कारण चिकित्सक से जाँच कराना चाहता है। कौन-सी जाँच वैध रूप से यह विकार बता सकती है?",["उल्बवेधन (एमीनोसेंटैसिस) द्वारा गुणसूत्रीय विश्लेषण (लिंग बताए बिना)","सोनोग्राफी से लिंग बताना","MTP","IUI"],0,"उल्बवेधन का वैध उपयोग डाउन सिंड्रोम, हीमोफीलिया व सिकल सेल एनीमिया जैसे आनुवंशिक विकारों की पहचान है।"],
+        ["केस 14: एक व्यक्ति में जननिक क्षेत्र में खुजली, सूजन व तरल स्राव की समस्या को वर्षों तक नजरअंदाज किया गया। इसमें से कौन-सी जटिलता विकसित हो सकती है?",["श्रोणि-शोथज रोग (PID) व बंध्यता","हीमोफीलिया","डाउन सिंड्रोम","सिकल सेल एनीमिया"],0,"अनुपचारित STI आगे चलकर PID, बंध्यता, अस्थानिक सगर्भता व जनन मार्ग कैंसर पैदा कर सकते हैं।"],
+        ["केस 15: एक महिला गर्भनिरोधक के लिए कॉपर-टी की जगह हार्मोन मोचक IUD चुनना चाहती है। डॉक्टर निम्नलिखित में से कौन-सा विकल्प देंगे?",["प्रोजेस्टासर्ट या LNG-20","लिप्पेस लूप","मल्टीलोड 375","कॉपर-7"],0,"प्रोजेस्टासर्ट और LNG-20 हार्मोन मोचक IUD हैं।"],
+        ["केस 16: एक महिला पुनः प्रयोज्य रबर रोधक साधन उपयोग करना चाहती है और उसकी प्रभावशीलता बढ़ाना चाहती है। उसे क्या उपयोग करना चाहिए?",["डायाफ्रॉम/वॉल्ट/ग्रीवा टोपी के साथ शुक्राणुनाशक क्रीम, जेली या फोम","कॉपर-टी के साथ कंडोम","केवल सहेली","केवल वासैक्टोमी"],0,"डायाफ्रॉम, ग्रीवा टोपी व वॉल्ट पुनः प्रयोज्य हैं और शुक्राणुनाशक क्रीम/जेली/फोम के साथ अधिक प्रभावी होते हैं।"],
+        ["केस 17: यदि कोई महिला किसी भी प्रकार की दवा या उपकरण नहीं अपनाना चाहती, तो उसे किस विधि की सलाह दी जा सकती है (अधिक असफलता दर की चेतावनी के साथ)?",["आवधिक संयम, बाह्य स्खलन या स्तनपान अनार्तव","कॉपर-टी","अंतर्रोप","गर्भनिरोधक गोलियाँ"],0,"प्राकृतिक विधियों में कोई दवा/उपकरण नहीं लगता और दुष्प्रभाव लगभग शून्य होते हैं, पर असफलता दर अधिक है।"],
+        ["केस 18: एक महिला को लंबी अवधि के लिए बिना प्रतिदिन गोली खाए हार्मोनल गर्भनिरोधक चाहिए। निम्नलिखित में से कौन-सा उपयुक्त है?",["त्वचा के नीचे अंतर्रोप (इंप्लांट) या टीके","केवल कंडोम","केवल आवधिक संयम","केवल बाह्य स्खलन"],0,"अंतर्रोप व टीके गोलियों की तरह ही काम करते हैं लेकिन लंबी अवधि तक प्रभावी रहते हैं।"],
+        ["केस 19: एक पुरुष ने वासैक्टोमी करा ली है। क्या अब उसके शुक्राणुओं में अर्धसूत्री विभाजन बंद हो जाएगा?",["हाँ","नहीं, वृषण में शुक्राणुजनन जारी रहेगा, केवल शुक्रवाहक कटने से वे स्खलित वीर्य में नहीं आ पाएँगे","वृषण नष्ट हो जाएँगे","टेस्टोस्टेरोन शून्य हो जाएगा"],1,"वासैक्टोमी केवल युग्मक परिवहन रोकती है, युग्मक निर्माण या हार्मोन स्रवण नहीं।"],
+        ["केस 20: एक व्यक्ति को जननिक परिसर्प (जेनाइटल हर्पीज) हुआ है। क्या शुरुआती एंटीबायोटिक से यह पूरी तरह समाप्त हो जाएगा?",["हाँ","नहीं, यह तीन गैर-पूर्णतः उपचार योग्य (लाइलाज) यौन रोगों में से एक है","केवल 1 दिन में ठीक हो जाएगा","यह रोग ही नहीं है"],1,"यकृतशोथ-बी, जननिक परिसर्प और HIV पूरी तरह उपचार योग्य नहीं हैं।"],
+        ["केस 21: एक निःसंतान दंपति महँगी ART तकनीकों का खर्च वहन नहीं कर सकता। एनसीईआरटी के अनुसार उनके लिए सर्वोत्तम विकल्प क्या है?",["कानूनन किसी अनाथ शिशु को गोद लेना","नीम-हकीम से इलाज","सामाजिक रूप से स्त्री को दोष देना","अवैध तरीके अपनाना"],0,"कानूनन गोद लेना निःसंतान दंपतियों के लिए सर्वोत्तम और मानवीय उपाय है।"],
+        ["केस 22: किसी महिला का आर्तव चक्र नियमित 28 दिन का है और उसका रजोधर्म 1 तारीख को शुरू हुआ। आवधिक संयम के अनुसार उसे किन तारीखों के बीच मैथुन से बचना चाहिए?",["10 से 17 तारीख के बीच","1 से 5 तारीख के बीच","22 से 28 तारीख के बीच","6 से 9 तारीख के बीच"],0,"आर्तव चक्र के 10वें से 17वें दिन को निषेच्य अवधि मानकर संयम रखा जाता है।"],
+        ["केस 23: यदि किसी महिला में सामान्य गर्भनिरोधक गोली (21 दिवसीय) शुरू करनी हो और माहवारी 3 तारीख को शुरू हुई है, तो उसे गोली कब से शुरू करनी चाहिए?",["3 तारीख (पहले दिन) से या प्रथम 5 दिनों के भीतर","18 तारीख से","25 तारीख से","अगले माह से"],0,"गोलियाँ आर्तव चक्र के प्रथम पाँच दिनों, मुख्यतः पहले दिन से शुरू करनी चाहिए।"],
+        ["केस 24: एक महिला में अंडाणु निर्माण सामान्य है, शुक्राणु सामान्य हैं, पर गर्भाशय में भ्रूण रोपण व परिवर्धन की समस्या नहीं बल्कि अंडाशय व फैलोपी नलिका के बीच अंडाणु संग्रहण बाधित है। कौन-सी ART मदद करेगी?",["IVF-ET (ZIFT/IUT)","केवल IUI","केवल वासैक्टोमी","केवल कंडोम"],0,"IVF द्वारा बाहर निषेचन कर भ्रूण को सीधे गर्भाशय (IUT) या नलिका (ZIFT) में स्थानांतरित किया जा सकता है।"],
+        ["केस 25: किसी रोगी को दूषित रक्त चढ़ा दिया गया। निम्नलिखित में से किन दो STI के संचरण का सर्वाधिक खतरा है?",["HIV तथा यकृतशोथ-बी","सुजाक तथा सिफिलिस","ट्राइकोमोनसता तथा मस्से","क्लेमिडियता तथा PID"],0,"संदूषित रक्ताधान से HIV और यकृतशोथ-बी संचारित हो सकते हैं।"],
+
+        // 51-75: कथन-I / कथन-II, असत्य कथन, असंगत युग्म एवं चित्र आधारित प्रश्न
+        ["कथन I: ताँबा मोचक IUD से निकलने वाले Cu आयन शुक्राणुओं की गतिशीलता व निषेचन क्षमता कम करते हैं। कथन II: हार्मोन मोचक IUD गर्भाशय को रोपण हेतु अनुपयुक्त व ग्रीवा को शुक्राणु विरोधी बनाते हैं।",["दोनों कथन सत्य हैं","दोनों असत्य हैं","कथन I सत्य, II असत्य","कथन I असत्य, II सत्य"],0,"एनसीईआरटी पृष्ठ 5 के अनुसार दोनों प्रकार की IUD की कार्यविधियाँ बिल्कुल सत्य हैं।"],
+        ["कथन I: सहेली एक स्टेरॉइडल दैनिक गर्भनिरोधक गोली है। कथन II: इसकी खोज CDRI लखनऊ ने की थी।",["दोनों सत्य हैं","कथन I असत्य है, कथन II सत्य है","कथन I सत्य है, कथन II असत्य है","दोनों असत्य हैं"],1,"सहेली एक गैर-स्टेरॉइडल और हफ्ते में एक बार ली जाने वाली गोली है।"],
+        ["कथन I: भारत में 1971 में MTP को कानूनी मान्यता दी गई। कथन II: दूसरी तिमाही में MTP पहली तिमाही की तुलना में अधिक सुरक्षित होता है।",["दोनों सत्य हैं","कथन I सत्य है, कथन II असत्य है","कथन I असत्य है, कथन II सत्य है","दोनों असत्य हैं"],1,"पहली तिमाही (12 सप्ताह तक) में MTP अपेक्षाकृत सुरक्षित है, जबकि दूसरी तिमाही में यह अत्यंत संकटपूर्ण व घातक है।"],
+        ["कथन I: वासैक्टोमी में शुक्रवाहक को काटकर बाँधा जाता है। कथन II: टूबैक्टोमी में अंडाशय को काटकर निकाल दिया जाता है।",["दोनों सत्य हैं","कथन I सत्य है, कथन II असत्य है","कथन I असत्य है, कथन II सत्य है","दोनों असत्य हैं"],1,"टूबैक्टोमी में अंडाशय नहीं बल्कि डिंबवाहिनी (फैलोपी) नलिका का छोटा भाग काटकर बाँधा जाता है।"],
+        ["कथन I: यकृतशोथ-बी, जननिक परिसर्प और HIV को छोड़कर बाकी STI प्रारंभिक अवस्था में पूर्णतः उपचार योग्य हैं। कथन II: संक्रमित स्त्रियाँ अक्सर अलक्षणी हो सकती हैं।",["दोनों कथन सत्य हैं","दोनों असत्य हैं","कथन I सत्य, II असत्य","कथन I असत्य, II सत्य"],0,"पृष्ठ 8 के अनुसार दोनों कथन पूर्णतः सत्य हैं।"],
+        ["निम्नलिखित में से कौन-सा युग्म असंगत (गलत सुमेलित) है?",["औषधिरहित IUD — लिप्पेस लूप","ताँबा मोचक IUD — मल्टीलोड 375","हार्मोन मोचक IUD — LNG-20","गैर-स्टेरॉइडल गोली — प्रोजेस्टासर्ट"],3,"प्रोजेस्टासर्ट एक हार्मोन मोचक IUD है, जबकि सहेली गैर-स्टेरॉइडल गोली है।"],
+        ["निम्नलिखित में से कौन-सा युग्म सही सुमेलित नहीं है?",["ZIFT — 8 ब्लास्टोमियर तक भ्रूण फैलोपी नलिका में","IUT — 8 ब्लास्टोमियर से अधिक भ्रूण गर्भाशय में","GIFT — दाता अंडाणु फैलोपी नलिका में","ICSI — शुक्राणु को सीधे गर्भाशय में प्रविष्ट करना"],3,"शुक्राणु को गर्भाशय में प्रविष्ट करना IUI है; ICSI में शुक्राणु को सीधे अंडाणु के भीतर अंतःक्षेपित किया जाता है।"],
+        ["निम्नलिखित में से असत्य कथन चुनिए:",["प्राकृतिक विधियों के दुष्प्रभाव लगभग शून्य होते हैं","प्राकृतिक विधियों की असफलता दर बहुत कम होती है","कंडोम STI व एड्स से बचाता है","डायाफ्रॉम, ग्रीवा टोपी व वॉल्ट पुनः उपयोगी हैं"],1,"प्राकृतिक विधियों की असफलता दर काफी अधिक होती है।"],
+        ["निम्नलिखित में से कौन-सा युग्म गलत है?",["निरोध — पुरुष कंडोम ब्रांड","सहेली — साप्ताहिक गोली","लिप्पेस लूप — ताँबा मोचक IUD","अंतर्रोप — त्वचा के नीचे"],2,"लिप्पेस लूप औषधिरहित IUD है, ताँबा मोचक नहीं।"],
+        ["कथन I: गर्भनिरोधक गोलियाँ अंडोत्सर्ग व रोपण को रोकती हैं। कथन II: ये गर्भाशय ग्रीवा के श्लेष्मा की गुणता भी बदल देती हैं।",["दोनों कथन सत्य हैं","दोनों असत्य हैं","केवल I सत्य","केवल II सत्य"],0,"पृष्ठ 5 के अनुसार गोलियों के ये दोनों कार्य बिल्कुल सत्य हैं।"],
+        ["कथन I: उल्बवेधन द्वारा लिंग परीक्षण भारत में वैधानिक रूप से प्रतिबंधित है। कथन II: उल्बवेधन का उपयोग डाउन सिंड्रोम जैसे आनुवंशिक विकारों की जाँच हेतु होता है।",["दोनों कथन सत्य हैं","दोनों असत्य हैं","केवल I सत्य","केवल II सत्य"],0,"उल्बवेधन का वैध उपयोग आनुवंशिक विकार जाँच है, पर मादा भ्रूण हत्या रोकने हेतु लिंग परीक्षण प्रतिबंधित है।"],
+        ["निम्नलिखित में से कौन-सा युग्म सही सुमेलित है?",["इन-विवो निषेचन — GIFT","इन-विवो निषेचन — ICSI","इन-विट्रो निषेचन — IUI","अस्थायी गर्भनिरोधक — वासैक्टोमी"],0,"GIFT में अंडाणु को फैलोपी नलिका में रखा जाता है और निषेचन स्त्री शरीर के भीतर (इन-विवो) होता है।"],
+        ["कथन I: कंडोम को पुनः इस्तेमाल किया जा सकता है। कथन II: डायाफ्रॉम और वॉल्ट उपयोग के बाद फेंक दिए जाते हैं।",["दोनों सत्य हैं","दोनों असत्य हैं","केवल I सत्य","केवल II सत्य"],1,"यह उल्टा लिखा है: कंडोम फेंकने वाले होते हैं जबकि डायाफ्रॉम, ग्रीवा टोपी व वॉल्ट पुनः उपयोगी हैं।"],
+        ["चित्र 3.1 (ब) स्त्री कंडोम के संबंध में कौन-सा कथन सही है?",["यह पतली रबर/लेटेक्स से बना होता है और योनि व ग्रीवा को ढकता है","यह ताँबे से बना होता है","यह हार्मोन छोड़ता है","इसे केवल सर्जन लगाते हैं"],0,"स्त्री व पुरुष दोनों के कंडोम पतली रबर/लेटेक्स से बने रोधक साधन हैं।"],
+        ["चित्र 3.2 (कॉपर-टी) के निचले सिरे पर लटके हुए पतले धागों का क्या उपयोग होता है?",["जाँचने व आवश्यकता होने पर चिकित्सक द्वारा आसानी से निकालने में सहायता","अंडोत्सर्ग कराना","हार्मोन बनाना","रक्तस्राव रोकना"],0,"कॉपर-टी के धागे योनि में स्थिति की पुष्टि करने व समय पर सुरक्षित निकालने में सहायक होते हैं।"],
+        ["चित्र 3.3 (अंतर्रोप) में कितनी छोटी छड़नुमा इकाइयाँ दिखाई गई हैं?",["दो","चार","छह","दस"],2,"चित्र 3.3 में अंगुलियों के बीच छह पतली छड़नुमा अंतर्रोप इकाइयाँ दिखाई गई हैं।"],
+        ["चित्र 3.4 (अ) में शुक्रवाहक को कहाँ काटा और बाँधा हुआ दिखाया गया है?",["दोनों ओर के शुक्रवाहकों (वृषण के ऊपर) पर","मूत्राशय के अंदर","शिश्न मुंड पर","पुरस्थ ग्रंथि पर"],0,"चित्र 3.4 (अ) में दोनों तरफ के शुक्रवाहकों को काटकर धागे से बाँधा हुआ दिखाया गया है।"],
+        ["चित्र 3.4 (ब) में फैलोपी नलिकाओं को काटकर बाँधने का स्थान कहाँ दर्शाया गया है?",["दोनों फैलोपी नलिकाओं पर गर्भाशय के पास","गर्भाशय ग्रीवा पर","अंडाशय के भीतर","योनि में"],0,"चित्र 3.4 (ब) में दोनों ओर की फैलोपी नलिकाएँ काटकर बाँधी हुई दिखाई गई हैं।"],
+        ["कथन I: पुरुष या स्त्री बंध्यकरण में पूर्वस्थिति में लाने की गुंजाइश बहुत कम होती है। कथन II: ये तकनीकें गर्भनिरोध में बहुत प्रभावशाली हैं।",["दोनों कथन सत्य हैं","दोनों असत्य हैं","केवल I सत्य","केवल II सत्य"],0,"दोनों कथन पृष्ठ 6 के अनुसार पूर्णतः सत्य हैं।"],
+        ["निम्नलिखित में से कौन-सा समूह केवल 'हार्मोन आधारित गर्भनिरोधकों' का है?",["प्रोजेस्टासर्ट, LNG-20, सामान्य गोलियाँ, टीके व अंतर्रोप","कॉपर-टी, लिप्पेस लूप, सहेली, कंडोम","वासैक्टोमी, टूबैक्टोमी, वॉल्ट, डायाफ्रॉम","आवधिक संयम, बाह्य स्खलन, कॉपर-7"],0,"इस समूह के सभी साधन हार्मोन (प्रोजेस्टोजन/एस्ट्रोजन) पर आधारित हैं।"],
+        ["निम्नलिखित में से कौन-सा समूह 'गैर-हार्मोनल गर्भनिरोधकों' का है?",["कंडोम, डायाफ्रॉम, लिप्पेस लूप, कॉपर-टी, सहेली, वासैक्टोमी","LNG-20, प्रोजेस्टासर्ट, अंतर्रोप","दैनिक पिल्स, टीके, प्रोजेस्टासर्ट","केवल अंतर्रोप व LNG-20"],0,"सहेली (गैर-स्टेरॉइडल), लिप्पेस लूप, कॉपर-टी, कंडोम, डायाफ्रॉम व वासैक्टोमी किसी स्टेरॉइड हार्मोन का उपयोग नहीं करते।"],
+        ["कथन I: भारत में 1951 में परिवार नियोजन की शुरुआत हुई। कथन II: भारत विश्व का पहला देश था जिसने राष्ट्रीय स्तर पर जनन स्वास्थ्य कार्यक्रम शुरू किए।",["दोनों कथन सत्य हैं","दोनों असत्य हैं","केवल I सत्य","केवल II सत्य"],0,"दोनों कथन पृष्ठ 1–2 के अनुसार पूर्णतः सत्य हैं।"],
+        ["निम्नलिखित में से असत्य कथन पहचानिए:",["HIV व यकृतशोथ-बी संदूषित रक्ताधान से फैल सकते हैं","लैंगिक मस्से एक यौन संचारित संक्रमण है","15–24 वर्ष के आयु वर्ग में STI सबसे कम पाए जाते हैं","PID अनुपचारित STI की एक जटिलता है"],2,"15–24 वर्ष के आयु वर्ग में STI सबसे कम नहीं बल्कि बहुत अधिक संख्या में दर्ज किए गए हैं।"],
+        ["कथन I: सभी ART सुविधाएँ भारत के हर गाँव में सस्ती दर पर उपलब्ध हैं। कथन II: ART में उच्च परिशुद्धता व विशेषीकृत विशेषज्ञों की आवश्यकता होती है।",["दोनों सत्य हैं","कथन I असत्य है, कथन II सत्य है","कथन I सत्य है, कथन II असत्य है","दोनों असत्य हैं"],1,"ART बहुत महँगी होती हैं और फिलहाल केवल कुछ शहरों में ही उपलब्ध हैं।"],
+        ["निम्नलिखित में से कौन-सा कथन 'बंध्यता' के संदर्भ में सत्य है?",["यह सदैव स्त्री की असामान्यताओं के कारण होती है","यह पुरुष या स्त्री किसी के भी शारीरिक, रोगजन्य, जन्मजात, औषधिक, प्रतिरक्षात्मक या मनोवैज्ञानिक कारण से हो सकती है","इसका कोई चिकित्सीय समाधान नहीं है","यह केवल बुजुर्गों में होती है"],1,"बंध्यता का कारण पुरुष या स्त्री कोई भी हो सकता है।"],
+
+        // 76-100: NCERT अभ्यास प्रश्न (प्रश्न 1 से 12) एवं उच्च स्तरीय विश्लेषणात्मक प्रश्न
+        ["अभ्यास प्रश्न 11 (क): 'गर्भपात स्वतः भी हो सकता है।' यह कथन क्या है?",["सही","गलत","केवल 1971 के बाद सही","केवल शल्यक्रिया में सही"],0,"यह कथन सही है; विभिन्न आनुवंशिक, हार्मोनल या शारीरिक कारणों से गर्भपात स्वतः (स्वाभाविक) भी हो सकता है।"],
+        ["अभ्यास प्रश्न 11 (ख): 'बंध्यता सदैव स्त्री की असामान्यताओं/दोषों के कारण होती है।' यह कथन क्या है?",["सही","गलत (क्योंकि दोष पुरुष साथी में भी हो सकता है)","केवल भारत में सही","आंशिक सही"],1,"यह कथन गलत है; बंध्यता का कारण पुरुष या स्त्री दोनों में से कोई भी हो सकता है।"],
+        ["अभ्यास प्रश्न 11 (ग): 'एक प्राकृतिक गर्भनिरोधक उपाय के रूप में शिशु को पूर्णरूप से स्तनपान कराना सहायक होता है।' यह कथन क्या है?",["सही (अधिकतम 6 माह तक)","गलत","केवल 5 वर्ष तक सही","केवल दवा के साथ सही"],0,"यह कथन सही है; पूर्ण स्तनपान के दौरान अंडोत्सर्ग न होने से अधिकतम 6 माह तक प्राकृतिक गर्भनिरोध मिलता है।"],
+        ["अभ्यास प्रश्न 11 (घ): 'लोगों के जनन स्वास्थ्य के सुधार हेतु यौन संबंधित पहलुओं के बारे में जागरूकता पैदा करना एक प्रभावी उपाय है।' यह कथन क्या है?",["सही","गलत","केवल शहरों के लिए सही","अनुपयोगी"],0,"यह कथन पूर्णतः सही है; जागरूकता से भ्रांतियाँ दूर होती हैं और STI व अनचाही सगर्भता से बचाव होता है।"],
+        ["अभ्यास प्रश्न 12 (क): 'गर्भनिरोध के शल्यक्रियात्मक उपाय युग्मक बनने को रोकते हैं।' इस कथन का सही रूप क्या होगा?",["शल्यक्रियात्मक उपाय युग्मक परिवहन (संचार) को रोकते हैं, युग्मक बनने को नहीं","वे युग्मक बनने को दोगुना करते हैं","वे हार्मोन रोकते हैं","कथन पहले से सही है"],0,"वासैक्टोमी व टूबैक्टोमी युग्मक निर्माण को नहीं, बल्कि युग्मकों के परिवहन को रोकती हैं।"],
+        ["अभ्यास प्रश्न 12 (ख): 'सभी प्रकार के यौन संचारित रोग पूरी तरह से उपचार योग्य हैं।' इस कथन का सही रूप क्या है?",["यकृतशोथ-बी, जननिक परिसर्प तथा HIV संक्रमण को छोड़कर अन्य सभी STI प्रारंभिक अवस्था में पूर्णतः उपचार योग्य हैं","कोई भी STI उपचार योग्य नहीं है","केवल HIV उपचार योग्य है","कथन पहले से सही है"],0,"तीन रोगों (हेपेटाइटिस-B, जेनाइटल हर्पीज व HIV) को छोड़कर बाकी सभी STI प्रारंभिक अवस्था में ठीक हो सकते हैं।"],
+        ["अभ्यास प्रश्न 12 (ग): 'ग्रामीण महिलाओं के बीच गर्भनिरोधक के रूप में गोलियाँ (पिल्स) बहुत अधिक लोकप्रिय हैं।' इस कथन का सही संशोधन क्या है?",["गोलियाँ मुख्यतः शहरी महिलाओं (या महिलाओं द्वारा खूब स्वीकार्य, जबकि IUD भारत में व्यापक प्रचलित) में अधिक लोकप्रिय हैं","गोलियाँ केवल पुरुष खाते हैं","ग्रामीण महिलाएँ केवल वासैक्टोमी कराती हैं","गोलियाँ प्रतिबंधित हैं"],0,"एनसीईआरटी अभ्यास 12 (ग) के सुधार के अनुसार गोलियाँ मुख्यतः शहरी महिलाओं के बीच अधिक लोकप्रिय हैं।"],
+        ["अभ्यास प्रश्न 12 (घ): 'ईटी (ET) तकनीकों में भ्रूण को सदैव गर्भाशय में स्थानांतरित किया जाता है।' इस कथन का सही संशोधन क्या है?",["ET में 8 ब्लास्टोमियर तक के भ्रूण को फैलोपी नलिका (ZIFT) में तथा 8 से अधिक वाले को गर्भाशय (IUT) में स्थानांतरित किया जाता है","भ्रूण को सदैव योनि में रखते हैं","भ्रूण को सदैव अंडाशय में रखते हैं","कथन पहले से सही है"],0,"ET में स्थानांतरण स्थल भ्रूण की अवस्था (8 ब्लास्टोमियर की सीमा) पर निर्भर करता है।"],
+        ["अभ्यास प्रश्न 8: हमारे देश में उल्बवेधन (लिंग निर्धारण जाँच) पर प्रतिबंध आवश्यक क्यों है?",["क्योंकि इसके दुरुपयोग से मादा भ्रूण हत्या बढ़ती है और लिंग अनुपात बिगड़ता है","क्योंकि यह जाँच रोग नहीं बताती","क्योंकि इससे जुड़वाँ बच्चे होते हैं","यह प्रतिबंध अनावश्यक है"],0,"मादा भ्रूण हत्या की सामाजिक बुराई को रोकने हेतु लिंग परीक्षण पर प्रतिबंध अत्यंत आवश्यक है।"],
+        ["अभ्यास प्रश्न 5: भारत में जनसंख्या विस्फोट के प्रमुख कारण क्या हैं?",["मृत्युदर, MMR व IMR में तीव्र गिरावट तथा जनन आयु वर्ग के लोगों की बढ़ती संख्या","जन्मदर शून्य होना","युद्ध व अकाल","स्वास्थ्य सेवाओं का पतन"],0,"बेहतर स्वास्थ्य व जीवन स्तर से मृत्युदर घटी और जनन आयु की जनसंख्या बढ़ने से विस्फोटक वृद्धि हुई।"],
+        ["अभ्यास प्रश्न 6: क्या गर्भनिरोधकों का उपयोग न्यायोचित है?",["हाँ, अनियंत्रित जनसंख्या वृद्धि रोकने, बच्चों में अंतराल रखने व अनचाहे गर्भ से माँ के स्वास्थ्य की रक्षा हेतु यह पूर्णतः न्यायोचित है","नहीं, यह सर्वथा अनुचित है","केवल विदेशों में न्यायोचित है","कोई प्रभाव नहीं पड़ता"],0,"संसाधनों के संतुलन, जनसंख्या नियंत्रण तथा मातृ-शिशु स्वास्थ्य हेतु गर्भनिरोधक न्यायोचित हैं।"],
+        ["अभ्यास प्रश्न 4: पिछले 50 वर्षों में हमारे देश के जनन स्वास्थ्य में सुधार किन क्षेत्रों में स्पष्ट दिखता है?",["मातृ व शिशु मृत्युदर में गिरावट, चिकित्सा सहायता प्राप्त प्रसव, लघु परिवार, STI की शीघ्र पहचान व बंध्यता सहायता","केवल जनसंख्या वृद्धि","केवल शहरों का विस्तार","कोई सुधार नहीं हुआ"],0,"एनसीईआरटी के अनुसार इन सभी क्षेत्रों में उल्लेखनीय सुधार हुआ है।"],
+        ["अभ्यास प्रश्न 3: विद्यालयों में यौन शिक्षा का सबसे महत्वपूर्ण लाभ क्या है?",["किशोरों को सही वैज्ञानिक जानकारी देकर भ्रांतियों, STI, असुरक्षित यौन क्रियाओं व यौन शोषण से बचाना","केवल अतिरिक्त विषय जोड़ना","विवाह जल्दी कराना","कोई लाभ नहीं"],0,"वैज्ञानिक यौन शिक्षा युवाओं को स्वस्थ, जिम्मेदार और भ्रांति-मुक्त जीवन जीने में मदद करती है।"],
+        ["अभ्यास प्रश्न 2: आज के परिदृश्य में जनन स्वास्थ्य के किन पहलुओं पर विशेष ध्यान देने की आवश्यकता है?",["किशोर यौन शिक्षा, मादा भ्रूण हत्या पर रोक, जनसंख्या नियंत्रण, STI/HIV रोकथाम व सुरक्षित प्रसव सुविधाएँ","केवल महँगे अस्पताल बनाना","उल्बवेधन से लिंग परीक्षण की छूट","केवल शहरी विकास"],0,"ये सभी आज के परिदृश्य में सर्वोच्च प्राथमिकता वाले जनन स्वास्थ्य पहलू हैं।"],
+        ["अभ्यास प्रश्न 7 का तुलनात्मक विश्लेषण: जनन ग्रंथि हटाने (गोनेडेक्टॉमी) तथा बंध्यकरण (वासैक्टोमी/टूबैक्टोमी) में मूल अंतर क्या है?",["बंध्यकरण में लिंग हार्मोन व युग्मक निर्माण सामान्य रहते हैं (केवल परिवहन रुकता है), जबकि जनन ग्रंथि हटाने से हार्मोन व युग्मक दोनों हमेशा के लिए समाप्त हो जाते हैं","दोनों समान हैं","बंध्यकरण में हार्मोन बंद हो जाते हैं","गोनेडेक्टॉमी अस्थायी है"],0,"यही कारण है कि वासैक्टोमी/टूबैक्टोमी वैध गर्भनिरोधक हैं जबकि जनन ग्रंथि हटाना गर्भनिरोधक विकल्प नहीं है।"],
+        ["IUD, गोलियाँ तथा अंतर्रोप में से कौन-सा साधन 'शुक्राणुओं की भक्षकाणुक्रिया' को सीधे गर्भाशय में बढ़ाता है?",["IUD (अंतः गर्भाशयी युक्ति)","केवल गोलियाँ","केवल अंतर्रोप","तीनों नहीं"],0,"गर्भाशय के भीतर स्थित IUD शुक्राणुओं की भक्षकाणुक्रिया बढ़ाती हैं।"],
+        ["ताँबा मोचक IUD तथा हार्मोन मोचक IUD के कार्य में मुख्य समानता तथा मुख्य अंतर क्या है?",["समानता: दोनों शुक्राणु भक्षकाणुक्रिया बढ़ाते हैं; अंतर: Cu आयन शुक्राणु गतिशीलता/निषेचन क्षमता घटाते हैं जबकि हार्मोन मोचक गर्भाशय को रोपण अनुपयुक्त व ग्रीवा को शुक्राणु विरोधी बनाते हैं","दोनों अंडोत्सर्ग रोकते हैं","दोनों STI रोकते हैं","दोनों में कोई अंतर नहीं"],0,"दोनों की विशिष्ट क्रियाविधियाँ NEET के लिए अत्यंत महत्वपूर्ण हैं।"],
+        ["निम्नलिखित गर्भनिरोधक विधियों को उनकी 'असफलता दर के घटते क्रम' (सबसे अधिक असफलता ➔ सबसे कम असफलता) में व्यवस्थित करें:",["प्राकृतिक विधियाँ ➔ रोधक विधियाँ ➔ IUD/गोलियाँ ➔ शल्यक्रियात्मक बंध्यकरण","बंध्यकरण ➔ IUD ➔ प्राकृतिक विधियाँ","गोलियाँ ➔ प्राकृतिक विधियाँ ➔ बंध्यकरण","बंध्यकरण ➔ प्राकृतिक विधियाँ ➔ कंडोम"],0,"प्राकृतिक विधियों की असफलता दर सर्वाधिक और शल्यक्रियात्मक बंध्यकरण की सबसे कम होती है।"],
+        ["यदि किसी प्रयोगशाला में IVF किया जा रहा है, तो घटनाओं का सही क्रम क्या होगा?",["युग्मक संग्रहण ➔ पात्रे निषेचन (युग्मनज निर्माण) ➔ प्रारंभिक विदलन ➔ भ्रूण स्थानांतरण (ZIFT या IUT)","भ्रूण स्थानांतरण ➔ निषेचन ➔ युग्मक संग्रहण","विदलन ➔ युग्मक संग्रहण ➔ निषेचन","IUI ➔ ZIFT ➔ वासैक्टोमी"],0,"पहले अंडाणु व शुक्राणु एकत्रित किए जाते हैं, फिर पात्रे निषेचन, प्रारंभिक विदलन और अंत में ET (ZIFT/IUT)।"],
+        ["निम्नलिखित में से किस जोड़े में दोनों ही 'इन-विट्रो' (शरीर के बाहर निषेचन) तकनीकें हैं?",["ZIFT तथा ICSI","GIFT तथा IUI","AI तथा GIFT","IUI तथा आवधिक संयम"],0,"ZIFT (IVF के बाद) और ICSI दोनों में निषेचन शरीर के बाहर प्रयोगशाला में होता है।"],
+        ["निम्नलिखित में से किस जोड़े में दोनों ही 'इन-विवो' (शरीर के भीतर निषेचन) तकनीकें हैं?",["GIFT तथा IUI (AI)","ZIFT तथा IUT","ICSI तथा IUT","IVF तथा ZIFT"],0,"GIFT और AI/IUI दोनों में निषेचन स्त्री शरीर के अंदर होता है।"],
+        ["'प्रोजेस्टोजन' हार्मोन का उपयोग निम्नलिखित में से किन सभी गर्भनिरोधक रूपों में किया जा सकता है?",["गोलियाँ, हार्मोन मोचक IUD, टीके, अंतर्रोप तथा आपातकालिक गर्भनिरोधक","केवल कंडोम में","केवल लिप्पेस लूप में","केवल कॉपर-टी में"],0,"प्रोजेस्टोजन अकेले या एस्ट्रोजन के साथ इन सभी हार्मोनल गर्भनिरोधक रूपों में प्रयुक्त होता है।"],
+        ["यौन संचारित संक्रमणों में 'उपचार योग्य बनाम लाइलाज' का सही अनुपात एनसीईआरटी में उल्लिखित प्रमुख 8 रोगों (सुजाक, सिफिलिस, जननिक परिसर्प, क्लेमिडियता, ट्राइकोमोनसता, लैंगिक मस्से, यकृतशोथ-बी, HIV) में क्या है?",["5 उपचार योग्य : 3 लाइलाज (यकृतशोथ-बी, जननिक परिसर्प, HIV)","3 उपचार योग्य : 5 लाइलाज","4 : 4","8 : 0"],0,"एनसीईआरटी के अनुसार 3 (यकृतशोथ-बी, जननिक परिसर्प, HIV) को छोड़कर शेष 5 प्रारंभिक अवस्था में पूर्णतः उपचार योग्य हैं।"],
+        ["गर्भावस्था के किस चरण पर MTP कराने हेतु 2 पंजीकृत चिकित्सकों की सहमति अनिवार्य है और यह अवधि कुल कितने सप्ताह की है?",["12 से 24 सप्ताह के बीच (12 सप्ताह की अवधि)","0 से 12 सप्ताह के बीच","24 से 36 सप्ताह के बीच","1 से 4 सप्ताह के बीच"],0,"MTP संशोधन अधिनियम 2017 के अनुसार 12 से 24 सप्ताह के बीच 2 पंजीकृत चिकित्सकों की एकराय आवश्यक है।"],
+        ["अंतिम मास्टर प्रश्न (400वाँ प्रश्न): एक आदर्श जननात्मक स्वस्थ समाज के निर्माण हेतु अध्याय 3 का केंद्रीय संदेश क्या है?",["वैज्ञानिक जागरूकता, सुरक्षित जनन व गर्भनिरोधक विकल्प, STI रोकथाम, मादा भ्रूण हत्या का अंत तथा बंध्य दंपतियों के प्रति संवेदनशील चिकित्सा व गोद लेने को प्रोत्साहन","केवल औषधियों का निर्माण","केवल शल्यक्रिया को बढ़ावा","समस्याओं पर मौन रहना"],0,"अध्याय 3 शारीरिक, भावनात्मक, व्यवहारात्मक व सामाजिक रूप से संपूर्ण जनन स्वास्थ्य की स्थापना का व्यापक दृष्टिकोण प्रस्तुत करता है।"]
+      ]
+    };
+
+    /* =========================================================================
+       एप्लिकेशन स्टेट एवं ऑफलाइन स्टोरेज (localStorage) प्रबंधन
+       ========================================================================= */
+    const STORAGE_KEY = "ncert_ch3_repro_health_offline_v1";
+    const OPT_LABELS = ["A", "B", "C", "D"];
+
+    let appData = loadStorage();
+    let currentLevel = 1;
+    let currentIndex = 0;
+    let selectedTempOption = null;
+    let timerInterval = null;
+    let modalCallback = null;
+
+    function createEmptyLevelState() {
+      return {
+        answers: {},      // { qIdx: { chosen: 0..3, isCorrect: bool } }
+        bookmarks: {},    // { qIdx: true }
+        lastIndex: 0,
+        elapsedSec: 0
+      };
+    }
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          [1, 2, 3, 4].forEach(id => {
+            if (!parsed[id]) parsed[id] = createEmptyLevelState();
+          });
+          return parsed;
+        }
+      } catch (err) {
+        console.warn("Storage load error:", err);
+      }
+      return {
+        1: createEmptyLevelState(),
+        2: createEmptyLevelState(),
+        3: createEmptyLevelState(),
+        4: createEmptyLevelState(),
+        theme: "light"
+      };
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (err) {
+        console.warn("Storage save error:", err);
+      }
+    }
+
+    /* =========================================================================
+       थीम (लाइट / डार्क मोड)
+       ========================================================================= */
+    function applyTheme() {
+      const isDark = appData.theme === "dark";
+      document.body.classList.toggle("dark", isDark);
+      const btn = document.getElementById("themeBtn");
+      btn.textContent = isDark ? "☀️ लाइट मोड" : "🌙 डार्क मोड";
+    }
+
+    function toggleTheme() {
+      appData.theme = appData.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveStorage();
+    }
+
+    /* =========================================================================
+       नेविगेशन एवं होम डैशबोर्ड
+       ========================================================================= */
+    function showView(viewId) {
+      ["homeView", "testView", "resultView"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      document.getElementById("homeNavBtn").classList.toggle("hidden", viewId === "homeView");
+      if (viewId !== "testView") stopTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      stopTimer();
+      renderHome();
+      showView("homeView");
+    }
+
+    function getLevelStats(levelId) {
+      const state = appData[levelId];
+      const total = QUESTION_BANK[levelId].length;
+      let attempted = 0, correct = 0, wrong = 0;
+      Object.values(state.answers).forEach(a => {
+        attempted++;
+        if (a.isCorrect) correct++;
+        else wrong++;
+      });
+      const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
+      return { total, attempted, correct, wrong, skipped: total - attempted, accuracy };
+    }
+
+    function renderHome() {
+      let totalAtt = 0, totalCor = 0;
+      const grid = document.getElementById("levelsGrid");
+      grid.innerHTML = "";
+
+      LEVELS_META.forEach(meta => {
+        const st = getLevelStats(meta.id);
+        totalAtt += st.attempted;
+        totalCor += st.correct;
+        const pct = Math.round((st.attempted / st.total) * 100);
+
+        const card = document.createElement("div");
+        card.className = "card level-card";
+        card.innerHTML = `
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <span class="badge" style="background:${meta.bg};color:${meta.color};">${meta.tag}</span>
+              <span style="font-size:0.82rem;font-weight:700;color:var(--text-muted);">सही: ${st.correct} / ${st.total}</span>
+            </div>
+            <h2 style="margin:0 0 6px;font-size:1.15rem;font-weight:800;">${meta.name}</h2>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">${meta.desc}</p>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;margin-bottom:6px;">
+              <span>प्रगति: ${st.attempted} / ${st.total} प्रश्न</span>
+              <span style="color:${meta.color};">${pct}%</span>
+            </div>
+            <div class="progress-track" style="margin-bottom:14px;">
+              <div class="progress-fill" style="width:${pct}%;background:${meta.color};"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" style="flex:1;background:${meta.color};" onclick="startLevel(${meta.id})">
+                ${st.attempted > 0 ? "▶ टेस्ट जारी रखें" : "🚀 टेस्ट शुरू करें"}
+              </button>
+              ${st.attempted > 0 ? `<button class="btn btn-outline" onclick="openResultForLevel(${meta.id})" title="परिणाम देखें">📊</button>` : ""}
+              ${st.attempted > 0 ? `<button class="btn btn-outline" onclick="askResetLevel(${meta.id})" title="रीसेट करें">🔄</button>` : ""}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById("overallAttempted").textContent = `${totalAtt} / 400`;
+      document.getElementById("overallCorrect").textContent = totalCor;
+      document.getElementById("overallAccuracy").textContent = totalAtt ? `${Math.round((totalCor / totalAtt) * 100)}%` : "0%";
+    }
+
+    /* =========================================================================
+       टेस्ट इंजन (प्रश्न प्रदर्शन, चयन, सबमिट एवं व्याख्या)
+       ========================================================================= */
+    function startLevel(levelId) {
+      currentLevel = levelId;
+      const state = appData[currentLevel];
+      currentIndex = Math.min(state.lastIndex || 0, QUESTION_BANK[currentLevel].length - 1);
+      selectedTempOption = null;
+
+      const meta = LEVELS_META.find(m => m.id === levelId);
+      const badge = document.getElementById("activeLevelBadge");
+      badge.textContent = meta.name;
+      badge.style.background = meta.bg;
+      badge.style.color = meta.color;
+
+      showView("testView");
+      renderQuestion();
+      renderPalette();
+      updateLiveHeader();
+      startTimer();
+    }
+
+    function resumeCurrentLevel() {
+      startLevel(currentLevel);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      document.getElementById("liveTimer").textContent = formatTime(appData[currentLevel].elapsedSec);
+      timerInterval = setInterval(() => {
+        appData[currentLevel].elapsedSec++;
+        document.getElementById("liveTimer").textContent = formatTime(appData[currentLevel].elapsedSec);
+        if (appData[currentLevel].elapsedSec % 5 === 0) saveStorage();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      saveStorage();
+    }
+
+    function updateLiveHeader() {
+      const st = getLevelStats(currentLevel);
+      document.getElementById("qCounterText").textContent = `प्रश्न ${currentIndex + 1} / ${st.total}`;
+      document.getElementById("liveCorrect").textContent = st.correct;
+      document.getElementById("liveWrong").textContent = st.wrong;
+      const pct = Math.round((st.attempted / st.total) * 100);
+      document.getElementById("testProgressFill").style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      const qList = QUESTION_BANK[currentLevel];
+      const [qText, options, correctIdx, explanation] = qList[currentIndex];
+      const state = appData[currentLevel];
+      state.lastIndex = currentIndex;
+      const savedAns = state.answers[currentIndex];
+      selectedTempOption = null;
+
+      document.getElementById("qNumberBadge").textContent = `प्रश्न #${currentIndex + 1}`;
+      document.getElementById("questionText").textContent = qText;
+
+      // बुकमार्क बटन
+      const isBookmarked = !!state.bookmarks[currentIndex];
+      const bmBtn = document.getElementById("bookmarkBtn");
+      bmBtn.textContent = isBookmarked ? "★ चिह्नित" : "☆ चिह्नित करें";
+      bmBtn.style.borderColor = isBookmarked ? "var(--warn)" : "";
+      bmBtn.style.color = isBookmarked ? "var(--warn)" : "";
+
+      // चार विकल्प रेंडर करें
+      const optBox = document.getElementById("optionsContainer");
+      optBox.innerHTML = "";
+
+      options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-item";
+
+        if (savedAns) {
+          btn.classList.add("locked");
+          if (idx === correctIdx) btn.classList.add("correct");
+          else if (idx === savedAns.chosen && !savedAns.isCorrect) btn.classList.add("wrong");
+        } else {
+          btn.onclick = () => selectOption(idx);
+        }
+
+        btn.innerHTML = `
+          <span class="opt-letter">${OPT_LABELS[idx]}</span>
+          <span style="flex:1;">${optText}</span>
+          ${savedAns && idx === correctIdx ? '<span style="font-weight:800;color:var(--correct);">✔</span>' : ''}
+          ${savedAns && idx === savedAns.chosen && !savedAns.isCorrect ? '<span style="font-weight:800;color:var(--wrong);">✘</span>' : ''}
+        `;
+        optBox.appendChild(btn);
+      });
+
+      // सबमिट बटन एवं व्याख्या बॉक्स
+      const submitBtn = document.getElementById("submitBtn");
+      const solBox = document.getElementById("solutionContainer");
+
+      if (savedAns) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "✔ सबमिट हो चुका";
+        solBox.classList.remove("hidden", "is-correct", "is-wrong");
+        solBox.classList.add(savedAns.isCorrect ? "is-correct" : "is-wrong");
+
+        document.getElementById("resultVerdict").innerHTML = savedAns.isCorrect
+          ? '<span style="color:var(--correct);">🎉 बिल्कुल सही उत्तर!</span>'
+          : '<span style="color:var(--wrong);">❌ आपका उत्तर गलत है।</span>';
+
+        document.getElementById("correctAnswerLine").innerHTML =
+          `सही विकल्प: <span style="color:var(--correct);">(${OPT_LABELS[correctIdx]}) ${options[correctIdx]}</span>`;
+
+        document.getElementById("explanationText").innerHTML =
+          `<strong>हल / व्याख्या:</strong> ${explanation}`;
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "✔ उत्तर सबमिट करें";
+        solBox.classList.add("hidden");
+      }
+
+      // पिछला व अगला बटन
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.textContent = currentIndex === qList.length - 1 ? "परिणाम देखें 📊" : "अगला प्रश्न ➡";
+
+      updateLiveHeader();
+      highlightPaletteCurrent();
+      saveStorage();
+    }
+
+    function selectOption(idx) {
+      if (appData[currentLevel].answers[currentIndex]) return;
+      selectedTempOption = idx;
+      const items = document.querySelectorAll("#optionsContainer .option-item");
+      items.forEach((el, i) => el.classList.toggle("selected", i === idx));
+      document.getElementById("submitBtn").disabled = false;
+    }
+
+    function submitCurrentAnswer() {
+      if (selectedTempOption === null) return;
+      const state = appData[currentLevel];
+      if (state.answers[currentIndex]) return;
+
+      const correctIdx = QUESTION_BANK[currentLevel][currentIndex][2];
+      const isCorrect = selectedTempOption === correctIdx;
+
+      state.answers[currentIndex] = {
+        chosen: selectedTempOption,
+        isCorrect
+      };
+
+      saveStorage();
+      renderQuestion();
+      renderPalette();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      const total = QUESTION_BANK[currentLevel].length;
+      if (currentIndex < total - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResultScreen();
+      }
+    }
+
+    function toggleBookmark() {
+      const state = appData[currentLevel];
+      if (state.bookmarks[currentIndex]) delete state.bookmarks[currentIndex];
+      else state.bookmarks[currentIndex] = true;
+      saveStorage();
+      renderQuestion();
+      renderPalette();
+    }
+
+    function jumpNextUnanswered() {
+      const total = QUESTION_BANK[currentLevel].length;
+      const answers = appData[currentLevel].answers;
+      for (let offset = 1; offset <= total; offset++) {
+        const idx = (currentIndex + offset) % total;
+        if (!answers[idx]) {
+          currentIndex = idx;
+          renderQuestion();
+          return;
+        }
+      }
+      openInfoModal("सभी प्रश्न हल!", "इस लेवल के सभी 100 प्रश्न हल किए जा चुके हैं। आप अब परिणाम देख सकते हैं।");
+    }
+
+    /* =========================================================================
+       प्रश्न पैलेट (1 से 100)
+       ========================================================================= */
+    function renderPalette() {
+      const grid = document.getElementById("paletteGrid");
+      const total = QUESTION_BANK[currentLevel].length;
+      const state = appData[currentLevel];
+      grid.innerHTML = "";
+
+      for (let i = 0; i < total; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pal-btn";
+        btn.textContent = i + 1;
+        btn.dataset.idx = i;
+
+        const ans = state.answers[i];
+        if (ans) btn.classList.add(ans.isCorrect ? "ans-correct" : "ans-wrong");
+        if (state.bookmarks[i]) btn.classList.add("bookmarked");
+        if (i === currentIndex) btn.classList.add("current");
+
+        btn.onclick = () => {
+          currentIndex = i;
+          renderQuestion();
+        };
+        grid.appendChild(btn);
+      }
+    }
+
+    function highlightPaletteCurrent() {
+      document.querySelectorAll("#paletteGrid .pal-btn").forEach(btn => {
+        btn.classList.toggle("current", Number(btn.dataset.idx) === currentIndex);
+      });
+    }
+
+    /* =========================================================================
+       परिणाम एवं समीक्षा स्क्रीन
+       ========================================================================= */
+    function finishTestPrompt() {
+      const st = getLevelStats(currentLevel);
+      if (st.skipped > 0) {
+        openConfirmModal(
+          "परिणाम देखना चाहते हैं?",
+          `आपने अभी तक ${st.attempted} / ${st.total} प्रश्न हल किए हैं (${st.skipped} अनुत्तरित)। क्या आप वर्तमान परिणाम और सभी व्याख्याएँ देखना चाहते हैं?`,
+          () => showResultScreen()
+        );
+      } else {
+        showResultScreen();
+      }
+    }
+
+    function openResultForLevel(levelId) {
+      currentLevel = levelId;
+      showResultScreen();
+    }
+
+    function showResultScreen() {
+      stopTimer();
+      const st = getLevelStats(currentLevel);
+      const meta = LEVELS_META.find(m => m.id === currentLevel);
+      const pct = Math.round((st.correct / st.total) * 100);
+
+      document.getElementById("resultTitle").textContent = `${meta.name} — परिणाम`;
+      let msg = "अभ्यास जारी रखें! हर प्रश्न की व्याख्या ध्यान से पढ़ें।";
+      let emoji = "📘";
+      if (pct >= 85) { msg = "उत्कृष्ट प्रदर्शन! इस लेवल पर आपकी पकड़ शानदार है।"; emoji = "🏆"; }
+      else if (pct >= 65) { msg = "बहुत बढ़िया! थोड़े और अभ्यास से आप 100% अंक पा सकते हैं।"; emoji = "🌟"; }
+      else if (pct >= 40) { msg = "अच्छा प्रयास! गलत हुए प्रश्नों के हल अवश्य दोहराएँ।"; emoji = "💪"; }
+
+      document.getElementById("resultEmoji").textContent = emoji;
+      document.getElementById("resultSub").textContent = msg;
+      document.getElementById("resCorrect").textContent = st.correct;
+      document.getElementById("resWrong").textContent = st.wrong;
+      document.getElementById("resSkipped").textContent = st.skipped;
+      document.getElementById("resPercent").textContent = `${pct}% (${formatTime(appData[currentLevel].elapsedSec)})`;
+
+      showView("resultView");
+      renderReview("all");
+    }
+
+    function renderReview(filter) {
+      document.querySelectorAll(".review-filter-btn").forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.style.background = active ? "var(--primary)" : "";
+        btn.style.color = active ? "#fff" : "";
+        btn.style.borderColor = active ? "var(--primary)" : "";
+      });
+
+      const list = document.getElementById("reviewList");
+      const qList = QUESTION_BANK[currentLevel];
+      const answers = appData[currentLevel].answers;
+      list.innerHTML = "";
+
+      let shownCount = 0;
+
+      qList.forEach((item, idx) => {
+        const [qText, options, correctIdx, explanation] = item;
+        const ans = answers[idx];
+        const status = !ans ? "skipped" : (ans.isCorrect ? "correct" : "wrong");
+
+        if (filter !== "all" && filter !== status) return;
+        shownCount++;
+
+        const badgeColor = status === "correct" ? "var(--correct)" : (status === "wrong" ? "var(--wrong)" : "var(--warn)");
+        const badgeText = status === "correct" ? "✔ सही" : (status === "wrong" ? "✘ गलत" : "⬜ अनुत्तरित");
+
+        const div = document.createElement("div");
+        div.className = "review-item";
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+            <strong>प्रश्न ${idx + 1}</strong>
+            <span style="font-size:0.82rem;font-weight:800;color:${badgeColor};">${badgeText}</span>
+          </div>
+          <div style="font-weight:700;margin-bottom:8px;">${qText}</div>
+          <div style="font-size:0.9rem;margin-bottom:4px;">
+            ${ans ? `आपका उत्तर: <strong style="color:${ans.isCorrect ? 'var(--correct)' : 'var(--wrong)'};">(${OPT_LABELS[ans.chosen]}) ${options[ans.chosen]}</strong>` : 'आपका उत्तर: <em style="color:var(--text-muted);">नहीं दिया गया</em>'}
+          </div>
+          <div style="font-size:0.9rem;margin-bottom:8px;">
+            सही उत्तर: <strong style="color:var(--correct);">(${OPT_LABELS[correctIdx]}) ${options[correctIdx]}</strong>
+          </div>
+          <div style="font-size:0.88rem;color:var(--text-muted);padding-top:8px;border-top:1px dashed var(--border);">
+            <strong style="color:var(--text);">व्याख्या:</strong> ${explanation}
+          </div>
+        `;
+        list.appendChild(div);
+      });
+
+      if (shownCount === 0) {
+        list.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:20px;">इस श्रेणी में कोई प्रश्न नहीं है।</p>`;
+      }
+    }
+
+    /* =========================================================================
+       रीसेट एवं कस्टम मॉडल प्रबंधन (alert/confirm रहित)
+       ========================================================================= */
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      const confirmBtn = document.getElementById("modalConfirmBtn");
+      confirmBtn.classList.remove("hidden");
+      modalCallback = onConfirm;
+      document.getElementById("customModal").classList.remove("hidden");
+    }
+
+    function openInfoModal(title, message) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      document.getElementById("modalConfirmBtn").classList.add("hidden");
+      modalCallback = null;
+      document.getElementById("customModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("customModal").classList.add("hidden");
+      modalCallback = null;
+    }
+
+    document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+      const cb = modalCallback;
+      closeModal();
+      if (typeof cb === "function") cb();
+    });
+
+    function askResetLevel(levelId) {
+      openConfirmModal(
+        `लेवल ${levelId} रीसेट करें?`,
+        "इस लेवल के सभी सहेजे गए उत्तर और समय शून्य हो जाएँगे। क्या आप जारी रखना चाहते हैं?",
+        () => {
+          appData[levelId] = createEmptyLevelState();
+          saveStorage();
+          renderHome();
+        }
+      );
+    }
+
+    function askRestartCurrentLevel() {
+      openConfirmModal(
+        `लेवल ${currentLevel} पुनः शुरू करें?`,
+        "इस लेवल की पिछली प्रगति मिटाकर प्रश्न 1 से नया टेस्ट शुरू किया जाएगा।",
+        () => {
+          appData[currentLevel] = createEmptyLevelState();
+          saveStorage();
+          startLevel(currentLevel);
+        }
+      );
+    }
+
+    function askResetAll() {
+      openConfirmModal(
+        "सभी 4 लेवल रीसेट करें?",
+        "चारों लेवल (400 प्रश्न) की सभी सहेजी गई प्रगति मिट जाएगी। क्या आप निश्चित हैं?",
+        () => {
+          [1, 2, 3, 4].forEach(id => appData[id] = createEmptyLevelState());
+          saveStorage();
+          renderHome();
+        }
+      );
+    }
+
+    /* =========================================================================
+       कीबोर्ड शॉर्टकट्स (डेस्कटॉप उपयोगकर्ताओं के लिए)
+       ========================================================================= */
+    document.addEventListener("keydown", (e) => {
+      const testVisible = !document.getElementById("testView").classList.contains("hidden");
+      const modalVisible = !document.getElementById("customModal").classList.contains("hidden");
+      if (!testVisible || modalVisible) return;
+
+      const key = e.key.toLowerCase();
+      if (["1", "2", "3", "4"].includes(key)) selectOption(Number(key) - 1);
+      else if (["a", "b", "c", "d"].includes(key)) selectOption(["a", "b", "c", "d"].indexOf(key));
+      else if (e.key === "Enter") {
+        if (!appData[currentLevel].answers[currentIndex] && selectedTempOption !== null) {
+          submitCurrentAnswer();
+        } else if (appData[currentLevel].answers[currentIndex]) {
+          nextQuestion();
+        }
+      } else if (e.key === "ArrowRight") nextQuestion();
+      else if (e.key === "ArrowLeft") prevQuestion();
+    });
+
+    /* =========================================================================
+       प्रारंभीकरण
+       ========================================================================= */
+    window.onload = function () {
+      applyTheme();
+      renderHome();
+    };
+  </script>
+</body>
+</html>
