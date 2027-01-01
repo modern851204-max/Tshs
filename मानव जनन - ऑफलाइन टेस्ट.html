@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>अध्याय 2: मानव जनन — ऑफलाइन टेस्ट (400 प्रश्न)</title>
+  <!-- ऑनलाइन रहने पर Tailwind व Noto Sans Devanagari लोड होगा; ऑफलाइन में नीचे दिया गया कस्टम CSS पूरा डिज़ाइन संभालेगा -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       ऑफलाइन-फर्स्ट CSS डिज़ाइन सिस्टम (लाइट एवं डार्क थीम सहित)
+       ============================================================ */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #ccfbf1;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --correct: #16a34a;
+      --correct-bg: #f0fdf4;
+      --wrong: #dc2626;
+      --wrong-bg: #fef2f2;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111c33;
+      --surface-soft: #182744;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #273756;
+      --primary: #14b8a6;
+      --primary-hover: #0d9488;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --correct: #4ade80;
+      --correct-bg: rgba(22, 163, 74, 0.18);
+      --wrong: #f87171;
+      --wrong-bg: rgba(220, 38, 38, 0.18);
+      --warn: #fbbf24;
+      --warn-bg: rgba(217, 119, 6, 0.18);
+      --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover:not(:disabled) {
+      filter: brightness(0.92);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hidden { display: none !important; }
+
+    /* शीर्ष पट्टी */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+    }
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    /* सांख्यिकी ग्रिड */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* लेवल कार्ड्स ग्रिड */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 768px) {
+      .levels-grid { grid-template-columns: 1fr; }
+    }
+    .level-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .level-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* प्रगति पट्टी */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0f766e, #14b8a6);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* टेस्ट लेआउट */
+    .test-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .test-layout { grid-template-columns: 1fr; }
+    }
+
+    .question-box {
+      padding: 22px;
+    }
+    @media (max-width: 600px) {
+      .question-box { padding: 16px; }
+    }
+
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 14px 0 18px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* विकल्प कार्ड्स */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 500;
+      min-height: 54px;
+    }
+    .option-item:hover:not(.locked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .option-item.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .option-item.correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+    }
+    .option-item.wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-bg);
+    }
+    .option-item.locked {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .option-item.selected .opt-letter {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .option-item.correct .opt-letter {
+      background: var(--correct);
+      color: #fff;
+      border-color: var(--correct);
+    }
+    .option-item.wrong .opt-letter {
+      background: var(--wrong);
+      color: #fff;
+      border-color: var(--wrong);
+    }
+
+    /* व्याख्या / हल बॉक्स */
+    .solution-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border-left: 5px solid var(--primary);
+      background: var(--surface-soft);
+      animation: fadeIn 0.25s ease;
+    }
+    .solution-box.is-correct {
+      border-left-color: var(--correct);
+      background: var(--correct-bg);
+    }
+    .solution-box.is-wrong {
+      border-left-color: var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* प्रश्न पैलेट (1 से 100) */
+    .palette-card {
+      padding: 16px;
+      position: sticky;
+      top: 14px;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+    @media (max-width: 960px) {
+      .palette-grid {
+        grid-template-columns: repeat(10, 1fr);
+        max-height: 220px;
+      }
+    }
+    @media (max-width: 520px) {
+      .palette-grid { grid-template-columns: repeat(7, 1fr); }
+    }
+    .pal-btn {
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .pal-btn:hover { border-color: var(--accent); }
+    .pal-btn.current {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .pal-btn.ans-correct {
+      background: var(--correct);
+      color: #fff;
+      border-color: var(--correct);
+    }
+    .pal-btn.ans-wrong {
+      background: var(--wrong);
+      color: #fff;
+      border-color: var(--wrong);
+    }
+    .pal-btn.bookmarked::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+
+    /* मॉडल (Alert/Confirm का सुरक्षित विकल्प) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+      backdrop-filter: blur(3px);
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* समीक्षा सूची */
+    .review-item {
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      margin-bottom: 12px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- ==================== शीर्ष हेडर ==================== -->
+    <header class="card top-header">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:44px;height:44px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">
+          🧬
+        </div>
+        <div>
+          <h1 class="brand-title">अध्याय 2: मानव जनन — ऑफलाइन टेस्ट</h1>
+          <p class="brand-sub">कक्षा 12 जीव विज्ञान (NCERT अध्याय 2) • 4 लेवल • कुल 400 प्रश्न विस्तृत हल सहित</p>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button id="homeNavBtn" class="btn btn-outline hidden" onclick="goHome()">🏠 मुख्य पृष्ठ</button>
+        <button id="themeBtn" class="btn btn-outline" onclick="toggleTheme()" title="थीम बदलें">🌙 डार्क मोड</button>
+      </div>
+    </header>
+
+    <!-- ==================== 1. होम / लेवल चयन स्क्रीन ==================== -->
+    <section id="homeView">
+      <!-- समग्र प्रगति कार्ड्स -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">कुल उपलब्ध प्रश्न</div>
+          <div class="stat-val" style="color:var(--accent);">400</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">हल किए गए प्रश्न</div>
+          <div class="stat-val" id="overallAttempted">0 / 400</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">कुल सही उत्तर</div>
+          <div class="stat-val" id="overallCorrect" style="color:var(--correct);">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">समग्र सटीकता</div>
+          <div class="stat-val" id="overallAccuracy" style="color:var(--primary);">0%</div>
+        </div>
+      </div>
+
+      <!-- निर्देश पट्टी -->
+      <div class="card" style="padding:14px 18px;margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="font-size:0.9rem;color:var(--text-muted);">
+          <strong style="color:var(--text);">टेस्ट के नियम:</strong> किसी भी लेवल को चुनें ➔ 4 विकल्पों में से एक चुनें ➔ <strong>"उत्तर सबमिट करें"</strong> दबाएँ ➔ तुरंत सही उत्तर एवं व्याख्या देखें। आपकी प्रगति इस डिवाइस में ऑफलाइन सुरक्षित रहती है।
+        </div>
+        <button class="btn btn-outline" style="padding:7px 12px;font-size:0.82rem;" onclick="askResetAll()">🔄 सभी लेवल रीसेट करें</button>
+      </div>
+
+      <!-- चारों लेवल के कार्ड्स -->
+      <div id="levelsGrid" class="levels-grid"></div>
+    </section>
+
+    <!-- ==================== 2. लाइव टेस्ट स्क्रीन ==================== -->
+    <section id="testView" class="hidden">
+      <!-- टेस्ट स्टेटस बार -->
+      <div class="card" style="padding:14px 18px;margin-bottom:16px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="activeLevelBadge" class="badge" style="background:var(--primary-soft);color:var(--primary);">लेवल 1</span>
+            <span id="qCounterText" style="font-weight:700;font-size:0.95rem;">प्रश्न 1 / 100</span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:0.9rem;font-weight:700;">
+            <span style="color:var(--correct);">✔ सही: <span id="liveCorrect">0</span></span>
+            <span style="color:var(--wrong);">✘ गलत: <span id="liveWrong">0</span></span>
+            <span style="color:var(--accent);">⏱ <span id="liveTimer">00:00</span></span>
+            <button class="btn btn-accent" style="padding:7px 14px;font-size:0.85rem;" onclick="finishTestPrompt()">📊 परिणाम देखें</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="testProgressFill" class="progress-fill" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="test-layout">
+        <!-- बायाँ भाग: प्रश्न, विकल्प एवं हल -->
+        <div class="card question-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span id="qNumberBadge" class="badge" style="background:var(--accent-soft);color:var(--accent);">प्रश्न #1</span>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button id="bookmarkBtn" class="btn btn-outline" style="padding:6px 12px;font-size:0.82rem;" onclick="toggleBookmark()">☆ चिह्नित करें</button>
+            </div>
+          </div>
+
+          <div id="questionText" class="q-text">प्रश्न लोड हो रहा है...</div>
+
+          <!-- चार विकल्प -->
+          <div id="optionsContainer" class="options-list"></div>
+
+          <!-- सबमिट करने के बाद दिखने वाला उत्तर और व्याख्या बॉक्स -->
+          <div id="solutionContainer" class="solution-box hidden">
+            <div id="resultVerdict" style="font-weight:800;font-size:1rem;margin-bottom:6px;"></div>
+            <div id="correctAnswerLine" style="font-weight:700;font-size:0.94rem;margin-bottom:6px;"></div>
+            <div id="explanationText" style="font-size:0.94rem;color:var(--text);"></div>
+          </div>
+
+          <!-- नियंत्रण बटन -->
+          <div class="action-bar">
+            <button id="prevBtn" class="btn btn-outline" onclick="prevQuestion()">⬅ पिछला</button>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button id="submitBtn" class="btn btn-primary" onclick="submitCurrentAnswer()" disabled>✔ उत्तर सबमिट करें</button>
+              <button id="nextBtn" class="btn btn-accent" onclick="nextQuestion()">अगला प्रश्न ➡</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- दायाँ भाग: 1 से 100 प्रश्न पैलेट -->
+        <aside class="card palette-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <strong style="font-size:0.95rem;">प्रश्न पैलेट (1–100)</strong>
+            <button class="btn btn-outline" style="padding:4px 10px;font-size:0.78rem;" onclick="jumpNextUnanswered()">अगला अनुत्तरित</button>
+          </div>
+
+          <div id="paletteGrid" class="palette-grid"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:0.76rem;color:var(--text-muted);">
+            <span>🟢 सही</span>
+            <span>🔴 गलत</span>
+            <span>⬜ अनुत्तरित</span>
+            <span>🟠 चिह्नित</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. परिणाम एवं समीक्षा स्क्रीन ==================== -->
+    <section id="resultView" class="hidden">
+      <div class="card" style="padding:24px;margin-bottom:18px;text-align:center;">
+        <div id="resultEmoji" style="font-size:3rem;margin-bottom:6px;">🏆</div>
+        <h2 id="resultTitle" style="margin:0 0 6px;font-size:1.45rem;font-weight:800;">परीक्षा परिणाम</h2>
+        <p id="resultSub" style="margin:0 0 18px;color:var(--text-muted);font-size:0.95rem;"></p>
+
+        <div class="stats-grid" style="margin-bottom:18px;">
+          <div class="stat-box">
+            <div class="stat-label">सही उत्तर</div>
+            <div id="resCorrect" class="stat-val" style="color:var(--correct);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">गलत उत्तर</div>
+            <div id="resWrong" class="stat-val" style="color:var(--wrong);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">अनुत्तरित</div>
+            <div id="resSkipped" class="stat-val" style="color:var(--warn);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">प्रतिशत एवं समय</div>
+            <div id="resPercent" class="stat-val" style="color:var(--accent);">0%</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="resumeCurrentLevel()">📝 टेस्ट पर वापस जाएँ</button>
+          <button class="btn btn-outline" onclick="askRestartCurrentLevel()">🔄 यह लेवल पुनः शुरू करें</button>
+          <button class="btn btn-accent" onclick="goHome()">📚 अन्य लेवल चुनें</button>
+        </div>
+      </div>
+
+      <!-- विस्तृत समीक्षा -->
+      <div class="card" style="padding:20px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+          <h3 style="margin:0;font-size:1.1rem;font-weight:800;">सभी प्रश्नों के उत्तर एवं व्याख्या</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-outline review-filter-btn" data-filter="all" onclick="renderReview('all')">सभी (100)</button>
+            <button class="btn btn-outline review-filter-btn" data-filter="correct" onclick="renderReview('correct')">✔ सही</button>
+            <button class="btn btn-outline review-filter-btn" data-filter="wrong" onclick="renderReview('wrong')">✘ गलत</button>
+            <button class="btn btn-outline review-filter-btn" data-filter="skipped" onclick="renderReview('skipped')">⬜ अनुत्तरित</button>
+          </div>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== कस्टम कन्फर्मेशन मॉडल ==================== -->
+  <div id="customModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="modalTitle" style="margin:0 0 8px;font-size:1.12rem;font-weight:800;">पुष्टि करें</h3>
+      <p id="modalMessage" style="margin:0 0 18px;font-size:0.95rem;color:var(--text-muted);"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn btn-outline" onclick="closeModal()">रद्द करें</button>
+        <button id="modalConfirmBtn" class="btn btn-primary">हाँ, आगे बढ़ें</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       अध्याय 2: मानव जनन — 400 NCERT प्रश्न डेटाबैंक (4 लेवल × 100 प्रश्न)
+       प्रारूप: [प्रश्न, [विकल्प A, विकल्प B, विकल्प C, विकल्प D], सही_इंडेक्स (0-3), विस्तृत_हल]
+       ========================================================================= */
+
+    const LEVELS_META = [
+      {
+        id: 1,
+        name: "लेवल 1: आधारभूत स्तर",
+        tag: "Basic • 100 प्रश्न",
+        color: "#0f766e",
+        bg: "rgba(15,118,110,0.12)",
+        desc: "मानव जनन परिचय, पुरुष जनन तंत्र (वृषण, नलिकाएँ, ग्रंथियाँ) एवं स्त्री जनन तंत्र (अंडाशय, अंडवाहिनी, गर्भाशय, स्तन ग्रंथियाँ)।"
+      },
+      {
+        id: 2,
+        name: "लेवल 2: मध्यम स्तर",
+        tag: "Intermediate • 100 प्रश्न",
+        color: "#2563eb",
+        bg: "rgba(37,99,235,0.12)",
+        desc: "युग्मकजनन (शुक्रजनन, हार्मोनल नियमन, शुक्राणु संरचना, अंडजनन, पुटक विकास) एवं आर्तव चक्र तथा स्वच्छता।"
+      },
+      {
+        id: 3,
+        name: "लेवल 3: उन्नत स्तर",
+        tag: "Advanced • 100 प्रश्न",
+        color: "#9333ea",
+        bg: "rgba(147,51,234,0.12)",
+        desc: "निषेचन, लिंग निर्धारण, विदलन, अंतर्रोपण, सगर्भता, अपरा, भ्रूण परिवर्धन (1–9 माह), प्रसव एवं दुग्धस्रवण।"
+      },
+      {
+        id: 4,
+        name: "लेवल 4: बोर्ड एवं NEET मास्टर",
+        tag: "Master • 100 प्रश्न",
+        color: "#d97706",
+        bg: "rgba(217,119,6,0.14)",
+        desc: "गुणसूत्र व संख्यात्मक गणनाएँ, सही शारीरिक व विकासीय क्रम, चित्र आधारित, कथन-आधारित एवं NCERT अभ्यास प्रश्न।"
+      }
+    ];
+
+    const QUESTION_BANK = {
+      /* ======================== लेवल 1 (100 प्रश्न) ======================== */
+      1: [
+        // 1-10: मानव जनन परिचय
+        ["मानव किस प्रकार का जनन करने वाला प्राणी है?",["अलैंगिक एवं अंडप्रजक","लैंगिक एवं सजीवप्रजक (जरायुज)","अलैंगिक एवं सजीवप्रजक","लैंगिक एवं अंडप्रजक"],1,"मानव लैंगिक रूप से जनन करने वाला और सजीवप्रजक या जरायुज (विविपेरस) प्राणी है।"],
+        ["पुरुष में शुक्राणुओं तथा स्त्री में अंडाणु के निर्माण की प्रक्रिया को क्या कहते हैं?",["निषेचन","अंतर्रोपण","युग्मकजनन","प्रसव"],2,"युग्मकों (शुक्राणु एवं अंडाणु) की रचना की प्रक्रिया युग्मकजनन कहलाती है।"],
+        ["स्त्री जनन पथ में शुक्राणुओं के स्थानांतरण की प्रक्रिया क्या कहलाती है?",["वीर्यसेचन (इंसेमिनेशन)","अंडोत्सर्ग","विदलन","दुग्धस्रवण"],0,"स्त्री जनन पथ में शुक्राणुओं के स्थानांतरण को वीर्यसेचन कहा जाता है।"],
+        ["पुरुष तथा स्त्री युग्मकों के संलयन की क्रिया क्या कहलाती है?",["अंतर्रोपण","निषेचन","गर्भावधि","प्रसव"],1,"नर एवं मादा युग्मकों के संलयन को निषेचन कहते हैं, जिससे युग्मनज बनता है।"],
+        ["कोरकपुटी (ब्लास्टोसिस्ट) का गर्भाशय की दीवार से चिपक जाना क्या कहलाता है?",["वीर्यसेचन","अंतर्रोपण (इम्प्लांटेशन)","अंडोत्सर्ग","युग्मकजनन"],1,"कोरकपुटी का गर्भाशय अंतःस्तर में चिपककर अंतःस्थापित होना अंतर्रोपण कहलाता है।"],
+        ["भ्रूणीय परिवर्धन की अवधि को क्या कहा जाता है?",["आर्तव चक्र","गर्भावधि (जेस्टेशन)","रजोदर्शन","स्पर्मिएशन"],1,"गर्भ के भीतर भ्रूण के विकास की संपूर्ण अवधि गर्भावधि कहलाती है।"],
+        ["पूर्ण विकसित शिशु के जन्म की प्रक्रिया को विज्ञान की भाषा में क्या कहते हैं?",["अंतर्रोपण","प्रसव (पारट्युरिशन)","दुग्धस्रवण","निषेचन"],1,"शिशु के जन्म की क्रिया को प्रसव कहा जाता है।"],
+        ["मानव में जनन घटनाएँ मुख्यतः किस अवस्था के पश्चात् संपन्न होती हैं?",["जन्म के तुरंत बाद","यौवनारंभ के पश्चात्","50 वर्ष के बाद","वृद्धावस्था में"],1,"मानव में जनन घटनाएँ यौवनारंभ (प्यूबर्टी) के पश्चात् प्रारंभ होती हैं।"],
+        ["स्त्रियों में अंडाणु की रचना लगभग किस आयु में समाप्त हो जाती है?",["30 वर्ष","40 वर्ष","50 वर्ष","70 वर्ष"],2,"एनसीईआरटी के अनुसार स्त्रियों में अंडाणु की रचना लगभग 50 वर्ष की आयु में समाप्त हो जाती है।"],
+        ["पुरुषों में शुक्राणुओं के बनने के संबंध में कौन-सा कथन सही है?",["50 वर्ष पर बंद हो जाता है","वृद्ध पुरुष में भी शुक्राणु बनना जारी रहता है","जन्म से पहले पूरा हो जाता है","केवल 20 से 30 वर्ष तक होता है"],1,"एक वृद्ध पुरुष में भी शुक्राणुओं का निर्माण जारी रहता है, जबकि स्त्रियों में ~50 वर्ष पर अंडाणु निर्माण रुक जाता है।"],
+
+        // 11-20: पुरुष जनन तंत्र - वृषण एवं वृषणकोष
+        ["पुरुष जनन तंत्र शरीर के किस क्षेत्र में अवस्थित होता है?",["वक्ष क्षेत्र","श्रोणि क्षेत्र (पेल्विस रीजन)","कपाल क्षेत्र","ग्रीवा क्षेत्र"],1,"पुरुष जनन तंत्र शरीर के श्रोणि क्षेत्र में स्थित होता है।"],
+        ["पुरुष का प्राथमिक लैंगिक अंग कौन-सा है?",["शिश्न","वृषण","शुक्राशय","पुरस्थ ग्रंथि"],1,"एक जोड़ा वृषण पुरुष के प्राथमिक लैंगिक अंग हैं जो शुक्राणु और एंड्रोजन उत्पन्न करते हैं।"],
+        ["मानव में वृषण उदर गुहा के बाहर किस थैली में स्थित होते हैं?",["गर्भाशय","वृषणकोष (स्क्रोटम)","मूत्राशय","अधिवृषण"],1,"वृषण उदर गुहा के बाहर एक थैलीनुमा संरचना में होते हैं जिसे वृषणकोष कहते हैं।"],
+        ["वृषणकोष वृषणों के तापमान को शरीर के सामान्य तापमान से कितना कम रखता है?",["0.5–1°C कम","2–2.5°C कम","5–7°C कम","10°C कम"],1,"वृषणकोष वृषणों का तापमान शरीर से 2–2.5°C कम रखता है, जो शुक्राणुजनन के लिए आवश्यक है।"],
+        ["वृषणों का तापमान शरीर से कम होना किस प्रक्रिया के लिए आवश्यक है?",["पाचन","श्वसन","शुक्राणुजनन","रक्त निर्माण"],2,"शुक्राणुजनन (स्पर्मेटोजेनेसिस) के लिए शरीर के तापमान से 2–2.5°C कम तापमान अनिवार्य है।"],
+        ["वयस्क पुरुष में प्रत्येक वृषण की आकृति कैसी होती है?",["गोलाकार","अंडाकार","त्रिभुजाकार","बेलनाकार"],1,"वयस्कों में प्रत्येक वृषण अंडाकार होता है और सघन आवरण से ढका रहता है।"],
+        ["वयस्क पुरुष में प्रत्येक वृषण की लंबाई लगभग कितनी होती है?",["1 से 2 सेमी","4 से 5 सेमी","10 से 12 सेमी","15 से 18 सेमी"],1,"प्रत्येक वृषण की लंबाई लगभग 4 से 5 सेमी होती है।"],
+        ["वयस्क पुरुष में प्रत्येक वृषण की चौड़ाई लगभग कितनी होती है?",["0.5 से 1 सेमी","2 से 3 सेमी","6 से 8 सेमी","10 सेमी"],1,"प्रत्येक वृषण की चौड़ाई लगभग 2 से 3 सेमी होती है।"],
+        ["प्रत्येक वृषण में लगभग कितने कक्ष (वृषण पालिकाएँ) होते हैं?",["50","100","250","1000"],2,"प्रत्येक वृषण में लगभग 250 कक्ष होते हैं जिन्हें वृषण पालिका (टेस्टिकुलर लोब्यूल) कहते हैं।"],
+        ["प्रत्येक वृषण पालिका के अंदर कितनी अति कुंडलित शुक्रजनक नलिकाएँ होती हैं?",["एक से तीन","पाँच से दस","बीस से तीस","सौ"],0,"प्रत्येक वृषण पालिका में एक से लेकर तीन अति कुंडलित शुक्रजनक नलिकाएँ होती हैं।"],
+
+        // 21-30: शुक्रजनक नलिका, सर्टोली एवं लीडिग कोशिकाएँ
+        ["वृषण में शुक्राणु वास्तव में किस संरचना के भीतर निर्मित होते हैं?",["अधिवृषण","शुक्रजनक नलिकाएँ (सेमिनिफेरस ट्यूब्यूल्स)","शुक्राशय","मूत्रमार्ग"],1,"शुक्रजनक नलिकाओं के भीतर शुक्राणुओं का निर्माण होता है।"],
+        ["प्रत्येक शुक्रजनक नलिका का भीतरी भाग किन दो प्रकार की कोशिकाओं से स्तरित होता है?",["लीडिग व रक्त कोशिकाएँ","नर जर्म कोशिकाएँ (शुक्राणुजन) और सर्टोली कोशिकाएँ","कूपिका व पेशी कोशिकाएँ","कणिकामय व प्रावरक कोशिकाएँ"],1,"शुक्रजनक नलिका की भीतरी सतह शुक्राणुजन (नर जर्म कोशिकाएँ) तथा सर्टोली कोशिकाओं से स्तरित होती है।"],
+        ["शुक्रजनक नलिका में कौन-सी कोशिकाएँ अर्धसूत्री विभाजन द्वारा शुक्राणु बनाती हैं?",["सर्टोली कोशिकाएँ","लीडिग कोशिकाएँ","नर जर्म कोशिकाएँ (शुक्राणुजन)","प्रतिरक्षा कोशिकाएँ"],2,"नर जर्म कोशिकाएँ (शुक्राणुजन) अर्धसूत्री विभाजन के फलस्वरूप शुक्राणुओं का निर्माण करती हैं।"],
+        ["विभाजित होने वाली नर जर्म कोशिकाओं को पोषण कौन प्रदान करता है?",["लीडिग कोशिकाएँ","सर्टोली कोशिकाएँ","रक्त कोशिकाएँ","शुक्राशय"],1,"सर्टोली कोशिकाएँ विकासशील जर्म कोशिकाओं को पोषण प्रदान करती हैं।"],
+        ["शुक्रजनक नलिकाओं के बाहरी क्षेत्र को क्या कहा जाता है?",["अंतराली अवकाश (इंटरस्टीशियल स्पेस)","गह्वर","वृषण जालिका","अधिवृषण"],0,"शुक्रजनक नलिकाओं के बाहर स्थित स्थान को अंतराली अवकाश कहते हैं।"],
+        ["अंतराली अवकाश में कौन-सी प्रमुख अंतःस्रावी कोशिकाएँ पाई जाती हैं?",["सर्टोली कोशिकाएँ","अंतराली या लीडिग कोशिकाएँ","अंडजननी","कणिकामय कोशिकाएँ"],1,"अंतराली अवकाश में छोटी रुधिर वाहिकाएँ और लीडिग (अंतराली) कोशिकाएँ होती हैं।"],
+        ["लीडिग कोशिकाओं द्वारा कौन-से वृषण हार्मोन संश्लेषित व स्रावित होते हैं?",["एस्ट्रोजन","प्रोजेस्टेरॉन","पुंजन (एंड्रोजन)","ऑक्सीटोसिन"],2,"लीडिग कोशिकाएँ पुंजन (एंड्रोजन) नामक वृषण हार्मोन संश्लेषित व स्रावित करती हैं।"],
+        ["अंतराली अवकाश में लीडिग कोशिकाओं और रुधिर वाहिकाओं के अतिरिक्त अन्य कौन-सी कोशिकाएँ पाई जाती हैं?",["प्रतिरक्षात्मक कार्य करने वाली कोशिकाएँ","अस्थि कोशिकाएँ","तंत्रिका कोशिकाएँ","त्वचा कोशिकाएँ"],0,"एनसीईआरटी के अनुसार अंतराली अवकाश में कुछ अन्य कोशिकाएँ भी होती हैं जो प्रतिरक्षात्मक कार्य करने में सक्षम हैं।"],
+        ["निम्नलिखित में से कौन-सी संरचना पुरुष लिंग सहायक नलिकाओं में शामिल नहीं है?",["वृषण जालिकाएँ","शुक्र वाहिकाएँ","अधिवृषण","अंडवाहिनी"],3,"अंडवाहिनी स्त्री सहायक नलिका है; वृषण जालिका, शुक्र वाहिका, अधिवृषण व शुक्रवाहक पुरुष सहायक नलिकाएँ हैं।"],
+        ["शुक्रजनक नलिकाएँ वृषण के भीतर किसके माध्यम से शुक्र वाहिकाओं में खुलती हैं?",["वृषण जालिकाओं (रेटे टेस्टिस) के माध्यम से","मूत्रवाहिनी से","शुक्राशय से","शिश्न मुंड से"],0,"शुक्रजनक नलिकाएँ वृषण जालिका के माध्यम से शुक्र वाहिकाओं (वास इफेरेंशिया) में खुलती हैं।"],
+
+        // 31-40: पुरुष सहायक नलिकाएँ एवं बाह्य जननेंद्रिय
+        ["शुक्र वाहिकाएँ वृषण से निकलकर किस संरचना में खुलती हैं?",["अधिवृषण (एपिडिडिमिस)","मूत्राशय","पुरस्थ ग्रंथि","कंदमूत्रपथ ग्रंथि"],0,"शुक्र वाहिकाएँ वृषण से चलकर अधिवृषण में खुलती हैं।"],
+        ["अधिवृषण प्रत्येक वृषण की किस सतह पर स्थित होता है?",["अग्र सतह पर","पश्च सतह पर","भीतरी केंद्र में","उदर के ऊपर"],1,"अधिवृषण प्रत्येक वृषण की पश्च सतह पर स्थित होता है।"],
+        ["अधिवृषण से आगे बढ़कर शुक्रवाहक उदर की ओर जाकर किसके ऊपर लूप बनाता है?",["यकृत","मूत्राशय","आमाशय","वृक्क"],1,"शुक्रवाहक उदर की ओर ऊपर जाती है और मूत्राशय के ऊपर की ओर लूप बनाती है।"],
+        ["शुक्रवाहक में किस ग्रंथि की वाहिनी आकर मिलती है जिससे स्खलनीय वाहिनी बनती है?",["पुरस्थ ग्रंथि","शुक्राशय","कंदमूत्रपथ ग्रंथि","पीयूष ग्रंथि"],1,"शुक्रवाहक में शुक्राशय की वाहिनी मिलकर मूत्रमार्ग में स्खलनीय वाहिनी के रूप में खुलती है।"],
+        ["पुरुष की सहायक नलिकाओं का मुख्य कार्य क्या है?",["हार्मोन बनाना","शुक्राणुओं का भंडारण तथा मूत्रमार्ग से बाहर स्थानांतरण","रक्त शुद्धिकरण","मूत्र निर्माण"],1,"ये नलिकाएँ वृषण से प्राप्त शुक्राणुओं का भंडारण एवं मूत्रमार्ग द्वारा बाहर स्थानांतरण करती हैं।"],
+        ["मूत्रमार्ग शिश्न से गुजरते हुए बाहर जिस छिद्र के रूप में खुलता है, उसे क्या कहते हैं?",["मूत्राशय मुख (यूरेथ्रल मीऐटस)","योनिद्वार","अग्रच्छद","नाभिका"],0,"मूत्रमार्ग शिश्न के माध्यम से बाहर एक छिद्र में खुलता है जिसे मूत्राशय मुख कहते हैं।"],
+        ["पुरुष की बाह्य जननेंद्रिय क्या कहलाती है?",["वृषण","अधिवृषण","शिश्न (पेनिस)","शुक्राशय"],2,"शिश्न पुरुष की बाहरी जननेंद्रिय है जो विशेष ऊतकों से बना होता है।"],
+        ["शिश्न का अंतिम वर्धित (फूला हुआ) भाग क्या कहलाता है?",["अग्रच्छद","शिश्न मुंड (ग्लांस पेनिस)","वृषणकोष","मूत्राशय मुख"],1,"शिश्न का अंतिम वर्धित भाग शिश्न मुंड कहलाता है।"],
+        ["शिश्न मुंड को ढकने वाली ढीली त्वचा क्या कहलाती है?",["अग्रच्छद (फोरस्किन)","योनिच्छद","परिगर्भाशय","अध्यावरण"],0,"शिश्न मुंड एक ढीली त्वचा से ढका होता है जिसे अग्रच्छद कहते हैं।"],
+        ["शिश्न में उपस्थित विशेष ऊतक किस क्रिया में सहायता करते हैं?",["शिश्न के उद्घर्षण या उठान (इरेक्शन) में","अंडोत्सर्ग में","दुग्धस्रवण में","पाचन में"],0,"विशेष ऊतक शिश्न के उठान में सहायता करके वीर्यसेचन को सुगम बनाते हैं।"],
+
+        // 41-50: पुरुष सहायक ग्रंथियाँ एवं शुक्रीय प्लाज्मा
+        ["पुरुष लिंग की सहायक ग्रंथियों में निम्नलिखित में से कौन शामिल हैं?",["एक जोड़ा शुक्राशय","एक पुरस्थ (प्रोस्टेट) ग्रंथि","एक जोड़ा बल्बोयूरेथ्रल ग्रंथियाँ","उपरोक्त सभी"],3,"एक जोड़ा शुक्राशय, एक प्रोस्टेट ग्रंथि तथा एक जोड़ा बल्बोयूरेथ्रल (कंदमूत्रपथ) ग्रंथियाँ पुरुष सहायक ग्रंथियाँ हैं।"],
+        ["पुरुष की किस सहायक ग्रंथि की संख्या केवल एक (अयुग्मित) होती है?",["शुक्राशय","पुरस्थ (प्रोस्टेट) ग्रंथि","बल्बोयूरेथ्रल ग्रंथि","वृषण"],1,"शुक्राशय और बल्बोयूरेथ्रल ग्रंथियाँ एक-एक जोड़ी होती हैं, जबकि पुरस्थ (प्रोस्टेट) ग्रंथि एक होती है।"],
+        ["पुरुष सहायक ग्रंथियों का स्राव मिलकर क्या बनाता है?",["रक्त प्लाज्मा","शुक्रीय (सेमिनल) प्लाज्मा","लसीका","पित्त रस"],1,"इन तीनों सहायक ग्रंथियों का स्राव शुक्रीय प्लाज्मा का निर्माण करता है।"],
+        ["शुक्रीय प्लाज्मा मुख्यतः किन घटकों से भरपूर होता है?",["ग्लूकोज व लोहा","फ्रुक्टोज, कैल्सियम तथा कुछ एंजाइम","यूरिया व अम्ल","केवल वसा"],1,"शुक्रीय प्लाज्मा फ्रुक्टोज (फल शर्करा), कैल्सियम तथा कुछ प्रकिण्वों (एंजाइम्स) से भरपूर होता है।"],
+        ["मैथुन के दौरान शिश्न में स्नेहन (लूब्रिकेशन) प्रदान करने में किस ग्रंथि का स्राव सहायक होता है?",["पीयूष ग्रंथि","बल्बोयूरेथ्रल (कंदमूत्रपथ) ग्रंथियाँ","थायरॉइड ग्रंथि","अधिवृक्क ग्रंथि"],1,"बल्बोयूरेथ्रल ग्रंथियों का स्राव मैथुन के दौरान शिश्न में स्नेहन प्रदान करने में सहायक होता है।"],
+        ["चित्र 2.1 (अ) में बल्बोयूरेथ्रल ग्रंथि को हिंदी में किस नाम से नामांकित किया गया है?",["कंदमूत्रपथ ग्रंथि","पुरस्थ ग्रंथि","शुक्राशय","अधिवृषण"],0,"एनसीईआरटी चित्र 2.1 में बल्बोयूरेथ्रल ग्रंथि को कंदमूत्रपथ ग्रंथि लिखा गया है।"],
+        ["शुक्राणुओं के साथ शुक्रीय प्लाज्मा मिलकर क्या बनाता है?",["मूत्र","वीर्य (सीमेन)","रक्त","पीत पिंड"],1,"शुक्राणु + शुक्रीय प्लाज्मा = वीर्य (सीमेन)।"],
+        ["पुरुष की सहायक नलिकाओं तथा ग्रंथियों के कार्य को कौन-से हार्मोन बनाए रखते हैं?",["एस्ट्रोजन","प्रोजेस्टेरॉन","वृषण हार्मोन (एंड्रोजेन्स)","प्रोलैक्टिन"],2,"पुरुष सहायक नलिकाओं एवं ग्रंथियों की क्रियाशीलता वृषण हार्मोन (एंड्रोजन) द्वारा नियंत्रित रहती है।"],
+        ["शुक्रजनक नलिका में सर्टोली कोशिकाओं का दूसरा मुख्य कार्य क्या है?",["पुंजन बनाना","जर्म कोशिकाओं को पोषण व शुक्राणुजनन में सहायता देना","वीर्य स्नेहन","मूत्र परिवहन"],1,"सर्टोली कोशिकाएँ पोषण देती हैं और FSH से उद्दीपित होकर शुक्राणुजनन में सहायक घटक स्रावित करती हैं।"],
+        ["शुक्राशय से प्राप्त फल शर्करा (फ्रुक्टोज) का मुख्य कार्य क्या है?",["शुक्राणुओं की गतिशीलता हेतु ऊर्जा प्रदान करना","रक्त जमाना","अंडाणु तोड़ना","मूत्र बनाना"],0,"शुक्रीय प्लाज्मा में उपस्थित फ्रुक्टोज शुक्राणुओं के लिए ऊर्जा स्रोत का कार्य करता है।"],
+
+        // 51-65: स्त्री जनन तंत्र - अंडाशय एवं अंडवाहिनी
+        ["स्त्री का प्राथमिक लैंगिक अंग कौन-सा है?",["गर्भाशय","योनि","अंडाशय (ओवरी)","स्तन ग्रंथि"],2,"एक जोड़ा अंडाशय स्त्री के प्राथमिक लैंगिक अंग हैं।"],
+        ["अंडाशय के दो प्रमुख कार्य क्या हैं?",["अंडाणु तथा कई स्टेरॉयड (अंडाशयी) हार्मोन उत्पन्न करना","केवल दूध बनाना","केवल निषेचन कराना","केवल रक्त बनाना"],0,"अंडाशय मादा युग्मक (अंडाणु) तथा अंडाशयी स्टेरॉयड हार्मोन उत्पन्न करते हैं।"],
+        ["उदर के निचले भाग में अंडाशय किस प्रकार स्थित होते हैं?",["बीच में केवल एक","दोनों ओर एक-एक","वक्ष में","गर्भाशय के अंदर"],1,"उदर के निचले भाग के दोनों ओर एक-एक अंडाशय स्थित होता है।"],
+        ["प्रत्येक अंडाशय की लंबाई लगभग कितनी होती है?",["0.5 से 1 सेमी","2 से 4 सेमी","10 से 12 सेमी","20 सेमी"],1,"प्रत्येक अंडाशय की लंबाई लगभग 2 से 4 सेमी होती है।"],
+        ["अंडाशय श्रोणि भित्ति तथा गर्भाशय से किसके द्वारा जुड़ा होता है?",["अस्थि द्वारा","स्नायुओं (लिगामेंट्स) द्वारा","पेशी तंतु द्वारा","उपास्थि द्वारा"],1,"प्रत्येक अंडाशय श्रोणि भित्ति व गर्भाशय से स्नायुओं द्वारा जुड़ा रहता है।"],
+        ["अंडाशय की बाहरी पतली उपकला किस ऊतक से जुड़ी होती है?",["अंडाशय पीठिका (ओवेरियन स्ट्रोमा)","गर्भाशय पेशीस्तर","अंतराली अवकाश","वसा ऊतक"],0,"प्रत्येक अंडाशय एक पतली उपकला से ढका होता है जो अंडाशय पीठिका (स्ट्रोमा) से जुड़ा होता है।"],
+        ["अंडाशय पीठिका (स्ट्रोमा) किन दो क्षेत्रों में विभक्त होती है?",["बाह्यचोल व अंतःचोल","परिधीय वल्कुट (कॉर्टेक्स) तथा आंतरिक मध्यांश (मेडुला)","शीर्ष व पूँछ","प्रांकुर व मूलांकुर"],1,"अंडाशय पीठिका परिधीय वल्कुट और आंतरिक मध्यांश दो क्षेत्रों में विभक्त होती है।"],
+        ["स्त्री की सहायक नलिकाओं में कौन-कौन सम्मिलित हैं?",["अंडवाहिनियाँ, गर्भाशय तथा योनि","केवल अंडाशय","केवल स्तन ग्रंथियाँ","अंडाशय व भगशेफ"],0,"अंडवाहिनियाँ (डिंबवाहिनी/फैलोपियन नलिका), गर्भाशय तथा योनि मिलकर स्त्री सहायक नलिकाएँ बनाती हैं।"],
+        ["प्रत्येक डिंबवाहिनी (फैलोपियन) नली की लंबाई लगभग कितनी होती है?",["2 से 4 सेमी","4 से 5 सेमी","10 से 12 सेमी","25 से 30 सेमी"],2,"प्रत्येक डिंबवाहिनी नली लगभग 10–12 सेमी लंबी होती है।"],
+        ["अंडाशय के ठीक पास स्थित डिंबवाहिनी का कीप जैसा भाग क्या कहलाता है?",["तुंबिका (एंपुला)","कीपक (इंफन्डीबुलम)","संकीर्ण पथ (इस्थमस)","ग्रीवा"],1,"अंडाशय के पास डिंबवाहिनी का कीपाकार भाग कीपक कहलाता है।"],
+        ["कीपक के किनारों पर पाए जाने वाले अंगुलि सदृश प्रक्षेप क्या कहलाते हैं?",["झालर (फिम्ब्री)","जरायु अंकुरक","कूपिकाएँ","भगोष्ठ"],0,"कीपक के किनारों पर अंगुली जैसी संरचनाएँ झालर (फिम्ब्री) कहलाती हैं।"],
+        ["झालर (फिम्ब्री) का मुख्य कार्य क्या है?",["निषेचन कराना","अंडोत्सर्ग के दौरान अंडाशय से उत्सर्जित अंडाणु को संग्रह करना","दुग्ध स्राव","गर्भाशय संकुचन"],1,"झालर अंडोत्सर्ग पर अंडाशय से निकले अंडाणु को ग्रहण कर अंडवाहिनी में भेजने में सहायक होते हैं।"],
+        ["कीपक आगे चलकर अंडवाहिनी के किस चौड़े भाग में खुलता है?",["संकीर्ण पथ","तुंबिका (एंपुला)","ग्रीवा नाल","योनि"],1,"कीपक आगे अंडवाहिनी के चौड़े भाग तुंबिका (एंपुला) में खुलता है।"],
+        ["अंडवाहिनी का अंतिम संकरा भाग जो गर्भाशय से जुड़ता है, क्या कहलाता है?",["कीपक","तुंबिका","संकीर्ण पथ (इस्थमस)","झालर"],2,"संकीर्ण पथ (इस्थमस) में संकरी अवकाशिका होती है और यह गर्भाशय को जोड़ता है।"],
+        ["चित्र 2.3 (ब) में अंडाशय के लिए एक अन्य हिंदी शब्द क्या प्रयोग किया गया है?",["डिंबग्रंथि","शुक्रग्रंथि","पीत पिंड","गर्भाशय बुघ्न"],0,"चित्र 2.3 (ब) में अंडाशय को डिंबग्रंथि (अंडाशय) नामांकित किया गया है।"],
+
+        // 66-85: गर्भाशय एवं स्त्री बाह्य जननेंद्रिय
+        ["गर्भाशय की संख्या कितनी होती है और इसे सामान्यतः क्या कहते हैं?",["दो, डिंबग्रंथि","एक, बच्चादानी (वूम्ब)","दो, जन्मनाल","एक, कीपक"],1,"स्त्री में गर्भाशय केवल एक होता है और इसे बच्चादानी भी कहते हैं।"],
+        ["गर्भाशय का आकार किसके जैसा होता है?",["अंडाकार","उल्टी रखी गई नाशपाती जैसा","बेलनाकार","गोलाकार"],1,"गर्भाशय का आकार उल्टी रखी गई नाशपाती जैसा होता है।"],
+        ["गर्भाशय एक पतली संरचना द्वारा योनि में खुलता है, जिसे क्या कहते हैं?",["संकीर्ण पथ","गर्भाशय ग्रीवा (सर्विक्स)","तुंबिका","कीपक"],1,"गर्भाशय एक पतली ग्रीवा (सर्विक्स) द्वारा योनि में खुलता है।"],
+        ["जन्म-नाल (बर्थ कैनाल) की रचना किन दो भागों के मिलने से होती है?",["अंडवाहिनी व गर्भाशय","ग्रीवा नाल तथा योनि","अंडाशय व कीपक","मूत्रमार्ग व योनि"],1,"ग्रीवा की गुहा (ग्रीवा नाल) योनि के साथ मिलकर जन्म-नाल की रचना करती है।"],
+        ["गर्भाशय की भित्ति में ऊतकों की कितनी परतें होती हैं?",["एक","दो","तीन","चार"],2,"गर्भाशय की भित्ति तीन परतों—परिगर्भाशय, गर्भाशय पेशीस्तर व गर्भाशय अंतःस्तर से बनी होती है।"],
+        ["गर्भाशय की सबसे बाहरी पतली झिल्लीमय परत को क्या कहते हैं?",["गर्भाशय अंतःस्तर","गर्भाशय पेशीस्तर","परिगर्भाशय (पेरिमैट्रियम)","जरायु"],2,"बाहरी पतली झिल्लीमय स्तर को परिगर्भाशय कहते हैं।"],
+        ["गर्भाशय की मध्य मोटी चिकनी पेशीय परत क्या कहलाती है?",["परिगर्भाशय","गर्भाशय पेशीस्तर (मायोमैट्रियम)","गर्भाशय अंतःस्तर","अंडाशय पीठिका"],1,"मध्य मोटी चिकनी पेशीय परत को गर्भाशय पेशीस्तर (मायोमैट्रियम) कहते हैं।"],
+        ["गर्भाशय की सबसे आंतरिक ग्रंथिल परत जो गर्भाशय गुहा को स्तरित करती है, क्या कहलाती है?",["परिगर्भाशय","गर्भाशय पेशीस्तर","गर्भाशय अंतःस्तर (एंडोमैट्रियम)","अग्रच्छद"],2,"आंतरिक ग्रंथिल परत को गर्भाशय अंतःस्तर कहते हैं।"],
+        ["आर्तव चक्र के दौरान गर्भाशय की किस परत में चक्रीय परिवर्तन होते हैं?",["परिगर्भाशय","गर्भाशय पेशीस्तर","गर्भाशय अंतःस्तर","पुष्पासन"],2,"आर्तव चक्र के दौरान गर्भाशय के अंतःस्तर (एंडोमैट्रियम) में चक्रीय परिवर्तन होते हैं।"],
+        ["प्रसव (शिशु जन्म) के समय गर्भाशय की किस परत में तीव्र संकुचन होते हैं?",["परिगर्भाशय","गर्भाशय पेशीस्तर (मायोमैट्रियम)","गर्भाशय अंतःस्तर","झालर"],1,"प्रसव के समय गर्भाशय पेशीस्तर की चिकनी पेशियों में तेज संकुचन होते हैं।"],
+        ["चित्र 2.3 (ब) में गर्भाशय का सबसे ऊपरी गुंबदनुमा भाग क्या नामांकित है?",["गर्भाशय बुघ्न/फंडस","ग्रीवा नाल","संकीर्ण पथ","झालर"],0,"गर्भाशय का शीर्ष गुंबदनुमा भाग गर्भाशय बुघ्न/फंडस कहलाता है।"],
+        ["स्त्री के बाह्य जननेंद्रिय में निम्नलिखित में से कौन-सी संरचना शामिल नहीं है?",["जघन शैल","वृहद एवं लघु भगोष्ठ","भगशेफ एवं योनिच्छद","गर्भाशय ग्रीवा"],3,"गर्भाशय ग्रीवा आंतरिक जनन अंग का भाग है; जघन शैल, वृहद/लघु भगोष्ठ, योनिच्छद व भगशेफ बाह्य जननेंद्रिय हैं।"],
+        ["वसामय ऊतकों से बनी त्वचा व जघन-बालों से ढकी गद्दीनुमा संरचना क्या कहलाती है?",["जघन शैल (मॉन्स प्यूबिस)","लघु भगोष्ठ","योनिच्छद","भगशेफ"],0,"जघन शैल वसामय ऊतकों की एक गद्दी है जो त्वचा व जघन बालों से ढकी होती है।"],
+        ["जघन शैल से नीचे फैले ऊतकों के मांसल वलन जो योनिद्वार को घेरते हैं, क्या कहलाते हैं?",["लघु भगोष्ठ","वृहद भगोष्ठ (लेबिया मेजोरा)","योनिच्छद","झालर"],1,"वृहद भगोष्ठ ऊतकों का मांसल वलन है जो योनिद्वार को घेरे रहता है।"],
+        ["वृहद भगोष्ठ के नीचे स्थित ऊतकों का एक जोड़ा वलन क्या कहलाता है?",["जघन शैल","लघु भगोष्ठ (लेबिया माइनोरा)","भगशेफ","कीपक"],1,"लघु भगोष्ठ ऊतकों का एक जोड़ा वलन होता है जो वृहद भगोष्ठ के नीचे स्थित होता है।"],
+        ["योनिद्वार को आंशिक रूप से ढकने वाली पतली झिल्ली क्या कहलाती है?",["योनिच्छद (हाइमेन)","अग्रच्छद","परिगर्भाशय","जोना पेल्यूसिडा"],0,"योनिद्वार प्रायः एक पतली झिल्ली से आंशिक रूप से ढका होता है जिसे योनिच्छद कहते हैं।"],
+        ["मूत्रद्वार के ऊपर दो वृहद भगोष्ठ के ऊपरी मिलन बिंदु के पास स्थित छोटी अंगुलि जैसी संरचना क्या है?",["जघन शैल","भगशेफ (क्लाइटोरिस)","योनिच्छद","ग्रीवा"],1,"भगशेफ एक छोटी अंगुली जैसी संरचना है जो मूत्रद्वार के ऊपर स्थित होती है।"],
+        ["योनिच्छद के संबंध में निम्नलिखित में से कौन-सा कथन वैज्ञानिक रूप से सत्य है?",["यह केवल संभोग से ही फटता है","यह कौमार्य या यौन अनुभव का वास्तविक सूचक नहीं है","यह प्रत्येक स्त्री में संभोग से पूर्णतः गायब हो जाता है","यह खेलकूद से कभी नहीं फटता"],1,"योनिच्छद गिरने, धक्के, टैम्पॉन, घुड़सवारी या साइकिल चलाने से फट सकता है या संभोग के बाद भी बना रह सकता है, अतः यह कौमार्य का विश्वसनीय सूचक नहीं है।"],
+        ["स्त्री जनन तंत्र के सभी अंग किसके साथ संरचनात्मक तथा क्रियात्मक रूप में संयोजित होते हैं?",["एक जोड़ा स्तन ग्रंथियों के साथ","वृषण के साथ","यकृत के साथ","फेफड़ों के साथ"],0,"स्त्री जनन अंग एक जोड़ा स्तन ग्रंथियों से संरचनात्मक व क्रियात्मक रूप से जुड़े होते हैं।"],
+        ["स्त्री की स्तन ग्रंथियाँ उसके किस लक्षण के अंतर्गत आती हैं?",["प्राथमिक लैंगिक अंग","गौण लैंगिक अभिलक्षण","उत्सर्जी अंग","पाचन ग्रंथि"],1,"सारांश के अनुसार स्त्री की स्तन ग्रंथियाँ उसका एक गौण लैंगिक अभिलक्षण हैं।"],
+
+        // 86-100: स्तन ग्रंथियाँ (चित्र 2.4)
+        ["कार्यशील स्तन ग्रंथि किन जीवों का विशिष्ट अभिलक्षण है?",["सभी सरीसृपों का","सभी पक्षियों का","सभी मादा स्तनधारियों का","सभी उभयचरों का"],2,"कार्यशील स्तन ग्रंथि सभी मादा स्तनधारियों का अभिलक्षण है।"],
+        ["स्तन ग्रंथियों में किन दो प्रमुख ऊतकों की उपस्थिति होती है?",["अस्थि व उपास्थि","ग्रंथिल ऊतक और विभिन्न मात्रा में वसा","केवल पेशी ऊतक","केवल तंत्रिका ऊतक"],1,"स्तन ग्रंथियाँ युग्म संरचना हैं जिनमें ग्रंथिल ऊतक और विभिन्न मात्रा में वसा होती है।"],
+        ["प्रत्येक स्तन का ग्रंथिल ऊतक कितनी स्तन पालियों (मैमरी लोब्स) में विभक्त होता है?",["2 से 4","5 से 8","15 से 20","100 से 250"],2,"प्रत्येक स्तन का ग्रंथिल ऊतक 15–20 स्तन पालियों में विभक्त होता है।"],
+        ["स्तन पालियों में उपस्थित कोशिकाओं के गुच्छ क्या कहलाते हैं?",["कूपिका (एल्विओलाई)","पुटक","पालिका","अंकुरक"],0,"स्तन पालियों में कोशिकाओं के गुच्छ होते हैं जिन्हें कूपिका कहते हैं।"],
+        ["स्तन ग्रंथि में दुग्ध का स्रवण किसकी कोशिकाओं द्वारा होता है?",["वसा ऊतक","कूपिकाओं (एल्विओलाई) की कोशिकाओं द्वारा","पसली द्वारा","त्वचा द्वारा"],1,"कूपिकाओं की कोशिकाओं से दुग्ध स्रवित होता है और कूपिकाओं की अवकाशिकाओं (गुहाओं) में एकत्र होता है।"],
+        ["कूपिकाएँ सीधे किसमें खुलती हैं?",["स्तन नलिकाओं (मैमरी ट्यूब्यूल्स) में","दुग्ध वाहिनी में","चूचुक में","पेशी में"],0,"कूपिकाएँ स्तन नलिकाओं में खुलती हैं।"],
+        ["प्रत्येक स्तन पाली की नलिकाएँ मिलकर किसका निर्माण करती हैं?",["स्तन वाहिनी (मैमरी डक्ट)","अंडवाहिनी","शुक्रवाहक","मूत्रवाहिनी"],0,"प्रत्येक पाली की स्तन नलिकाएँ मिलकर स्तन वाहिनी बनाती हैं।"],
+        ["कई स्तन वाहिनियाँ मिलकर कौन-सी चौड़ी संरचना बनाती हैं?",["वृहद स्तन तुंबिका (मैमरी एंपुला)","कीपक","संकीर्ण पथ","कूपिका"],0,"अनेक स्तन वाहिनियाँ मिलकर वृहद स्तन तुंबिका बनाती हैं।"],
+        ["स्तन तुंबिका किस वाहिनी से जुड़ी होती है जिससे दूध स्तन से बाहर निकलता है?",["दुग्ध वाहिनी (लैक्टिफेरस डक्ट)","शुक्रवाहक","अंडवाहिनी","लसीका वाहिनी"],0,"स्तन तुंबिका दुग्ध वाहिनी से जुड़ी होती है जिसके द्वारा दूध चूचुक से बाहर निकलता है।"],
+        ["चित्र 2.4 में स्तन के पीछे स्थित प्रमुख वक्ष पेशी कौन-सी नामांकित है?",["वृहत् अंश पेशी (पेक्टोरेलिस मेजर)","गर्भाशय पेशीस्तर","हृदय पेशी","अधिवृषण पेशी"],0,"चित्र 2.4 में पर्शुकाओं के ठीक सामने वृहत् अंश पेशी (पेक्टोरेलिस मेजर) दर्शाई गई है।"],
+        ["चित्र 2.4 में चूचुक (स्तनाग्र/निपल) के चारों ओर स्थित भाग को क्या कहा गया है?",["एरियोला (चुचुक पृष्ठ)","अग्रच्छद","वल्कुट","मध्यांश"],0,"चित्र 2.4 में निपल के चारों ओर के क्षेत्र को एरियोला (चुचुक पृष्ठ) नामांकित किया गया है।"],
+        ["चित्र 2.4 में स्तन के पीछे स्थित अस्थि संरचनाएँ क्या हैं?",["पर्शुका (पसली)","कशेरुक","जघन संधान","श्रोणि अस्थि"],0,"स्तन ग्रंथि के आरेखीय काट में पीछे की ओर पर्शुका (पसलियाँ) व उनके बीच की पेशियाँ दिखाई गई हैं।"],
+        ["अंडाशय में परिवर्धनशील पुटक किस ऊतक में अंतःस्थापित रहते हैं?",["पीठिका (स्ट्रोमा)","परिगर्भाशय","पेशीस्तर","वसा"],0,"अंडाशयी पुटक अपने परिवर्धन के विभिन्न चरणों में पीठिका (स्ट्रोमा) में अंतःस्थापित होते हैं।"],
+        ["चित्र 2.3 (अ) में स्त्री के मूत्राशय के ठीक आगे स्थित संधि क्या नामांकित है?",["जघन संधान","मलाशय","ग्रीवा","योनि"],0,"चित्र 2.3 (अ) में मूत्राशय के आगे की ओर जघन संधान दर्शाया गया है।"],
+        ["लेवल 1 का अंतिम प्रश्न: पुरुष और स्त्री दोनों के जनन तंत्र मुख्य रूप से शरीर के किस क्षेत्र में स्थित हैं?",["वक्ष क्षेत्र","श्रोणि क्षेत्र (पेल्विस रीजन)","उदर के ऊपरी भाग","कपाल क्षेत्र"],1,"दोनों के जनन तंत्र शरीर के श्रोणि क्षेत्र में अवस्थित होते हैं।"]
+      ],
+
+      /* ======================== लेवल 2 (100 प्रश्न) ======================== */
+      2: [
+        // 1-10: शुक्रजनन (Spermatogenesis)
+        ["वृषण में शुक्रजनन की प्रक्रिया जीवन के किस चरण में शुरू होती है?",["भ्रूणीय अवस्था में","जन्म के समय","किशोरावस्था / यौवनारंभ पर","30 वर्ष की आयु में"],2,"वृषण में अपरिपक्व नर जर्म कोशिकाएँ किशोरावस्था के समय शुक्रजनन प्रारंभ करती हैं।"],
+        ["शुक्रजनक नलिका की भीतरी भित्ति में उपस्थित शुक्राणुजन (स्पर्मेटोगोनिया) अपनी संख्या किस विभाजन से बढ़ाते हैं?",["अर्धसूत्री विभाजन","समसूत्री विभाजन","असूत्री विभाजन","द्विखंडन"],1,"शुक्राणुजन समसूत्री विभाजन द्वारा अपनी संख्या में वृद्धि करते हैं।"],
+        ["प्रत्येक शुक्राणुजन (स्पर्मेटोगोनियम) की सूत्रगुणता व गुणसूत्र संख्या क्या होती है?",["अगुणित, 23","द्विगुणित, 46","त्रिगुणित, 69","अगुणित, 46"],1,"प्रत्येक शुक्राणुजन द्विगुणित (2n) होता है और उसमें 46 गुणसूत्र होते हैं।"],
+        ["वे शुक्राणुजन जिनमें समय-समय पर अर्धसूत्री विभाजन होता है, क्या कहलाते हैं?",["प्राथमिक शुक्राणु कोशिकाएँ (प्राइमरी स्पर्मेटोसाइट्स)","द्वितीयक शुक्राणु कोशिकाएँ","शुक्राणुप्रसू","सर्टोली कोशिकाएँ"],0,"वे शुक्राणुजन जो अर्धसूत्री विभाजन में प्रवेश करते हैं, प्राथमिक शुक्राणु कोशिकाएँ कहलाते हैं।"],
+        ["एक प्राथमिक शुक्राणु कोशिका प्रथम अर्धसूत्री विभाजन पूरा करके क्या बनाती है?",["दो समान अगुणित द्वितीयक शुक्राणु कोशिकाएँ","चार शुक्राणुप्रसू","एक अंडाणु व एक ध्रुवीय पिंड","दो द्विगुणित कोशिकाएँ"],0,"प्रथम अर्धसूत्री विभाजन (न्यूनकारी विभाजन) से दो समान अगुणित द्वितीयक शुक्राणु कोशिकाएँ बनती हैं।"],
+        ["प्रत्येक द्वितीयक शुक्राणु कोशिका में कितने गुणसूत्र होते हैं?",["46","23","92","12"],1,"प्रथम अर्धसूत्री विभाजन के बाद बनी प्रत्येक द्वितीयक शुक्राणु कोशिका अगुणित होती है और इसमें 23 गुणसूत्र होते हैं।"],
+        ["द्वितीयक शुक्राणु कोशिकाएँ दूसरे अर्धसूत्री विभाजन से गुजरकर क्या पैदा करती हैं?",["दो प्राथमिक शुक्राणु कोशिकाएँ","चार बराबर अगुणित शुक्राणुप्रसू (स्पर्मेटिड्स)","दो सर्टोली कोशिकाएँ","एक शुक्राणु"],1,"दोनों द्वितीयक शुक्राणु कोशिकाएँ द्वितीय अर्धसूत्री विभाजन से कुल चार बराबर अगुणित शुक्राणुप्रसू बनाती हैं।"],
+        ["शुक्राणुप्रसू (स्पर्मेटिड्स) के रूपांतरित होकर शुक्राणु बनने की प्रक्रिया को क्या कहते हैं?",["शुक्राणुजनन (स्पर्मिओजेनेसिस)","स्पर्मिएशन","अंडोत्सर्ग","विदलन"],0,"शुक्राणुप्रसुओं के शुक्राणु (स्पर्मेटोजोआ) में रूपांतरण को शुक्राणुजनन (स्पर्मिओजेनेसिस) कहते हैं।"],
+        ["शुक्राणुजनन के पश्चात् शुक्राणु का शीर्ष किस कोशिका में अंतःस्थापित हो जाता है?",["लीडिग कोशिका","सर्टोली कोशिका","प्राथमिक शुक्राणु कोशिका","अंतराली कोशिका"],1,"शुक्राणुजनन के बाद शुक्राणु शीर्ष सर्टोली कोशिकाओं में अंतःस्थापित हो जाता है।"],
+        ["शुक्रजनक नलिकाओं से परिपक्व शुक्राणुओं के मोचित (रिलीज) होने की प्रक्रिया को क्या कहते हैं?",["स्पर्मिओजेनेसिस","स्पर्मिएशन (वीर्यसेचन)","अंडोत्सर्ग","निषेचन"],1,"सर्टोली कोशिकाओं से अलग होकर शुक्रजनक नलिकाओं से शुक्राणु मोचित होने की क्रिया स्पर्मिएशन कहलाती है।"],
+
+        // 11-20: शुक्रजनन का हार्मोनल नियमन
+        ["यौवनारंभ पर किस अधश्चेतक (हाइपोथैलेमिक) हार्मोन के स्रवण में वृद्धि से शुक्रजनन शुरू होता है?",["ऑक्सीटोसिन","गोनैडोट्रॉपिन रिलीजिंग हार्मोन (GnRH)","थाइरॉक्सिन","इंसुलिन"],1,"हाइपोथैलेमस से GnRH का स्रवण बढ़ने के कारण शुक्रजनन शुरू होता है।"],
+        ["GnRH शरीर की किस ग्रंथि पर कार्य करता है?",["अग्र पीयूष ग्रंथि (एंटीरियर पिट्यूटरी)","पश्च पीयूष ग्रंथि","अधिवृक्क ग्रंथि","अग्न्याशय"],0,"GnRH अग्र पीयूष ग्रंथि पर कार्य कर दो गोनैडोट्रॉपिन हार्मोनों के स्रवण को उद्दीपित करता है।"],
+        ["अग्र पीयूष ग्रंथि से स्रावित होने वाले दो गोनैडोट्रॉपिन हार्मोन कौन-से हैं?",["इंसुलिन व ग्लूकागन","LH (पीत पिंडकर) और FSH (पुटकोद्दीपक)","एस्ट्रोजन व प्रोजेस्टेरॉन","ऑक्सीटोसिन व प्रोलैक्टिन"],1,"LH (ल्यूटिनाइजिंग हार्मोन) तथा FSH (फॉलिकल स्टिमुलेटिंग हार्मोन) दो गोनैडोट्रॉपिन हार्मोन हैं।"],
+        ["पुरुषों में LH (ल्यूटिनाइजिंग हार्मोन) किन कोशिकाओं पर कार्य करता है?",["सर्टोली कोशिकाओं पर","लीडिग कोशिकाओं पर","शुक्राणुप्रसुओं पर","कूपिका कोशिकाओं पर"],1,"LH लीडिग कोशिकाओं पर कार्य करके पुंजनों (एंड्रोजन) के संश्लेषण व स्रवण को उद्दीपित करता है।"],
+        ["पुंजन (एंड्रोजन) किस प्रक्रिया को उद्दीपित करते हैं?",["शुक्राणुजनन की प्रक्रिया को","अंडोत्सर्ग को","दुग्धस्रवण को","प्रसव को"],0,"लीडिग कोशिकाओं से स्रावित पुंजन शुक्राणुजनन की प्रक्रिया को उद्दीपित करते हैं।"],
+        ["पुरुषों में FSH (पुटकोद्दीपक हार्मोन) किन कोशिकाओं पर कार्य करता है?",["लीडिग कोशिकाओं पर","सर्टोली कोशिकाओं पर","अंडजननी पर","रक्त कोशिकाओं पर"],1,"FSH सर्टोली कोशिकाओं पर कार्य कर कुछ घटकों के स्रवण को उद्दीपित करता है जो शुक्राणुजनन में सहायक होते हैं।"],
+        ["सर्टोली कोशिकाओं द्वारा FSH की प्रेरणा से स्रावित घटक किस प्रक्रिया में सहायक होते हैं?",["शुक्राणुजनन (स्पर्मिओजेनेसिस) में","अंडोत्सर्ग में","रजोधर्म में","अंतर्रोपण में"],0,"ये घटक शुक्राणुप्रसू से शुक्राणु बनने (शुक्राणुजनन) की प्रक्रिया में सहायता करते हैं।"],
+        ["निम्नलिखित में से कौन-सा हार्मोन हाइपोथैलेमस (अधश्चेतक) से स्रावित होता है?",["LH","FSH","GnRH","एंड्रोजन"],2,"GnRH एक अधश्चेतक (हाइपोथैलेमिक) हार्मोन है।"],
+        ["शुक्राणुप्रसू (स्पर्मेटिड) में गुणसूत्रों की संख्या कितनी होती है?",["46","23","12","92"],1,"द्वितीय अर्धसूत्री विभाजन से बने प्रत्येक शुक्राणुप्रसू अगुणित (n) होते हैं जिनमें 23 गुणसूत्र होते हैं।"],
+        ["'स्पर्मेटोगोनियम' शब्द किस वचन के लिए प्रयुक्त होता है?",["एकवचन","बहुवचन","द्विवचन","इनमें से कोई नहीं"],0,"एनसीईआरटी के अनुसार स्पर्मेटोगोनिया बहुवचन है जबकि स्पर्मेटोगोनियम एकवचन है।"],
+
+        // 21-35: शुक्राणु की संरचना एवं सामान्य उर्वरता
+        ["एक परिपक्व मानव शुक्राणु के चार मुख्य भाग कौन-से हैं?",["शीर्ष, ग्रीवा, मध्य खंड और पूँछ","शीर्ष, वक्ष, उदर और पूँछ","केंद्रक, कोशिका भित्ति, पर्ण व मूल","कीपक, तुंबिका, ग्रीवा व पूँछ"],0,"चित्र 2.6 के अनुसार शुक्राणु में शीर्ष, ग्रीवा, मध्य खंड और पूँछ होती है।"],
+        ["शुक्राणु की संपूर्ण काया किससे आवृत रहती है?",["कोशिका भित्ति","प्लाज्मा झिल्ली (जीव द्रव्यकला)","जोना पेल्यूसिडा","कठोर बाह्यचोल"],1,"एक प्लाज्मा झिल्ली शुक्राणु की पूरी काया को आवृत किए रहती है।"],
+        ["शुक्राणु के शीर्ष में किस प्रकार का केंद्रक होता है?",["द्विगुणित गोलाकार","दीर्घाकृत अगुणित केंद्रक","त्रिगुणित केंद्रक","केंद्रक अनुपस्थित"],1,"शुक्राणु के शीर्ष में एक दीर्घाकृत अगुणित केंद्रक होता है जिसमें गुणसूत्री पदार्थ रहता है।"],
+        ["शुक्राणु के शीर्ष का अग्रभाग किस टोपीनुमा संरचना से ढका होता है?",["अग्रपिंडक (एक्रोसोम)","सूत्रकणिका","अग्रच्छद","तंतुरूप समुच्चय"],0,"शीर्ष के अग्रभाग पर एक टोपीनुमा संरचना होती है जिसे अग्रपिंडक (एक्रोसोम) कहते हैं।"],
+        ["अग्रपिंडक (एक्रोसोम) किससे भरा होता है?",["फ्रुक्टोज से","निषेचन में मदद करने वाले प्रकिण्वों (एंजाइम्स) से","वसा से","ऑक्सीटोसिन से"],1,"अग्रपिंडक उन एंजाइम्स से भरा होता है जो अंडाणु के आवरण को भेदकर निषेचन में मदद करते हैं।"],
+        ["शुक्राणु के मध्य खंड (मिडल पीस) में असंख्य मात्रा में क्या पाया जाता है?",["राइबोसोम","सूत्रकणिकाएँ (माइटोकॉन्ड्रिया)","हरितलवक","लाइसोसोम"],1,"मध्य खंड में असंख्य सूत्रकणिकाएँ (माइटोकॉन्ड्रिया) होती हैं।"],
+        ["शुक्राणु के मध्य खंड में स्थित सूत्रकणिकाओं का क्या कार्य है?",["अंडाणु की झिल्ली गलाना","पूँछ को गति प्रदान करने हेतु ऊर्जा उत्पन्न करना","आनुवंशिक सूचना संग्रह","अंडोत्सर्ग कराना"],1,"सूत्रकणिकाएँ पूँछ को तैरने/गति के लिए आवश्यक ऊर्जा उत्पन्न करती हैं जिससे शुक्राणु गतिशील रहता है।"],
+        ["शुक्राणु की पूँछ का मुख्य कार्य क्या है?",["निषेचन हेतु गतिशीलता प्रदान करना","एंजाइम स्राव","पोषण संग्रह","हार्मोन बनाना"],0,"पूँछ शुक्राणु को स्त्री जनन पथ में तैरकर अंडाणु तक पहुँचने हेतु गतिशीलता देती है।"],
+        ["मैथुन क्रिया के दौरान एक सामान्य पुरुष लगभग कितने शुक्राणु स्खलित करता है?",["2 से 3 लाख","20 से 30 लाख","20 से 30 करोड़","2 से 3 अरब"],2,"मैथुन के दौरान पुरुष लगभग 20 से 30 करोड़ (200–300 मिलियन) शुक्राणु स्खलित करता है।"],
+        ["सामान्य उर्वरता के लिए स्खलित शुक्राणुओं में से कम से कम कितने प्रतिशत सामान्य आकार व आकृति वाले होने चाहिए?",["20 प्रतिशत","40 प्रतिशत","60 प्रतिशत","90 प्रतिशत"],2,"सामान्य उर्वरता के लिए लगभग 60% शुक्राणु सामान्य आकार और आकृति वाले होने चाहिए।"],
+        ["सामान्य आकार वाले शुक्राणुओं में से कम से कम कितने प्रतिशत में तीव्र गतिशीलता आवश्यक है?",["10 प्रतिशत","20 प्रतिशत","40 प्रतिशत","80 प्रतिशत"],2,"इनमें से कम से कम 40 प्रतिशत शुक्राणुओं में सामान्य जनन क्षमता हेतु तीव्र गतिशीलता आवश्यक है।"],
+        ["शुक्राणुओं की परिपक्वता एवं गतिशीलता के लिए किनका स्रवण आवश्यक है?",["अधिवृषण, शुक्रवाहक, शुक्राशय तथा पुरस्थ ग्रंथियाँ","केवल यकृत","केवल अग्न्याशय","केवल लीडिग कोशिकाएँ"],0,"अधिवृषण, शुक्रवाहक, शुक्राशय तथा पुरस्थ ग्रंथियों का स्रवण शुक्राणु की परिपक्वता व गतिशीलता के लिए आवश्यक है।"],
+        ["शुक्राणु के किस भाग में गुणसूत्री पदार्थ स्थित होता है?",["शीर्ष","ग्रीवा","मध्य खंड","पूँछ"],0,"चित्र 2.6 के अनुसार केंद्रकयुक्त गुणसूत्री पदार्थ शुक्राणु के शीर्ष में स्थित होता है।"],
+        ["यदि किसी शुक्राणु के मध्य खंड की सूत्रकणिकाएँ क्षतिग्रस्त हो जाएँ, तो क्या प्रभावित होगा?",["अग्रपिंडक के एंजाइम","शुक्राणु की गतिशीलता","गुणसूत्र संख्या","शीर्ष का आकार"],1,"सूत्रकणिकाएँ तैरने हेतु ऊर्जा देती हैं, अतः इनके नष्ट होने से शुक्राणु की गतिशीलता समाप्त हो जाएगी।"],
+        ["शुक्राणु का कौन-सा भाग शीर्ष और मध्य खंड को जोड़ता है?",["ग्रीवा (नेक)","अग्रपिंडक","पूँछ","प्लाज्मा झिल्ली"],0,"ग्रीवा शुक्राणु के शीर्ष और मध्य खंड के बीच स्थित होती है।"],
+
+        // 36-65: अंडजनन (Oogenesis) एवं पुटक विकास
+        ["एक परिपक्व मादा युग्मक के निर्माण की प्रक्रिया क्या कहलाती है?",["शुक्रजनन","अंडजनन (ऊजेनेसिस)","अंडोत्सर्ग","विदलन"],1,"परिपक्व मादा युग्मक (अंडाणु) के निर्माण की प्रक्रिया अंडजनन कहलाती है।"],
+        ["मानव स्त्री में अंडजनन की शुरुआत कब होती है?",["यौवनारंभ पर","जन्म के 5 वर्ष बाद","भ्रूणीय परिवर्धन चरण के दौरान","विवाह के बाद"],2,"अंडजनन की शुरुआत भ्रूणीय परिवर्धन (गर्भ-जीवन) चरण में ही हो जाती है।"],
+        ["भ्रूणीय अंडाशय के भीतर निर्मित होने वाली लाखों मातृ युग्मक कोशिकाओं को क्या कहते हैं?",["शुक्राणुजन","अंडजननी (ऊगोनिया)","सर्टोली कोशिकाएँ","पीत पिंड"],1,"भ्रूणीय अंडाशय में कई मिलियन अंडजननी (ऊगोनिया) निर्मित होती हैं।"],
+        ["जन्म के बाद स्त्री के अंडाशय में अंडजननी के संबंध में क्या सत्य है?",["इनका निर्माण लगातार होता रहता है","जन्म के बाद नई अंडजननी का निर्माण और वृद्धि नहीं होती","यौवनारंभ पर ये फिर बनती हैं","50 वर्ष पर ये दोगुनी हो जाती हैं"],1,"जन्म के बाद किसी नई अंडजननी का निर्माण या वृद्धि नहीं होती।"],
+        ["अंडजननी कोशिकाएँ अर्धसूत्री विभाजन की किस अवस्था में स्थायी तौर पर अवरुद्ध रहती हैं?",["मध्यावस्था-2","पूर्वावस्था-1 (प्रोफेज-1)","पश्चावस्था-1","अंत्यावस्था-2"],1,"विभाजन प्रारंभ कर वे अर्धसूत्री विभाजन-1 की पूर्वावस्था-1 में स्थायी तौर पर अवरुद्ध रहती हैं।"],
+        ["पूर्वावस्था-1 में अवरुद्ध इन कोशिकाओं को क्या कहा जाता है?",["प्राथमिक अंडक (प्राइमरी ऊसाइट)","द्वितीयक अंडक","अंडाणु","ध्रुवीय पिंड"],0,"अर्धसूत्री-1 की पूर्वावस्था-1 में अवरुद्ध कोशिकाएँ प्राथमिक अंडक कहलाती हैं।"],
+        ["प्रत्येक प्राथमिक अंडक किसकी परत से आवृत होकर प्राथमिक पुटक बनता है?",["सर्टोली कोशिकाओं से","कणिकामय कोशिकाओं (ग्रेनुलोसा सेल्स) से","लीडिग कोशिकाओं से","पेशी कोशिकाओं से"],1,"कणिकामय कोशिकाओं की परत से घिरा प्राथमिक अंडक प्राथमिक पुटक कहलाता है।"],
+        ["जन्म से यौवनारंभ तक भारी ह्रास के बाद प्रत्येक अंडाशय में कितने प्राथमिक पुटक शेष बचते हैं?",["600 से 800","6,000 से 8,000","60,000 से 80,000","60 लाख"],2,"यौवनारंभ के समय प्रत्येक अंडाशय में केवल 60 हजार से 80 हजार प्राथमिक पुटक शेष रहते हैं।"],
+        ["प्राथमिक पुटक जब अधिक कणिकामय परतों व एक नए प्रावरक (थीका) स्तर से घिर जाता है, तो क्या कहलाता है?",["द्वितीयक पुटक","तृतीयक पुटक","ग्राफी पुटक","पीत पिंड"],0,"कणिकामय कोशिकाओं की और परतों व नए प्रावरक स्तर से घिरकर यह द्वितीयक पुटक बन जाता है।"],
+        ["तृतीयक पुटक का सबसे विशिष्ट लक्षण क्या है?",["तरल से भरी गुहा जिसे गह्वर (एंट्रम) कहते हैं","ध्रुवीय पिंड का न होना","कणिकामय कोशिकाओं की अनुपस्थिति","पीला रंग"],0,"तृतीयक पुटक में तरल से भरी गुहा गह्वर (एंट्रम) का होना इसका विशिष्ट लक्षण है।"],
+        ["तृतीयक पुटक में प्रावरक स्तर किन दो स्तरों में गठित होता है?",["बाह्यचोल व अंतःचोल","अंतर प्रावरक (थीका इंटरना) व बाह्य प्रावरक (थीका एक्सटरना)","वल्कुट व मध्यांश","परिगर्भाशय व पेशीस्तर"],1,"तृतीयक पुटक में प्रावरक स्तर अंतर प्रावरक और बाह्य प्रावरक में विभेदित होता है।"],
+        ["प्राथमिक अंडक अपना पहला अर्धसूत्री विभाजन किस पुटक के भीतर पूरा करता है?",["प्राथमिक पुटक","द्वितीयक पुटक","तृतीयक पुटक","पीत पिंड"],2,"तृतीयक पुटक के भीतर प्राथमिक अंडक का आकार बढ़ता है और इसका पहला अर्धसूत्री विभाजन पूरा होता है।"],
+        ["प्राथमिक अंडक का पहला अर्धसूत्री विभाजन किस प्रकार का होता है?",["समान विभाजन","असमान विभाजन","समसूत्री विभाजन","असूत्री विभाजन"],1,"यह एक असमान विभाजन है जिससे एक बड़ा द्वितीयक अंडक और एक छोटा प्रथम ध्रुवीय पिंड बनता है।"],
+        ["प्रथम अर्धसूत्री विभाजन के फलस्वरूप बनने वाली दो कोशिकाएँ कौन-सी हैं?",["दो समान अंडाणु","वृहत अगुणित द्वितीयक अंडक तथा लघु प्रथम ध्रुवीय पिंड","चार अंडाणु","दो द्विगुणित कोशिकाएँ"],1,"इस असमान विभाजन से वृहत अगुणित द्वितीयक अंडक तथा लघु प्रथम ध्रुवीय पिंड बनता है।"],
+        ["द्वितीयक अंडक में प्राथमिक अंडक का कौन-सा भाग अधिक मात्रा में संचित रहता है?",["केवल कोशिका भित्ति","पोषक से भरपूर कोशिका प्रद्रव्य (साइटोप्लाज्म)","केवल वसा","केवल जल"],1,"द्वितीयक अंडक पोषक से भरपूर कोशिका प्रद्रव्य को संचित रखता है जो प्रारंभिक भ्रूण के काम आता है।"],
+        ["तृतीयक पुटक आगे चलकर किस परिपक्व संरचना में परिवर्तित होता है?",["प्राथमिक पुटक","परिपक्व ग्राफी पुटक (ग्रैफियन फॉलिकिल)","तूतक","कोरकपुटी"],1,"तृतीयक पुटक आगे परिपक्व होकर ग्राफी पुटक बनता है।"],
+        ["द्वितीयक अंडक अपने चारों ओर किस नई झिल्ली का निर्माण करता है?",["पारदर्शी अंडावरण (जोना पेल्यूसिडा)","योनिच्छद","अग्रच्छद","परिगर्भाशय"],0,"द्वितीयक अंडक अपने चारों ओर पारदर्शी अंडावरण (जोना पेल्यूसिडा) का निर्माण करता है।"],
+        ["ग्राफी पुटक के फटने से अंडाशय से किस अवस्था में अंडाणु मोचित होता है?",["प्राथमिक अंडक","द्वितीयक अंडक","युग्मनज","अंडजननी"],1,"ग्राफी पुटक फटकर द्वितीयक अंडक को अंडाशय से मोचित करता है।"],
+        ["ग्राफी पुटक फटकर द्वितीयक अंडक के अंडाशय से बाहर निकलने की क्रिया क्या कहलाती है?",["अंडजनन","अंडोत्सर्ग (ओव्यूलेशन)","स्पर्मिएशन","अंतर्रोपण"],1,"परिपक्व ग्राफी पुटक से अंडाणु (द्वितीयक अंडक) का मोचित होना अंडोत्सर्ग कहलाता है।"],
+        ["अंडोत्सर्ग के बाद ग्राफी पुटक का शेष बचा हुआ भाग किसमें बदल जाता है?",["प्राथमिक पुटक","पीत पिंड (कॉर्पस ल्युटियम)","द्वितीयक पुटक","जरायु"],1,"अंडोत्सर्ग के पश्चात् शेष ग्राफी पुटक पीत पिंड (कॉर्पस ल्युटियम) बन जाता है।"],
+        ["चित्र 2.8 (ब) के अनुसार अंडजननी और प्राथमिक अंडक में गुणसूत्रों की संख्या कितनी होती है?",["23","46","69","92"],1,"अंडजननी और प्राथमिक अंडक दोनों द्विगुणित (2n) होते हैं जिनमें 46 गुणसूत्र होते हैं।"],
+        ["द्वितीयक अंडक तथा प्रथम ध्रुवीय पिंड में गुणसूत्रों की संख्या कितनी होती है?",["46","23","12","92"],1,"प्रथम अर्धसूत्री विभाजन के बाद द्वितीयक अंडक और प्रथम ध्रुवीय पिंड अगुणित (23 गुणसूत्र) होते हैं।"],
+        ["प्रथम ध्रुवीय पिंड के भविष्य के बारे में एनसीईआरटी क्या स्पष्ट करती है?",["यह हमेशा भ्रूण बनाता है","इसके और विभाजित होने या ह्रास होने के बारे में वर्तमान में सुनिश्चित रूप से बहुत कुछ नहीं कहा जा सकता","यह पीत पिंड बनाता है","यह अंडाशय से बाहर नहीं निकलता"],1,"एनसीईआरटी पृष्ठ 9 पर लिखा है कि प्रथम ध्रुवीय पिंड के विभाजन या ह्रास के बारे में वर्तमान में सुनिश्चित रूप से बहुत कुछ नहीं कहा जा सकता।"],
+        ["एक प्राथमिक अंडक से अंडजनन द्वारा कितने परिपक्व अंडाणु बनते हैं?",["एक","दो","तीन","चार"],0,"शुक्रजनन में एक से 4 शुक्राणु बनते हैं, जबकि अंडजनन में एक प्राथमिक अंडक से केवल 1 परिपक्व अंडाणु बनता है।"],
+        ["निम्नलिखित में से किस चरण में अंडाशय के भीतर रक्त वाहिकाएँ चित्र 2.7 में प्रवेश करती दिखती हैं?",["अंडाशय के आरेखीय काट के एक छोर से","गह्वर के भीतर से","जोना पेल्यूसिडा के अंदर से","द्वितीयक अंडक के केंद्रक से"],0,"चित्र 2.7 में रुधिर वाहिकाएँ अंडाशय की पीठिका में प्रवेश करती दर्शाई गई हैं।"],
+        ["द्वितीयक अंडक में द्वितीय अर्धसूत्री विभाजन कब पूर्ण होता है?",["भ्रूणीय अवस्था में","अंडोत्सर्ग से पहले","शुक्राणु के अंडाणु के कोशिकाद्रव्य में प्रवेश करने पर","रजोनिवृत्ति पर"],2,"शुक्राणु के प्रवेश से द्वितीयक अंडक का द्वितीय अर्धसूत्री विभाजन प्रेरित होकर पूरा होता है।"],
+        ["अंडजनन में दोनों अर्धसूत्री विभाजन किस प्रकार के होते हैं?",["दोनों समान","दोनों असमान","पहला समान व दूसरा असमान","पहला असमान व दूसरा समान"],1,"अंडजनन में प्रथम तथा द्वितीय दोनों अर्धसूत्री विभाजन असमान होते हैं जिससे ध्रुवीय पिंड बनते हैं।"],
+        ["अंडजनन के दौरान पहला अर्धसूत्री विभाजन किस घटना से ठीक पूर्व समाप्त होता है?",["जन्म से पूर्व","अंडोत्सर्ग से पूर्व","निषेचन के बाद","प्रसव से पूर्व"],1,"चित्र 2.8 (ब) के अनुसार पहला अर्धसूत्री विभाजन अंडोत्सर्ग के पूर्व समाप्त होता है।"],
+        ["जन्म के बाद बाल्यावस्था में स्त्री के अंडाशय में कौन-सी अवस्था प्रमुखता से पाई जाती है?",["प्राथमिक पुटक (प्राथमिक अंडक युक्त)","पीत पिंड","ग्राफी पुटक","द्वितीयक अंडक"],0,"जन्म से यौवनारंभ तक अंडाशय में प्राथमिक पुटक होते हैं और उनकी संख्या घटती रहती है।"],
+        ["पुटकों के जन्म से यौवनारंभ तक भारी मात्रा में ह्रास होने के कारण दोनों अंडाशयों में मिलाकर यौवनारंभ पर कुल कितने प्राथमिक पुटक बचते हैं?",["60,000 से 80,000","1,20,000 से 1,60,000","10,000 से 20,000","केवल 400"],1,"प्रत्येक अंडाशय में 60,000–80,000 बचते हैं, अतः दोनों अंडाशयों में मिलाकर 1,20,000–1,60,000 प्राथमिक पुटक होते हैं।"],
+
+        // 66-100: आर्तव चक्र एवं स्वच्छता (2.4)
+        ["मादा प्राइमेटों (बंदर, कपि एवं मनुष्य) में होने वाले जनन चक्र को क्या कहते हैं?",["मद चक्र","आर्तव चक्र (मेन्सट्रुअल साइकिल)","द्वि-निषेचन चक्र","गर्भावधि"],1,"मादा प्राइमेटों में होने वाले जनन चक्र को आर्तव चक्र या मासिक धर्म कहते हैं।"],
+        ["यौवनारंभ पर होने वाले प्रथम ऋतुस्राव (रजोधर्म) को क्या कहा जाता है?",["रजोनिवृत्ति","रजोदर्शन (मेनार्के)","अंडोत्सर्ग","पीत प्रावस्था"],1,"प्रथम रजोधर्म की शुरुआत को रजोदर्शन (मेनार्के) कहते हैं।"],
+        ["स्त्रियों में आर्तव चक्र सामान्यतः कितने दिनों की अवधि के बाद दोहराया जाता है?",["14 दिन","21 दिन","28/29 दिन","45 दिन"],2,"स्त्रियों में आर्तव चक्र प्रायः 28/29 दिनों की अवधि के बाद दोहराया जाता है।"],
+        ["प्रत्येक आर्तव चक्र में सामान्यतः कितने अंडाणु उत्सर्जित होते हैं?",["एक","दो","चार","असंख्य"],0,"प्रत्येक आर्तव चक्र के मध्य में केवल एक अंडाणु उत्सर्जित किया जाता है।"],
+        ["आर्तव चक्र की शुरुआत किस प्रावस्था से होती है?",["पीत प्रावस्था","आर्तव प्रावस्था (ऋतुस्राव)","अंडोत्सर्ग","स्रावी प्रावस्था"],1,"आर्तव चक्र की शुरुआत आर्तव प्रावस्था से होती है जिसमें रक्तस्राव होता है।"],
+        ["आर्तव प्रावस्था में रक्तस्राव सामान्यतः कितने दिनों तक जारी रहता है?",["1 दिन","3 से 5 दिन","10 से 14 दिन","28 दिन"],1,"यह रक्तस्राव सामान्यतः 3–5 दिनों तक जारी रहता है।"],
+        ["आर्तव प्रावस्था में गर्भाशय से रक्तस्राव का मुख्य कारण क्या है?",["अंडाशय का फटना","गर्भाशय की अंतःस्तर परत और उसकी रक्त वाहिनियों का नष्ट होना","गर्भाशय पेशीस्तर का टूटना","पीत पिंड का बनना"],1,"गर्भाशय अंतःस्तर और उसकी रक्त वाहिनियों के टूटने से तरल रूप में रक्तस्राव होता है।"],
+        ["रजोधर्म तभी आता है जब मोचित अंडाणु—",["निषेचित हो गया हो","निषेचित नहीं हुआ हो","द्विगुणित हो","अंतर्रोपित हो गया हो"],1,"निषेचन न होने की स्थिति में ही अंतःस्तर टूटता है और रजोधर्म होता है।"],
+        ["रजोधर्म की अनुपस्थिति सामान्यतः किसका संकेत है?",["गर्भधारण (सगर्भता) का","रजोदर्शन का","अंडोत्सर्ग का","शुक्रजनन का"],0,"रजोधर्म की अनुपस्थिति गर्भधारण का संकेत है, यद्यपि तनाव व निर्बल स्वास्थ्य भी अन्य कारण हो सकते हैं।"],
+        ["आर्तव प्रावस्था के ठीक बाद कौन-सी प्रावस्था आती है?",["पीत प्रावस्था","पुटकीय प्रावस्था (प्रचुरोद्भवन प्रावस्था)","स्रावी प्रावस्था","रजोनिवृत्ति"],1,"आर्तव प्रावस्था के बाद पुटकीय (प्रचुरोद्भवन) प्रावस्था आती है।"],
+        ["पुटकीय प्रावस्था के दौरान अंडाशय और गर्भाशय में क्या मुख्य घटनाएँ होती हैं?",["प्राथमिक पुटक ग्राफी पुटक बनता है और गर्भाशय अंतःस्तर पुनः बनता है","पीत पिंड बनता है","अंतःस्तर टूटता है","प्रसव होता है"],0,"इस प्रावस्था में प्राथमिक पुटक वृद्धि कर ग्राफी पुटक बनता है और गर्भाशय अंतःस्तर प्रचुरोद्भवन द्वारा पुनः निर्मित होता है।"],
+        ["पुटकीय प्रावस्था के दौरान वर्धमान पुटक द्वारा कौन-सा हार्मोन स्रावित होता है?",["प्रोजेस्टेरॉन","एस्ट्रोजन","ऑक्सीटोसिन","रिलैक्सिन"],1,"LH व FSH के बढ़ने से पुटक परिवर्धन होता है और वर्धमान पुटक एस्ट्रोजन स्रावित करते हैं।"],
+        ["आर्तव चक्र के किस दिन लगभग LH तथा FSH दोनों अपने उच्चतम स्तर को प्राप्त करते हैं?",["1ले दिन","5वें दिन","लगभग 14वें दिन","28वें दिन"],2,"चक्र के मध्य अर्थात् लगभग 14वें दिन LH व FSH अपने चरम स्तर पर पहुँचते हैं।"],
+        ["मध्य चक्र के दौरान LH के तीव्र स्रवण से अधिकतम स्तर पर पहुँचने को क्या कहते हैं?",["FSH सर्ज","LH सर्ज","प्रोजेस्टेरॉन सर्ज","एस्ट्रोजन पतन"],1,"मध्य चक्र में LH के तीव्र व अधिकतम स्रवण को LH सर्ज कहते हैं।"],
+        ["LH सर्ज का सीधा परिणाम क्या होता है?",["गर्भाशय अंतःस्तर का टूटना","ग्राफी पुटक का फटना एवं अंडोत्सर्ग","रजोदर्शन","रजोनिवृत्ति"],1,"LH सर्ज ग्राफी पुटक को फटने हेतु प्रेरित करता है जिससे अंडाणु मोचित (अंडोत्सर्ग) होता है।"],
+        ["अंडोत्सर्ग के पश्चात् आने वाली प्रावस्था को क्या कहा जाता है?",["आर्तव प्रावस्था","पुटकीय प्रावस्था","पीत प्रावस्था (स्रावी प्रावस्था)","प्रचुरोद्भवन प्रावस्था"],2,"अंडोत्सर्ग के बाद पीत प्रावस्था (जिसे गर्भाशय के संदर्भ में स्रावी प्रावस्था कहते हैं) आती है।"],
+        ["पीत पिंड (कॉर्पस ल्युटियम) भारी मात्रा में कौन-सा हार्मोन स्रावित करता है?",["LH","FSH","प्रोजेस्टेरॉन","एंड्रोजन"],2,"पीत पिंड भारी मात्रा में प्रोजेस्टेरॉन स्रावित करता है।"],
+        ["प्रोजेस्टेरॉन का मुख्य कार्य क्या है?",["अंडोत्सर्ग कराना","गर्भाशय अंतःस्तर को बनाए रखना","शुक्राणु बनाना","ग्राफी पुटक फाड़ना"],1,"प्रोजेस्टेरॉन गर्भाशय अंतःस्तर को बनाए रखने के लिए आवश्यक है, जो अंतर्रोपण व सगर्भता हेतु जरूरी है।"],
+        ["निषेचन न होने की स्थिति में पीत पिंड का क्या होता है?",["वह और बड़ा हो जाता है","उसमें ह्रास होता है जिससे अंतःस्तर विखंडित होकर नया रजोधर्म शुरू होता है","वह अंडाणु बन जाता है","वह अपरा बन जाता है"],1,"निषेचन न होने पर पीत पिंड ह्रासित हो जाता है, प्रोजेस्टेरॉन घटता है और अंतःस्तर टूटकर माहवारी पुनः शुरू होती है।"],
+        ["सगर्भता के दौरान आर्तव चक्र की घटनाओं पर क्या प्रभाव पड़ता है?",["वे तेज हो जाती हैं","सभी घटनाएँ बंद हो जाती हैं और रजोधर्म नहीं होता","दो गुना होती हैं","कोई परिवर्तन नहीं होता"],1,"सगर्भता के दौरान आर्तव चक्र की सभी घटनाएँ रुक जाती हैं और रजोधर्म नहीं होता।"],
+        ["स्त्रियों में लगभग 50 वर्ष की आयु में आर्तव चक्र के स्थायी रूप से बंद होने की स्थिति को क्या कहते हैं?",["रजोदर्शन","रजोनिवृत्ति (मीनोपॉज)","अंडोत्सर्ग","सगर्भता"],1,"लगभग 50 वर्ष पर आर्तव चक्र का स्थायी बंद होना रजोनिवृत्ति (मीनोपॉज) कहलाता है।"],
+        ["स्त्री में सामान्य जनन अवधि किस अवस्था से किस अवस्था तक मानी जाती है?",["जन्म से यौवनारंभ तक","रजोदर्शन से रजोनिवृत्ति तक","50 वर्ष से जीवन अंत तक","केवल गर्भावस्था तक"],1,"रजोदर्शन से रजोनिवृत्ति तक का चक्रीय रजोधर्म सामान्य जनन अवधि का सूचक है।"],
+        ["गर्भाशय अंतःस्तर के संदर्भ में पुटकीय प्रावस्था को क्या नाम दिया गया है?",["प्रचुरोद्भवन प्रावस्था","स्रावी प्रावस्था","आर्तव प्रावस्था","निष्क्रिय प्रावस्था"],0,"चित्र 2.9 में पुटकीय प्रावस्था के साथ प्रचुरोद्भवन प्रावस्था लिखा गया है।"],
+        ["गर्भाशय अंतःस्तर के संदर्भ में पीत प्रावस्था को चित्र 2.9 में क्या कहा गया है?",["प्रचुरोद्भवन प्रावस्था","स्रावी प्रावस्था","ऋतुस्राव","अंडोत्सर्ग"],1,"चित्र 2.9 में 15वें से 28वें दिन तक के काल को स्रावी प्रावस्था दर्शाया गया है।"],
+        ["आर्तव चक्र के दौरान अंडाशय व गर्भाशय में परिवर्तन किन हार्मोनों के स्तर में बदलाव से प्रेरित होते हैं?",["पीयूष ग्रंथि तथा अंडाशयी हार्मोन","थायरॉइड व अग्न्याशय हार्मोन","केवल एंड्रोजन","केवल इंसुलिन"],0,"पीयूष ग्रंथि के (LH, FSH) और अंडाशयी (एस्ट्रोजन, प्रोजेस्टेरॉन) हार्मोन इस चक्र का नियमन करते हैं।"],
+        ["गर्भधारण के अलावा रजोधर्म की अनुपस्थिति के अन्य संभावित कारण क्या हो सकते हैं?",["तनाव एवं निर्बल स्वास्थ्य","अधिक पानी पीना","अधिक नींद लेना","स्वच्छता"],0,"एनसीईआरटी के अनुसार तनाव, निर्बल स्वास्थ्य आदि के कारण भी रजोधर्म अनुपस्थित हो सकता है।"],
+        ["एनसीईआरटी के 'आर्तव चक्र के दौरान स्वच्छता' बॉक्स के अनुसार पैड या सैनिटरी नैपकिन कितने समय में बदलना चाहिए?",["दिन में एक बार","हर चार से पाँच घंटे में","दो दिन में एक बार","केवल रात में"],1,"आवश्यकतानुसार हर चार से पाँच घंटे में सैनिटरी नैपकिन या साफ कपड़े के पैड को बदलना चाहिए।"],
+        ["उपयोग किए हुए सैनिटरी नैपकिन का उचित निपटान कैसे किया जाना चाहिए?",["शौचालय में बहाकर","कागज के लिफाफे में लपेटकर उचित कचरा पात्र में डालकर","जल निकास नली में डालकर","खुले में फेंककर"],1,"उपयोग किए नैपकिन को कागज में लपेटकर उचित कचरा पात्र में डालना चाहिए, शौचालय या नाली में कभी नहीं।"],
+        ["चित्र 2.9 के अनुसार 14वें दिन से ठीक पहले किस अंडाशयी हार्मोन का स्तर शीर्ष पर होता है?",["प्रोजेस्टेरॉन","एस्ट्रोजन","रिलैक्सिन","hCG"],1,"चित्र 2.9 के ग्राफ में लगभग 13–14वें दिन एस्ट्रोजन का शिखर दिखता है, जबकि प्रोजेस्टेरॉन का शिखर स्रावी प्रावस्था (21–23 दिन) में होता है।"],
+        ["लेवल 2 का अंतिम प्रश्न: चित्र 2.9 में स्रावी प्रावस्था के दौरान कौन-सा अंडाशयी हार्मोन अधिकतम स्तर पर पहुँचता है?",["LH","FSH","प्रोजेस्टेरॉन","ऑक्सीटोसिन"],2,"पीत पिंड के विकास के कारण स्रावी (पीत) प्रावस्था में प्रोजेस्टेरॉन अपने उच्चतम स्तर पर पहुँच जाता है।"]
+      ],
+
+      /* ======================== लेवल 3 (100 प्रश्न) ======================== */
+      3: [
+        // 1-15: निषेचन (2.5)
+        ["स्त्री जनन पथ में तैरते हुए शुक्राणु ग्रीवा व गर्भाशय से होकर अंडवाहिनी के किस क्षेत्र तक पहुँचते हैं?",["कीपक","तुंबिका (एंपुला)","झालर","योनि"],1,"गतिशील शुक्राणु अंडवाहिनी के तुंबिका क्षेत्र तक पहुँचते हैं जहाँ निषेचन होता है।"],
+        ["मानव में निषेचन की क्रिया अंडवाहिनी के किस भाग में संपन्न होती है?",["तुंबिका (एंपुला) क्षेत्र में","ग्रीवा में","गर्भाशय में","अंडाशय में"],0,"अंडाणु और शुक्राणु दोनों के तुंबिका क्षेत्र में एक साथ पहुँचने पर वहाँ निषेचन होता है।"],
+        ["सभी संभोग क्रियाएँ निषेचन व सगर्भता में परिणत क्यों नहीं होतीं?",["क्योंकि निषेचन तभी संभव है जब अंडाणु और शुक्राणु एक ही समय तुंबिका पर पहुँचें","क्योंकि शुक्राणु अचल हैं","क्योंकि अंडाशय में एक से अधिक अंडे नहीं होते","क्योंकि गर्भाशय बंद रहता है"],0,"तुंबिका क्षेत्र में अंडाणु और शुक्राणु का एक साथ पहुँचना अनिवार्य है।"],
+        ["निषेचन के दौरान शुक्राणु सर्वप्रथम अंडाणु के किस स्तर के संपर्क में आकर अतिरिक्त शुक्राणुओं का प्रवेश रोकता है?",["जोना पेल्यूसिडा (पारदर्शी अंडावरण)","केंद्रक कला","पीतक कोष","गर्भाशय अंतःस्तर"],0,"शुक्राणु जोना पेल्यूसिडा के संपर्क में आकर उसमें बदलाव प्रेरित करता है जिससे बहुशुक्राणुता रुकती है।"],
+        ["जोना पेल्यूसिडा स्तर में बदलाव का क्या जैविक महत्व है?",["यह सुनिश्चित करता है कि एक अंडाणु को केवल एक ही शुक्राणु निषेचित कर सके","यह अंडाणु को नष्ट कर देता है","यह दो शुक्राणुओं को बुलाता है","यह अंडोत्सर्ग रोकता है"],0,"इससे अतिरिक्त शुक्राणुओं का प्रवेश रुकता है और केवल एक शुक्राणु से निषेचन सुनिश्चित होता है।"],
+        ["चित्र 2.10 के अनुसार जोना पेल्यूसिडा के ठीक बाहर कौन-सी कोशिकाएँ अंडाणु को घेरे रहती हैं?",["सर्टोली कोशिकाएँ","अरीय किरीट (कोरोना रेडिएटा) की कोशिकाएँ","लीडिग कोशिकाएँ","पोषकोरक कोशिकाएँ"],1,"चित्र 2.10 में जोना पेल्यूसिडा के बाहर अरीय किरीट (कोरोना रेडिएटा) की कोशिकाएँ दिखाई गई हैं।"],
+        ["चित्र 2.10 में अंडाणु की प्लाज्मा झिल्ली और जोना पेल्यूसिडा के बीच का स्थान क्या कहलाता है?",["गह्वर","परिपीतक अवकाश (पेरीविटेलाइन स्पेस)","अंतराली अवकाश","गर्भाशय गुहा"],1,"अंडाणु और जोना पेल्यूसिडा के बीच परिपीतक अवकाश स्थित होता है।"],
+        ["शुक्राणु को जोना पेल्यूसिडा के माध्यम से अंडाणु के कोशिकाद्रव्य में प्रवेश करने में कौन मदद करता है?",["पूँछ का स्राव","अग्रपिंडक (एक्रोसोम) का स्रवण","सूत्रकणिका","ग्रीवा"],1,"अग्रपिंडक के एंजाइम स्रवण से शुक्राणु अंडाणु के कोशिकाद्रव्य व प्लाज्मा झिल्ली में प्रवेश करता है।"],
+        ["शुक्राणु के प्रवेश से द्वितीयक अंडक में कौन-सी क्रिया तुरंत प्रेरित होती है?",["प्रथम अर्धसूत्री विभाजन","द्वितीय अर्धसूत्री विभाजन का पूर्ण होना","अंडोत्सर्ग","रजोधर्म"],1,"शुक्राणु का प्रवेश द्वितीयक अंडक के द्वितीय अर्धसूत्री विभाजन को प्रेरित करता है।"],
+        ["द्वितीयक अंडक के असमान द्वितीय अर्धसूत्री विभाजन से क्या बनता है?",["दो युग्मनज","द्वितीय ध्रुवीय पिंड तथा एक अगुणित अंडाणु (डिंबाणु प्रसू/ऊओटिड)","चार अंडाणु","प्राथमिक अंडक"],1,"इससे एक छोटा द्वितीय ध्रुवीय पिंड और एक अगुणित अंडाणु (डिंबाणु प्रसू) बनता है।"],
+        ["शुक्राणु के अगुणित केंद्रक और अंडाणु के अगुणित केंद्रक के संलयन से क्या बनता है?",["तूतक","द्विगुणित युग्मनज (जाइगोट)","कोरकपुटी","अपरा"],1,"दोनों अगुणित केंद्रकों के संलयन से द्विगुणित युग्मनज (46 गुणसूत्र) बनता है।"],
+        ["मानव शिशु के लिंग का निर्धारण किस चरण पर निश्चित हो जाता है?",["प्रसव के समय","निषेचन (युग्मनज निर्माण) के समय","पाँचवें माह में","अंतर्रोपण के बाद"],1,"निषेचन के चरण पर ही XX या XY गुणसूत्र संयोजन द्वारा लिंग निश्चित हो जाता है।"],
+        ["मानव स्त्री द्वारा उत्पादित सभी अंडाणुओं में कौन-सा लिंग गुणसूत्र होता है?",["केवल X","केवल Y","50% X व 50% Y","XX"],0,"स्त्री का लिंग गुणसूत्र स्वरूप XX होने से सभी अगुणित अंडाणुओं में केवल X गुणसूत्र होता है।"],
+        ["मानव पुरुष के शुक्राणुओं में X तथा Y लिंग गुणसूत्र का प्रतिशत कितना होता है?",["100% X","100% Y","50% X तथा 50% Y","75% X तथा 25% Y"],2,"पुरुष में XY स्वरूप होने से 50% शुक्राणु X और 50% शुक्राणु Y गुणसूत्र वाले होते हैं।"],
+        ["वैज्ञानिक रूप से शिशु का लिंग निर्धारण किसके द्वारा होता है?",["माता द्वारा","पिता द्वारा","गर्भाशय द्वारा","अपरा द्वारा"],1,"चूँकि पिता X या Y शुक्राणु देता है, अतः वैज्ञानिक रूप से लिंग निर्धारण पिता द्वारा होता है न कि माता द्वारा।"],
+
+        // 16-35: विदलन एवं अंतर्रोपण (चित्र 2.11)
+        ["युग्मनज में होने वाले प्रारंभिक समसूत्री विभाजन को क्या कहा जाता है?",["विदलन (क्लीवेज)","अर्धसूत्रण","अंडोत्सर्ग","प्रसव"],0,"युग्मनज के संकीर्ण पथ से गर्भाशय की ओर बढ़ते समय होने वाला समसूत्री विभाजन विदलन कहलाता है।"],
+        ["विदलन की शुरुआत तब होती है जब युग्मनज अंडवाहिनी के किस भाग से गर्भाशय की ओर बढ़ता है?",["कीपक से","संकीर्ण पथ (इस्थमस) से","झालर से","योनि से"],1,"विदलन की शुरुआत तब होती है जब युग्मनज संकीर्ण पथ से गर्भाशय की ओर बढ़ता है।"],
+        ["विदलन द्वारा युग्मनज से बनने वाली 2, 4, 8, 16 संतति कोशिकाओं को क्या कहते हैं?",["कोरकखंड (ब्लास्टोमीयर्स)","ध्रुवीय पिंड","शुक्राणुप्रसू","कूपिकाएँ"],0,"विदलन से बनी 2, 4, 8, 16 कोशिकाएँ कोरकखंड कहलाती हैं।"],
+        ["8 से 16 कोरकखंडों वाले ठोस भ्रूण को क्या कहा जाता है?",["युग्मनज","तूतक (मोरूला)","कोरकपुटी","अपरा"],1,"8 से 16 कोरकखंडों वाले भ्रूण को तूतक (मोरूला) कहते हैं।"],
+        ["तूतक लगातार विभाजित होकर गर्भाशय की ओर बढ़ते हुए किसमें परिवर्तित हो जाता है?",["युग्मनज में","कोरकपुटी (ब्लास्टोसिस्ट) में","अंडाणु में","ग्राफी पुटक में"],1,"तूतक आगे विभाजित होकर कोरकपुटी (ब्लास्टोसिस्ट) में बदल जाता है।"],
+        ["कोरकपुटी में बाहरी परत के रूप में व्यवस्थित कोरकखंडों को क्या कहते हैं?",["अंतर कोशिका समूह","पोषकोरक (ट्रोफोब्लास्ट)","बाह्यत्वचा","अंतस्त्वचा"],1,"कोरकपुटी की बाहरी कोशिका परत पोषकोरक (ट्रोफोब्लास्ट) कहलाती है।"],
+        ["कोरकपुटी के भीतर पोषकोरक से जुड़ा कोशिकाओं का भीतरी समूह क्या कहलाता है?",["अंतर कोशिका समूह (इनर सेल मास)","जरायु अंकुरक","पीतक कोष","ध्रुवीय पिंड"],0,"पोषकोरक से जुड़े भीतरी कोशिका समूह को अंतर कोशिका समूह कहते हैं।"],
+        ["कोरकपुटी का कौन-सा भाग गर्भाशय अंतःस्तर से संलग्न होता है?",["पोषकोरक स्तर","अंतर कोशिका समूह","पीतक कोष","जोना पेल्यूसिडा"],0,"पोषकोरक स्तर गर्भाशय अंतःस्तर से संलग्न हो जाता है।"],
+        ["कोरकपुटी का कौन-सा भाग आगे चलकर वास्तविक भ्रूण के रूप में विभेदित होता है?",["पोषकोरक","अंतर कोशिका समूह","गर्भाशय पेशीस्तर","अपरा"],1,"अंतर कोशिका समूह (इनर सेल मास) भ्रूण के रूप में विभेदित होता है।"],
+        ["अंतर्रोपण के समय कोरकपुटी को आवृत करने हेतु कौन-सी कोशिकाएँ तेजी से विभाजित होती हैं?",["अंडाशय कोशिकाएँ","गर्भाशयी कोशिकाएँ","कणिकामय कोशिकाएँ","रक्त कोशिकाएँ"],1,"संलग्न होने के बाद गर्भाशयी कोशिकाएँ तेजी से विभाजित होकर कोरकपुटी को ढक लेती हैं।"],
+        ["कोरकपुटी का गर्भाशय अंतःस्तर में अंतःस्थापित (इंबेडेड) हो जाना क्या कहलाता है?",["निषेचन","अंतर्रोपण (इम्प्लांटेशन)","विदलन","प्रसव"],1,"कोरकपुटी के गर्भाशय अंतःस्तर में धँस जाने को अंतर्रोपण कहते हैं, जिसके बाद सगर्भता प्रारंभ होती है।"],
+        ["गर्भाशय में अंतर्रोपण भ्रूण की किस अवस्था में होता है?",["युग्मनज अवस्था","2-कोशीय अवस्था","तूतक अवस्था","कोरकपुटी (ब्लास्टोसिस्ट) अवस्था"],3,"मानव में अंतर्रोपण कोरकपुटी अवस्था में होता है।"],
+        ["चित्र 2.11 में (E) तथा (G) क्रमशः किन अवस्थाओं को दर्शाते हैं?",["तूतक तथा कोरकपुटी","युग्मनज तथा अंडाणु","कोरकपुटी तथा तूतक","अंडोत्सर्ग तथा प्रसव"],0,"चित्र 2.11 में (E) तूतक (मोरूला) तथा (G) कोरकपुटी (ब्लास्टोसिस्ट) को दर्शाता है।"],
+        ["अंतर्रोपण के पश्चात् पोषकोरक पर उभरने वाली अंगुली जैसी संरचनाएँ क्या कहलाती हैं?",["झालर","जरायु अंकुरक (कोरिऑनिक विलाई)","स्तन कूपिका","तंतुरूप समुच्चय"],1,"अंतर्रोपण के बाद पोषकोरक पर अंगुली जैसी जरायु अंकुरक उभरती हैं।"],
+        ["जरायु अंकुरक किससे आच्छादित होते हैं?",["गर्भाशयी ऊतक और मातृ रक्त से","केवल वायु से","मूत्र से","अंडाशयी तरल से"],0,"जरायु अंकुरक गर्भाशयी ऊतक और मातृ रक्त से घिरे रहते हैं।"],
+        ["जरायु अंकुरक और गर्भाशयी ऊतक आपस में अंतरांगुलियुक्त होकर कौन-सी संरचनात्मक व क्रियात्मक इकाई बनाते हैं?",["नाभि रज्जु","अपरा (प्लैसेंटा)","पीतक कोष","अंतःस्तर"],1,"जरायु अंकुरक और गर्भाशयी ऊतक मिलकर अपरा (प्लैसेंटा) का निर्माण करते हैं।"],
+        ["अपरा के प्रमुख कार्यों में निम्नलिखित में से कौन शामिल है?",["भ्रूण को ऑक्सीजन व पोषण की आपूर्ति","भ्रूण से CO2 व उत्सर्जी अपशिष्ट बाहर निकालना","विभिन्न सगर्भता हार्मोन स्रावित करना","उपरोक्त सभी"],3,"अपरा पोषण, गैस विनिमय, उत्सर्जन तथा अंतःस्रावी ऊतक चारों महत्वपूर्ण कार्य करता है।"],
+        ["अपरा भ्रूण से किस संरचना द्वारा जुड़ा होता है?",["अंडवाहिनी","नाभि रज्जु (अम्बिलिकल कॉर्ड)","ग्रीवा नाल","झालर"],1,"अपरा एक नाभि रज्जु द्वारा भ्रूण से जुड़ा होता है जो पदार्थों को अंदर लाने व बाहर ले जाने में मदद करता है।"],
+        ["चित्र 2.12 में गर्भाशय ग्रीवा को बंद रखने वाली संरचना क्या नामांकित है?",["ग्रीवा में श्लेष्मल प्लग","योनिच्छद","पीतक कोष","अपरा रसांकुर"],0,"चित्र 2.12 में ग्रीवा के अंदर ग्रीवा में श्लेष्मल प्लग दर्शाया गया है।"],
+        ["चित्र 2.12 में भ्रूण के पास थैलीनुमा किस संरचना को नामांकित किया गया है?",["पीतक कोष","अंडाशय","मूत्राशय","ग्राफी पुटक"],0,"चित्र 2.12 में गर्भाशय-गुहा, अपरा रसांकुर, पीतक कोष, भ्रूण व नाभि रज्जु नामांकित हैं।"],
+
+        // 36-65: सगर्भता हार्मोन, जनन स्तर एवं भ्रूण परिवर्धन (2.6)
+        ["अपरा अंतःस्रावी ऊतक के रूप में कौन-से प्रमुख हार्मोन उत्पादित करता है?",["hCG, hPL, एस्ट्रोजन तथा प्रोजेस्टोजन","इंसुलिन व एड्रिनेलिन","केवल LH व FSH","केवल थाइरॉक्सिन"],0,"अपरा मानव जरायु गोनैडोट्रॉपिन (hCG), मानव अपरा लैक्टोजन (hPL), एस्ट्रोजन व प्रोजेस्टोजन उत्पन्न करता है।"],
+        ["hCG का पूरा नाम क्या है?",["ह्यूमन कोरिऑनिक गोनैडोट्रॉपिन","ह्यूमन सेल्युलर ग्लूकोज","ह्यूमन कॉर्टिकल ग्रोथ","ह्यूमन सर्वाइकल ग्लैंड"],0,"hCG = ह्यूमन कोरिऑनिक गोनैडोट्रॉपिन (मानव जरायु गोनैडोट्रॉपिन)।"],
+        ["hPL का पूरा नाम क्या है?",["ह्यूमन पिट्यूटरी लैक्टोजन","ह्यूमन प्लेसेंटल लैक्टोजन","ह्यूमन प्रोस्टेट लिक्विड","ह्यूमन पेल्विक लिगामेंट"],1,"hPL = ह्यूमन प्लेसेंटल लैक्टोजन (मानव अपरा लैक्टोजन)।"],
+        ["सगर्भता के उत्तरार्ध में अंडाशय द्वारा कौन-सा हार्मोन स्रावित किया जाता है?",["इंसुलिन","रिलैक्सिन","ऑक्सीटोसिन","एंड्रोजन"],1,"सगर्भता के उत्तरार्ध की अवधि में अंडाशय द्वारा रिलैक्सिन नामक हार्मोन स्रावित किया जाता है।"],
+        ["निम्नलिखित में से कौन-से हार्मोन स्त्री में केवल सगर्भता की स्थिति में ही उत्पादित होते हैं?",["एस्ट्रोजन, प्रोजेस्टेरॉन व थाइरॉक्सिन","hCG, hPL तथा रिलैक्सिन","LH, FSH तथा GnRH","प्रोलैक्टिन व कॉर्टिसॉल"],1,"एनसीईआरटी के अनुसार hCG, hPL और रिलैक्सिन स्त्री में केवल सगर्भता के दौरान ही उत्पादित होते हैं।"],
+        ["सगर्भता के दौरान माता के रक्त में किन हार्मोनों की मात्रा कई गुना बढ़ जाती है?",["एस्ट्रोजन, प्रोजेस्टोजन, कॉर्टिसॉल, प्रोलैक्टिन व थाइरॉक्सिन","केवल टेस्टोस्टेरोन","केवल मेलैटोनिन","केवल इंसुलिन"],0,"इन हार्मोनों की बढ़ोतरी भ्रूण वृद्धि, माता के उपापचय में परिवर्तन व सगर्भता बनाए रखने हेतु आवश्यक है।"],
+        ["अंतर्रोपण के तुरंत बाद अंतर कोशिका समूह सबसे पहले किन दो स्तरों में विभेदित होता है?",["बाह्यत्वचा (एक्टोडर्म) तथा अंतस्त्वचा (एंडोडर्म)","केवल मध्यजनस्तर","केवल पोषकोरक","केवल जरायु"],0,"अंतर कोशिका समूह पहले बाहरी बाह्यत्वचा (एक्टोडर्म) व भीतरी अंतस्त्वचा (एंडोडर्म) में विभेदित होता है।"],
+        ["बाह्यत्वचा और अंतस्त्वचा के बीच जल्द ही कौन-सा तीसरा जनन स्तर प्रकट होता है?",["पोषकोरक","मध्यजनस्तर (मीजोडर्म)","परिगर्भाशय","अंडावरण"],1,"बाह्यत्वचा व अंतस्त्वचा के बीच मध्यजनस्तर (मीजोडर्म) प्रकट होता है।"],
+        ["वयस्क मानव के सभी ऊतकों और अंगों का निर्माण किन स्तरों से होता है?",["केवल पोषकोरक से","तीनों जनन स्तरों (एक्टोडर्म, मीजोडर्म, एंडोडर्म) से","केवल जरायु से","केवल अपरा से"],1,"तीनों जनन स्तर मिलकर वयस्क के सभी अंगों एवं ऊतकों का निर्माण करते हैं।"],
+        ["अंतर कोशिका समूह में पाई जाने वाली वे विशेष कोशिकाएँ कौन-सी हैं जो सभी अंगों व ऊतकों को उत्पन्न कर सकती हैं?",["सर्टोली कोशिकाएँ","स्टेम कोशिकाएँ (स्टेम सेल्स)","कणिकामय कोशिकाएँ","ध्रुवीय पिंड"],1,"अंतर कोशिका समूह में स्टेम कोशिकाएँ होती हैं जिनमें सभी अंग व ऊतक उत्पन्न करने की क्षमता होती है।"],
+        ["मानव में सगर्भता की सामान्य अवधि लगभग कितनी होती है?",["3 महीने","6 महीने","9 महीने (औसत 9.5 माह)","12 महीने"],2,"मानव में सगर्भता 9 महीने (प्रसव खंड के अनुसार औसत 9.5 माह) की होती है।"],
+        ["मानव में एक महीने की सगर्भता के बाद भ्रूण का कौन-सा अंग सबसे पहले निर्मित होता है?",["फेफड़े","हृदय","आँखें","गुर्दे"],1,"एक महीने की सगर्भता के बाद भ्रूण का हृदय निर्मित होता है।"],
+        ["बढ़ते हुए भ्रूण का पहला संकेत किस उपकरण से सुना जा सकता है?",["थर्मामीटर","स्टेथोस्कोप से हृदय की धड़कनें","सूक्ष्मदर्शी","स्पाइरोमीटर"],1,"स्टेथोस्कोप से भ्रूण के हृदय की धड़कनों को ध्यानपूर्वक सुनना बढ़ते भ्रूण का पहला संकेत है।"],
+        ["सगर्भता के दूसरे माह के अंत तक भ्रूण में क्या विकसित हो जाता है?",["सिर के बाल","पाद (अंग) और अंगुलियाँ","पलकें व बरौनियाँ","केवल हृदय"],1,"दूसरे माह के अंत तक भ्रूण के पाद और अंगुलियाँ विकसित हो जाती हैं।"],
+        ["सगर्भता के 12वें सप्ताह (पहली तिमाही के अंत) तक क्या प्रमुख विकास हो जाता है?",["लगभग सभी प्रमुख अंग-तंत्र, पाद व बाह्य जनन अंग अच्छी तरह विकसित हो जाते हैं","केवल हृदय बनता है","पूरे शरीर पर कोमल बाल आते हैं","प्रसव हो जाता है"],0,"12वें सप्ताह (3 माह) के अंत तक लगभग सभी प्रमुख अंग-तंत्र व बाह्य जनन अंग विकसित हो जाते हैं।"],
+        ["गर्भावस्था के किस माह के दौरान गर्भ की पहली गतिशीलता और सिर पर बालों का उग आना देखा जाता है?",["पहला माह","दूसरा माह","पाँचवाँ माह","नौवाँ माह"],2,"पाँचवें माह में गर्भ की पहली गतिशीलता तथा सिर पर बालों का उग आना सामान्यतः देखा जाता है।"],
+        ["लगभग 24वें सप्ताह (दूसरी तिमाही के अंत) तक गर्भ में कौन-से लक्षण विकसित होते हैं?",["पूरे शरीर पर कोमल बाल, आँखों की पलकें अलग होना और बरौनियाँ बनना","केवल हृदय की धड़कन","केवल पाद की अंगुलियाँ","केवल तूतक निर्माण"],0,"24वें सप्ताह (6 माह) के अंत तक पूरे शरीर पर कोमल बाल, अलग होती पलकें तथा बरौनियाँ बन जाती हैं।"],
+        ["किस माह के अंत तक गर्भ पूर्ण रूप से विकसित होकर प्रसव के लिए तैयार हो जाता है?",["छठे माह","सातवें माह","आठवें माह","नौवें माह के अंत तक"],3,"नौवें माह के अंत तक गर्भ पूर्ण विकसित होकर प्रसव के लिए तैयार हो जाता है।"],
+        ["पहली तिमाही कितने सप्ताह की होती है?",["4 सप्ताह","8 सप्ताह","12 सप्ताह","24 सप्ताह"],2,"पहली तिमाही 12वें सप्ताह के अंत तक होती है।"],
+        ["दूसरी तिमाही कितने सप्ताह के अंत तक मानी जाती है?",["12 सप्ताह","20 सप्ताह","24 सप्ताह","36 सप्ताह"],2,"दूसरी तिमाही लगभग 24वें सप्ताह के अंत तक होती है।"],
+        ["निम्नलिखित में से कौन-सा हार्मोन सगर्भता के दौरान माता के रक्त में कई गुना बढ़कर उपापचयी परिवर्तन में सहायक होता है?",["कॉर्टिसॉल एवं थाइरॉक्सिन","केवल LH","केवल FSH","केवल GnRH"],0,"एस्ट्रोजन, प्रोजेस्टोजन, कॉर्टिसॉल, प्रोलैक्टिन व थाइरॉक्सिन आदि कई गुना बढ़ जाते हैं।"],
+        ["निम्नलिखित में से कौन-सा अंग भ्रूण के बाह्य जनन अंगों के अच्छी तरह विकसित होने का समय है?",["4 सप्ताह","8 सप्ताह","12 सप्ताह (पहली तिमाही के अंत)","24 सप्ताह"],2,"12वें सप्ताह के अंत तक पाद एवं बाह्य जनन अंग अच्छी तरह विकसित हो जाते हैं।"],
+        ["गर्भाशय के भीतर भ्रूण की रक्त वाहिनियाँ किस संरचना से होकर अपरा तक जाती हैं?",["नाभि रज्जु","अंडवाहिनी","ग्रीवा नाल","मूत्रमार्ग"],0,"नाभि रज्जु में रक्त वाहिनियाँ होती हैं जो भ्रूण को अपरा से जोड़ती हैं।"],
+        ["भ्रूण द्वारा उत्पन्न CO2 और उत्सर्जी अपशिष्ट पदार्थ किसके माध्यम से बाहर निकाले जाते हैं?",["अपरा द्वारा","ग्रीवा श्लेष्मल प्लग द्वारा","अंडाशय द्वारा","स्तन ग्रंथि द्वारा"],0,"अपरा भ्रूण के उत्सर्जी अपशिष्ट व CO2 को मातृ रक्त में स्थानांतरित कर बाहर निकालने में मदद करता है।"],
+        ["स्टेम कोशिकाएँ भ्रूण की किस संरचना में स्थित होती हैं?",["पोषकोरक","अंतर कोशिका समूह","जोना पेल्यूसिडा","जरायु अंकुरक"],1,"स्टेम कोशिकाएँ कोरकपुटी के अंतर कोशिका समूह में समाहित रहती हैं।"],
+        ["यदि किसी महिला के रक्त या मूत्र में hCG पाया जाता है, तो यह किस अवस्था की पुष्टि करता है?",["अंडोत्सर्ग","सगर्भता (गर्भधारण)","रजोनिवृत्ति","आर्तव प्रावस्था"],1,"hCG केवल सगर्भता में अपरा द्वारा स्रावित होता है, अतः इसकी उपस्थिति गर्भधारण की पुष्टि करती है।"],
+        ["अंतर्रोपण के समय कौन-सा स्तर गर्भाशय अंतःस्तर से सीधे जुड़ता है?",["पोषकोरक","मध्यजनस्तर","अंतस्त्वचा","पीतक कोष"],0,"कोरकपुटी का बाहरी पोषकोरक स्तर गर्भाशय अंतःस्तर से संलग्न होता है।"],
+        ["मानव में गर्भावधि के दूसरे माह में मुख्य रूप से किसका विकास होता है?",["पाद और अंगुलियाँ","सिर पर बाल","बरौनियाँ","हृदय का प्रथम निर्माण"],0,"पहले माह में हृदय और दूसरे माह के अंत तक पाद व अंगुलियाँ विकसित होती हैं।"],
+        ["सगर्भता के दौरान अंडाशय से स्रावित रिलैक्सिन किस समय स्रावित होता है?",["पहले सप्ताह में","सगर्भता के उत्तरार्ध में","रजोधर्म में","बाल्यावस्था में"],1,"रिलैक्सिन सगर्भता के उत्तरार्ध (अंतिम चरण) में अंडाशय द्वारा स्रावित होता है।"],
+        ["सगर्भता के दौरान प्रोलैक्टिन हार्मोन के बढ़ने का मुख्य उद्देश्य क्या है?",["स्तन ग्रंथियों का विकास व दुग्ध निर्माण की तैयारी","अंडोत्सर्ग","शुक्रजनन","रजोधर्म"],0,"प्रोलैक्टिन स्तन ग्रंथियों को दुग्धस्रवण हेतु तैयार करता है।"],
+
+        // 76-100: प्रसव एवं दुग्धस्रवण (2.7)
+        ["सगर्भता के अंत में गर्भाशय के जोरदार संकुचनों से गर्भ का बाहर निकलना क्या कहलाता है?",["अंतर्रोपण","प्रसव (पारट्युरिशन)","विदलन","दुग्धस्रवण"],1,"गर्भाशय के प्रबल संकुचनों द्वारा शिशु के जन्म को प्रसव कहते हैं।"],
+        ["प्रसव किस प्रकार की क्रियाविधि द्वारा प्रेरित होता है?",["केवल यांत्रिक","जटिल तंत्रिअंतःस्रावी (न्यूरोएंडोक्राइन) क्रियाविधि","केवल पाचन क्रिया","अर्धसूत्री विभाजन"],1,"प्रसव एक जटिल तंत्रिअंतःस्रावी क्रियाविधि द्वारा प्रेरित होता है।"],
+        ["प्रसव के प्रारंभिक संकेत कहाँ से उत्पन्न होते हैं?",["केवल अंडाशय से","पूर्ण विकसित गर्भ एवं अपरा से","केवल स्तन ग्रंथि से","केवल वृक्क से"],1,"प्रसव के संकेत पूर्ण विकसित गर्भ एवं अपरा से उत्पन्न होते हैं।"],
+        ["पूर्ण विकसित गर्भ व अपरा से उत्पन्न संकेतों से होने वाले हल्के गर्भाशय संकुचनों को क्या कहते हैं?",["गर्भ उत्क्षेपन प्रतिवर्त (फीटल इजेक्शन रिफ्लेक्स)","अंडोत्सर्ग प्रतिवर्त","LH सर्ज","विदलन"],0,"इन हल्के गर्भाशय संकुचनों को गर्भ उत्क्षेपन प्रतिवर्त कहा जाता है।"],
+        ["गर्भ उत्क्षेपन प्रतिवर्त मातृ पीयूष ग्रंथि से किस हार्मोन के मोचन को सक्रिय बनाता है?",["इंसुलिन","ऑक्सीटोसिन","प्रोजेस्टेरॉन","LH"],1,"गर्भ उत्क्षेपन प्रतिवर्त मातृ पीयूष ग्रंथि से ऑक्सीटोसिन के निकलने को सक्रिय करता है।"],
+        ["ऑक्सीटोसिन गर्भाशय की किस परत पर कार्य करके जोरदार संकुचन उत्पन्न करता है?",["परिगर्भाशय","गर्भाशय पेशीस्तर (मायोमैट्रियम)","गर्भाशय अंतःस्तर","जरायु"],1,"ऑक्सीटोसिन गर्भाशय की पेशियों पर कार्य कर प्रबल संकुचन कराता है।"],
+        ["गर्भाशय संकुचन और ऑक्सीटोसिन स्रवण के बीच किस प्रकार का प्रतिपुष्टि (फीडबैक) संबंध होता है?",["नकारात्मक प्रतिवर्त","लगातार उद्दीपक (सकारात्मक) प्रतिवर्त","कोई संबंध नहीं","निरोधक संबंध"],1,"गर्भाशय संकुचन अधिक ऑक्सीटोसिन को उद्दीपित करता है और ऑक्सीटोसिन संकुचन को तीव्रतर बनाता जाता है।"],
+        ["शिशु माँ के गर्भाशय से किस मार्ग द्वारा बाहर आता है?",["अंडवाहिनी","जनन नाल (जन्म नाल)","मूत्रमार्ग","नाभि रज्जु"],1,"तीव्र संकुचनों से शिशु जनन नाल (ग्रीवा नाल + योनि) द्वारा बाहर आ जाता है।"],
+        ["शिशु के जन्म के तुरंत बाद गर्भाशय से और क्या बाहर निकल आता है?",["अंडाशय","अपरा (प्लैसेंटा)","गर्भाशय ग्रीवा","स्तन ग्रंथि"],1,"शिशु के जन्म के तुरंत बाद ही अपरा भी गर्भाशय से बाहर निकल जाता है।"],
+        ["डॉक्टर प्रसव को प्रेरित करने के लिए सामान्यतः किस हार्मोन का इंजेक्शन देते हैं?",["प्रोजेस्टेरॉन","ऑक्सीटोसिन","इंसुलिन","थाइरॉक्सिन"],1,"प्रसव प्रेरित करने हेतु ऑक्सीटोसिन का इंजेक्शन दिया जाता है जो गर्भाशय संकुचन बढ़ाता है।"],
+        ["सारांश के अनुसार प्रसव की जटिल तंत्रिअंतःस्रावी क्रियाविधि में मुख्यतः कौन-से हार्मोन शामिल हैं?",["कॉर्टिसॉल, एस्ट्रोजन और ऑक्सीटोसिन","केवल LH व FSH","केवल एंड्रोजन","केवल इंसुलिन"],0,"पृष्ठ 16 के सारांश के अनुसार प्रसव में कॉर्टिसॉल, एस्ट्रोजन और ऑक्सीटोसिन शामिल होते हैं।"],
+        ["सगर्भता के अंत तक स्तन ग्रंथियों से दूध उत्पन्न होने की प्रक्रिया क्या कहलाती है?",["प्रसव","दुग्धस्रवण (लैक्टेशन)","अंडोत्सर्ग","रजोदर्शन"],1,"स्तन ग्रंथियों से दूध उत्पन्न होने की प्रक्रिया को दुग्धस्रवण कहते हैं।"],
+        ["दुग्धस्रवण के आरंभिक कुछ दिनों तक निकलने वाले पहले दूध को क्या कहा जाता है?",["शुक्रीय प्लाज्मा","प्रथम स्तन्य या खीस (कोलोस्ट्रम)","अंडाशयी तरल","रक्त प्लाज्मा"],1,"शुरुआती कुछ दिनों के दूध को प्रथम स्तन्य या खीस (कोलोस्ट्रम) कहते हैं।"],
+        ["खीस (कोलोस्ट्रम) नवजात शिशु के लिए क्यों परम आवश्यक है?",["इसमें कई प्रकार के प्रतिरक्षी (एंटीबॉडी) तत्व होते हैं जो प्रतिरोधी क्षमता देते हैं","इसमें केवल जल होता है","यह शिशु को सुलाता है","इसमें केवल शर्करा होती है"],0,"कोलोस्ट्रम में प्रचुर प्रतिरक्षी तत्व होते हैं जो नवजात में रोगों से लड़ने की प्रतिरोधक क्षमता विकसित करते हैं।"],
+        ["डॉक्टर नवजात शिशु के स्वस्थ विकास हेतु प्रसव के बाद आरंभ के कुछ माह तक क्या सलाह देते हैं?",["केवल जल देना","स्तनपान (दुग्धपान) कराना","ठोस अनाज देना","दूध न देना"],1,"स्वस्थ वृद्धि एवं प्रतिरक्षा हेतु डॉक्टर प्रसव के बाद आरंभिक महीनों में स्तनपान की सलाह देते हैं।"],
+        ["मानव में गर्भावधि की औसत अवधि (अनुभाग 2.7 के अनुसार) कितनी बताई गई है?",["7.5 माह","8.5 माह","लगभग 9.5 माह","11 माह"],2,"अनुभाग 2.7 के प्रथम वाक्य में मानव में सगर्भता की औसत अवधि लगभग 9.5 माह बताई गई है।"],
+        ["ऑक्सीटोसिन का स्रवण प्रसव के समय किस ग्रंथि से होता है?",["मातृ पीयूष ग्रंथि से","अंडाशय से","अपरा से","थायरॉइड से"],0,"गर्भ उत्क्षेपन प्रतिवर्त मातृ पीयूष ग्रंथि से ऑक्सीटोसिन के स्रवण को सक्रिय बनाता है।"],
+        ["यदि प्रसव के समय गर्भाशय पेशीस्तर में ऑक्सीटोसिन ग्राही कार्य न करें, तो क्या प्रभावित होगा?",["अंडोत्सर्ग","गर्भाशय के तीव्र संकुचन और सामान्य प्रसव","शुक्रजनन","निषेचन"],1,"ऑक्सीटोसिन के कार्य न करने पर गर्भाशय में तीव्र संकुचन नहीं होंगे और सामान्य प्रसव बाधित होगा।"],
+        ["प्रसव की क्रिया के दौरान गर्भाशय संकुचन समय के साथ कैसे होते जाते हैं?",["धीरे-धीरे कम","तीव्र से तीव्रतर","सदैव स्थिर","शून्य"],1,"सकारात्मक उद्दीपक प्रतिवर्त के कारण गर्भाशय संकुचन तीव्र से तीव्रतर होते जाते हैं।"],
+        ["गर्भावस्था के दौरान स्तन ग्रंथियों में परिवर्तन किस उद्देश्य से होते हैं?",["शिशु जन्म के बाद दुग्धस्रवण (आहार पूर्ति) हेतु","अंडोत्सर्ग हेतु","गर्भधारण रोकने हेतु","रक्त शुद्धिकरण हेतु"],0,"सगर्भता में स्तन ग्रंथियों का विभेदन होता है ताकि जन्म के बाद नवजात को दूध उपलब्ध हो सके।"],
+        ["स्तनपान कराने से नवजात शिशु को किस प्रकार की प्रतिरक्षा प्राप्त होती है?",["कोलोस्ट्रम द्वारा प्राप्त प्रतिरक्षी (एंटीबॉडी) सुरक्षा","कोई प्रतिरक्षा नहीं","केवल यांत्रिक सुरक्षा","केवल विटामिन डी"],0,"खीस में उपस्थित एंटीबॉडी नवजात को रोगों से सुरक्षा प्रदान करती हैं।"],
+        ["प्रसव के दौरान हल्के गर्भाशय संकुचनों को किस नाम से जाना जाता है?",["गर्भ उत्क्षेपन प्रतिवर्त","आर्तव संकुचन","विदलन","अंतर्रोपण"],0,"पूर्ण विकसित गर्भ व अपरा द्वारा प्रेरित हल्के संकुचन गर्भ उत्क्षेपन प्रतिवर्त कहलाते हैं।"],
+        ["किस हार्मोन की अधिकता प्रसव के समय गर्भाशय को संकुचित करती है जबकि सगर्भता में प्रोजेस्टेरॉन गर्भाशय को शांत बनाए रखता है?",["ऑक्सीटोसिन","रिलैक्सिन","hCG","FSH"],0,"ऑक्सीटोसिन गर्भाशय पेशियों में प्रबल संकुचन कराता है।"],
+        ["जन्म-नाल से शिशु के बाहर निकलने के क्रम में पहले क्या और तुरंत बाद क्या बाहर आता है?",["पहले अपरा, फिर शिशु","पहले शिशु, तुरंत बाद अपरा","केवल शिशु, अपरा भीतर रहता है","दोनों एक माह बाद"],1,"पहले शिशु जन्म-नाल से बाहर आता है और तुरंत बाद अपरा भी बाहर निकल जाता है।"],
+        ["लेवल 3 का अंतिम प्रश्न: दुग्धस्रवण के आरंभिक दिनों में स्रावित खीस (कोलोस्ट्रम) में मुख्य सुरक्षात्मक घटक क्या है?",["हार्मोन","प्रतिरक्षी (एंटीबॉडी) तत्व","एंजाइम","लवण"],1,"खीस में प्रचुर प्रतिरक्षी (एंटीबॉडी) तत्व होते हैं जो नवजात में प्रतिरोधक क्षमता उत्पन्न करते हैं।"]
+      ],
+
+      /* ======================== लेवल 4 (100 प्रश्न — बोर्ड एवं NEET मास्टर) ======================== */
+      4: [
+        // 1-20: गुणसूत्र संख्या, सूत्रगुणता एवं संख्यात्मक गणनाएँ
+        ["शुक्राणुजन, प्राथमिक शुक्राणु कोशिका, द्वितीयक शुक्राणु कोशिका तथा शुक्राणुप्रसू में गुणसूत्रों की संख्या क्रमशः क्या होगी?",["46, 46, 23, 23","46, 23, 23, 23","23, 46, 23, 23","46, 46, 46, 23"],0,"शुक्राणुजन (2n=46) व प्राथमिक शुक्राणु कोशिका (2n=46) द्विगुणित हैं; अर्धसूत्री-I के बाद द्वितीयक शुक्राणु कोशिका (n=23) व शुक्राणुप्रसू (n=23) अगुणित हैं।"],
+        ["अंडजननी, प्राथमिक अंडक, द्वितीयक अंडक तथा द्वितीय ध्रुवीय पिंड में गुणसूत्र संख्या क्रमशः क्या है?",["46, 46, 23, 23","23, 23, 23, 23","46, 23, 23, 46","46, 46, 46, 23"],0,"अंडजननी व प्राथमिक अंडक द्विगुणित (46) हैं, जबकि द्वितीयक अंडक व दोनों ध्रुवीय पिंड अगुणित (23) हैं।"],
+        ["मानव युग्मनज, तूतक की प्रत्येक कोशिका तथा कोरकपुटी के पोषकोरक की कोशिका में गुणसूत्र संख्या क्या होती है?",["23, 23, 23","46, 46, 46","46, 23, 46","23, 46, 46"],1,"निषेचन से बना युग्मनज (46) समसूत्री विभाजन (विदलन) करता है, अतः तूतक व कोरकपुटी की सभी कोशिकाएँ द्विगुणित (46) होती हैं।"],
+        ["निम्नलिखित में से किस समूह की सभी कोशिकाएँ अगुणित (23 गुणसूत्र) हैं?",["द्वितीयक शुक्राणु कोशिका, शुक्राणुप्रसू, द्वितीयक अंडक, प्रथम ध्रुवीय पिंड","शुक्राणुजन, प्राथमिक अंडक, युग्मनज, सर्टोली कोशिका","लीडिग कोशिका, पोषकोरक, शुक्राणु, अंडाणु","प्राथमिक शुक्राणु कोशिका, द्वितीयक अंडक, तूतक, अंडजननी"],0,"ये चारों अर्धसूत्री विभाजन के उत्पाद हैं, अतः सभी अगुणित (n = 23) होते हैं।"],
+        ["100 प्राथमिक शुक्राणु कोशिकाओं से पूर्ण शुक्रजनन के बाद कितने शुक्राणु बनेंगे?",["100","200","400","800"],2,"1 प्राथमिक शुक्राणु कोशिका से 4 शुक्राणु बनते हैं; अतः 100 × 4 = 400 शुक्राणु।"],
+        ["100 प्राथमिक अंडकों से पूर्ण अंडजनन के बाद कितने परिपक्व अंडाणु बनेंगे?",["25","50","100","400"],2,"1 प्राथमिक अंडक से केवल 1 परिपक्व अंडाणु (व ध्रुवीय पिंड) बनता है; अतः 100 प्राथमिक अंडकों से 100 अंडाणु।"],
+        ["400 शुक्राणु उत्पन्न करने के लिए कितनी द्वितीयक शुक्राणु कोशिकाओं को द्वितीय अर्धसूत्री विभाजन करना होगा?",["100","200","400","800"],1,"1 द्वितीयक शुक्राणु कोशिका से 2 शुक्राणुप्रसू (शुक्राणु) बनते हैं; अतः 400 / 2 = 200 द्वितीयक शुक्राणु कोशिकाएँ।"],
+        ["यदि किसी पुरुष के एक वृषण में 250 वृषण पालिकाएँ हैं और प्रत्येक में औसतन 2 शुक्रजनक नलिकाएँ हैं, तो दोनों वृषणों में कुल कितनी शुक्रजनक नलिकाएँ होंगी?",["250","500","1000","1500"],2,"1 वृषण में 250 × 2 = 500; दोनों वृषणों में 500 × 2 = 1000 शुक्रजनक नलिकाएँ।"],
+        ["एक जोड़ी वृषण में कुल लगभग कितनी वृषण पालिकाएँ होती हैं?",["250","500","750","1000"],1,"प्रत्येक वृषण में ~250 वृषण पालिकाएँ होती हैं, अतः एक जोड़ी वृषण में 2 × 250 = 500 पालिकाएँ।"],
+        ["यदि एक स्खलन में 25 करोड़ शुक्राणु हैं, तो सामान्य उर्वरता मानदंड के अनुसार न्यूनतम कितने सामान्य आकार वाले तथा उनमें से कितने तीव्र गतिशील होने चाहिए?",["15 करोड़ सामान्य आकार, 6 करोड़ तीव्र गतिशील","10 करोड़ सामान्य आकार, 10 करोड़ तीव्र गतिशील","20 करोड़ सामान्य आकार, 5 करोड़ तीव्र गतिशील","5 करोड़ सामान्य आकार, 2 करोड़ तीव्र गतिशील"],0,"25 करोड़ का 60% = 15 करोड़ सामान्य आकार के; और 15 करोड़ का 40% = 6 करोड़ तीव्र गतिशील।"],
+        ["50 प्राथमिक शुक्राणु कोशिकाओं से प्रथम अर्धसूत्री विभाजन के बाद कितनी द्वितीयक शुक्राणु कोशिकाएँ बनेंगी?",["25","50","100","200"],2,"1 प्राथमिक शुक्राणु कोशिका से 2 द्वितीयक शुक्राणु कोशिकाएँ बनती हैं; अतः 50 × 2 = 100।"],
+        ["एक सामान्य स्त्री के दोनों अंडाशयों में मिलाकर यौवनारंभ के समय न्यूनतम लगभग कितने प्राथमिक पुटक होते हैं?",["60,000","80,000","1,20,000","2,50,000"],2,"प्रत्येक अंडाशय में 60,000–80,000 होते हैं; अतः दोनों में न्यूनतम 2 × 60,000 = 1,20,000।"],
+        ["16-कोशीय तूतक अवस्था बनने तक एक युग्मनज में कितने क्रमिक विदलन चक्र (समसूत्री विभाजन चक्र) पूरे होते हैं?",["2","3","4","8"],2,"1 ➔ 2 (पहला) ➔ 4 (दूसरा) ➔ 8 (तीसरा) ➔ 16 (चौथा) कुल 4 क्रमिक चक्र।"],
+        ["मानव शरीर का सामान्य तापमान 37°C मानने पर वृषणकोष के भीतर वृषणों का आदर्श तापमान कितना होगा?",["37°C","39.5°C","34.5°C से 35°C","30°C"],2,"वृषणकोष तापमान को शरीर से 2–2.5°C कम रखता है; अतः 37 - 2.5 = 34.5°C से 37 - 2 = 35°C।"],
+        ["एक स्त्री में यदि आर्तव चक्र नियमित 28 दिन का हो, तो 1 वर्ष (364 दिन) में लगभग कितने अंडाणु उत्सर्जित होंगे?",["12","13","26","28"],1,"364 / 28 = 13 आर्तव चक्र; प्रत्येक चक्र में 1 अंडाणु ➔ 13 अंडाणु।"],
+        ["यदि किसी स्त्री के अंडाशय से 12वें वर्ष में रजोदर्शन और 50वें वर्ष में रजोनिवृत्ति हो (और कोई गर्भधारण न हो), तो उसकी कुल जनन अवधि कितने वर्ष की होगी?",["28 वर्ष","38 वर्ष","48 वर्ष","50 वर्ष"],1,"50 - 12 = 38 वर्ष।"],
+        ["सर्टोली कोशिका और लीडिग कोशिका की सूत्रगुणता क्रमशः क्या होती है?",["2n तथा 2n","n तथा 2n","2n तथा n","n तथा n"],0,"ये दोनों कायिक (सहायक/अंतःस्रावी) कोशिकाएँ हैं, अतः दोनों द्विगुणित (2n, 46 गुणसूत्र) होती हैं।"],
+        ["दोनों स्तन ग्रंथियों में मिलाकर कुल स्तन पालियों की संख्या लगभग कितनी होती है?",["15 से 20","30 से 40","60 से 80","100 से 150"],1,"प्रत्येक स्तन में 15–20 पालियाँ होती हैं, अतः दोनों स्तनों में मिलाकर 30–40 स्तन पालियाँ होती हैं।"],
+        ["मानव के एक सामान्य शुक्राणु में अलिंग गुणसूत्र (ऑटोसोम) तथा लिंग गुणसूत्र का संयोजन क्या होता है?",["22 + X अथवा 22 + Y","44 + XY","23 + X","44 + XX"],0,"अगुणित शुक्राणु (23 गुणसूत्र) में 22 ऑटोसोम और 1 लिंग गुणसूत्र (X या Y) होता है।"],
+        ["मानव के एक सामान्य अंडाणु में गुणसूत्र संयोजन क्या होता है?",["22 + Y","22 + X","44 + XX","23 + X"],1,"अगुणित अंडाणु (23 गुणसूत्र) में 22 ऑटोसोम तथा सदैव 1 X लिंग गुणसूत्र होता है।"],
+
+        // 21-45: सही शारीरिक व विकासीय क्रम (NEET के सर्वाधिक पूछे जाने वाले प्रश्न)
+        ["पुरुष में शुक्राणुओं के परिवहन का सही मार्ग क्रम चुनिए:",["शुक्रजनक नलिकाएँ ➔ वृषण जालिकाएँ ➔ शुक्र वाहिकाएँ ➔ अधिवृषण ➔ शुक्रवाहक ➔ स्खलनीय वाहिनी ➔ मूत्रमार्ग","वृषण जालिकाएँ ➔ शुक्रजनक नलिकाएँ ➔ अधिवृषण ➔ शुक्रवाहक ➔ मूत्रमार्ग","शुक्रजनक नलिकाएँ ➔ अधिवृषण ➔ वृषण जालिकाएँ ➔ शुक्र वाहिकाएँ ➔ शुक्रवाहक","अधिवृषण ➔ शुक्र वाहिकाएँ ➔ वृषण जालिकाएँ ➔ मूत्रमार्ग"],0,"एनसीईआरटी पृष्ठ 29–30 के अनुसार सही क्रम: शुक्रजनक नलिका ➔ वृषण जालिका ➔ शुक्र वाहिका ➔ अधिवृषण ➔ शुक्रवाहक ➔ स्खलनीय वाहिनी ➔ मूत्रमार्ग ➔ मूत्राशय मुख।"],
+        ["स्तन ग्रंथि में दुग्ध के निर्माण से बाहर निकलने तक का सही मार्ग क्रम क्या है?",["कूपिका ➔ स्तन नलिकाएँ ➔ स्तन वाहिनी ➔ स्तन तुंबिका ➔ दुग्ध वाहिनी","स्तन तुंबिका ➔ कूपिका ➔ स्तन वाहिनी ➔ दुग्ध वाहिनी","दुग्ध वाहिनी ➔ स्तन तुंबिका ➔ स्तन नलिकाएँ ➔ कूपिका","कूपिका ➔ दुग्ध वाहिनी ➔ स्तन वाहिनी ➔ स्तन तुंबिका"],0,"पृष्ठ 33 के अनुसार: कूपिका ➔ स्तन नलिकाएँ ➔ स्तन वाहिनी ➔ वृहद स्तन तुंबिका ➔ दुग्ध वाहिनी।"],
+        ["अंडाशय से गर्भाशय की ओर डिंबवाहिनी (अंडवाहिनी) के भागों का सही क्रम क्या है?",["झालर ➔ कीपक ➔ तुंबिका ➔ संकीर्ण पथ","संकीर्ण पथ ➔ तुंबिका ➔ कीपक ➔ झालर","तुंबिका ➔ कीपक ➔ संकीर्ण पथ ➔ झालर","कीपक ➔ संकीर्ण पथ ➔ तुंबिका ➔ झालर"],0,"अंडाशय की ओर सबसे पहले झालर, फिर कीपक, फिर चौड़ा तुंबिका और गर्भाशय से जुड़ने वाला संकीर्ण पथ होता है।"],
+        ["गर्भाशय की भित्ति परतों का बाहर से भीतर की ओर सही क्रम क्या है?",["परिगर्भाशय ➔ गर्भाशय पेशीस्तर ➔ गर्भाशय अंतःस्तर","गर्भाशय अंतःस्तर ➔ गर्भाशय पेशीस्तर ➔ परिगर्भाशय","गर्भाशय पेशीस्तर ➔ परिगर्भाशय ➔ गर्भाशय अंतःस्तर","परिगर्भाशय ➔ गर्भाशय अंतःस्तर ➔ गर्भाशय पेशीस्तर"],0,"बाहर से अंदर क्रम: परिगर्भाशय (पेरिमैट्रियम) ➔ गर्भाशय पेशीस्तर (मायोमैट्रियम) ➔ गर्भाशय अंतःस्तर (एंडोमैट्रियम)।"],
+        ["शुक्रजनन के दौरान कोशिकाओं के निर्माण का सही विकासीय क्रम क्या है?",["शुक्राणुजन ➔ प्राथमिक शुक्राणु कोशिका ➔ द्वितीयक शुक्राणु कोशिका ➔ शुक्राणुप्रसू ➔ शुक्राणु","शुक्राणुजन ➔ द्वितीयक शुक्राणु कोशिका ➔ प्राथमिक शुक्राणु कोशिका ➔ शुक्राणु","प्राथमिक शुक्राणु कोशिका ➔ शुक्राणुजन ➔ शुक्राणुप्रसू ➔ शुक्राणु","शुक्राणुप्रसू ➔ शुक्राणुजन ➔ द्वितीयक शुक्राणु कोशिका ➔ शुक्राणु"],0,"चित्र 2.8 (अ) के अनुसार सही क्रम: शुक्राणुजन ➔ प्राथमिक शुक्र कोशिका ➔ द्वितीयक शुक्राणु कोशिका ➔ शुक्राणुप्रसू ➔ शुक्राणु।"],
+        ["अंडाशय में पुटक परिवर्धन का सही क्रम क्या है?",["प्राथमिक पुटक ➔ द्वितीयक पुटक ➔ तृतीयक पुटक ➔ ग्राफी पुटक ➔ पीत पिंड","प्राथमिक पुटक ➔ ग्राफी पुटक ➔ तृतीयक पुटक ➔ पीत पिंड","पीत पिंड ➔ प्राथमिक पुटक ➔ द्वितीयक पुटक ➔ ग्राफी पुटक","द्वितीयक पुटक ➔ प्राथमिक पुटक ➔ ग्राफी पुटक ➔ तृतीयक पुटक"],0,"चित्र 2.7 के अनुसार पुटक क्रमशः प्राथमिक ➔ द्वितीयक ➔ तृतीयक ➔ ग्राफी पुटक बनता है और अंडोत्सर्ग के बाद पीत पिंड।"],
+        ["आर्तव चक्र की प्रावस्थाओं का सही कालानुक्रम क्या है?",["आर्तव प्रावस्था ➔ पुटकीय प्रावस्था ➔ अंडोत्सर्ग ➔ पीत प्रावस्था","पीत प्रावस्था ➔ आर्तव प्रावस्था ➔ अंडोत्सर्ग ➔ पुटकीय प्रावस्था","पुटकीय प्रावस्था ➔ पीत प्रावस्था ➔ आर्तव प्रावस्था ➔ अंडोत्सर्ग","अंडोत्सर्ग ➔ आर्तव प्रावस्था ➔ पुटकीय प्रावस्था ➔ पीत प्रावस्था"],0,"चक्र की शुरुआत आर्तव प्रावस्था (दिन 1–5), फिर पुटकीय (6–13), अंडोत्सर्ग (~14वाँ दिन) और फिर पीत/स्रावी प्रावस्था (15–28)।"],
+        ["मानव जनन घटनाओं का सही क्रम क्या है?",["युग्मकजनन ➔ वीर्यसेचन ➔ निषेचन ➔ अंतर्रोपण ➔ गर्भावधि ➔ प्रसव","वीर्यसेचन ➔ युग्मकजनन ➔ अंतर्रोपण ➔ निषेचन ➔ प्रसव","निषेचन ➔ वीर्यसेचन ➔ युग्मकजनन ➔ प्रसव ➔ अंतर्रोपण","युग्मकजनन ➔ निषेचन ➔ वीर्यसेचन ➔ प्रसव ➔ गर्भावधि"],0,"एनसीईआरटी पृष्ठ 1 के अनुसार यही मानव जनन की प्रमुख घटनाओं का क्रम है।"],
+        ["निषेचन से अंतर्रोपण तक भ्रूण विकास का सही क्रम क्या है?",["युग्मनज ➔ 2-4-8 कोरकखंड ➔ तूतक (मोरूला) ➔ कोरकपुटी (ब्लास्टोसिस्ट) ➔ अंतर्रोपण","युग्मनज ➔ कोरकपुटी ➔ तूतक ➔ अंतर्रोपण","तूतक ➔ युग्मनज ➔ कोरकपुटी ➔ अंतर्रोपण","कोरकपुटी ➔ तूतक ➔ युग्मनज ➔ अंतर्रोपण"],0,"युग्मनज विदलन से 8–16 कोरकखंड वाला तूतक बनता है, फिर कोरकपुटी और उसका गर्भाशय में अंतर्रोपण होता है।"],
+        ["मानव भ्रूण परिवर्धन (1 से 9 माह) का सही कालानुक्रम चुनिए:",["हृदय निर्माण (1 माह) ➔ पाद व अंगुलियाँ (2 माह) ➔ प्रमुख अंग-तंत्र (12 सप्ताह) ➔ पहली गति व सिर के बाल (5 माह) ➔ पलकें अलग व बरौनियाँ (24 सप्ताह)","सिर के बाल (1 माह) ➔ हृदय (2 माह) ➔ पाद (5 माह) ➔ अंग-तंत्र (9 माह)","अंग-तंत्र (1 माह) ➔ हृदय (5 माह) ➔ पाद (6 माह)","पलकें अलग (2 माह) ➔ हृदय (5 माह) ➔ पाद (9 माह)"],0,"एनसीईआरटी पृष्ठ 14–15 के अनुसार यही सटीक भ्रूण परिवर्धन समयरेखा है।"],
+        ["शुक्रजनन में हार्मोनल नियंत्रण का सही क्रम क्या है?",["हाइपोथैलेमस (GnRH) ➔ अग्र पीयूष ग्रंथि (LH, FSH) ➔ लीडिग व सर्टोली कोशिकाएँ ➔ शुक्रजनन","लीडिग कोशिका ➔ हाइपोथैलेमस ➔ पीयूष ग्रंथि ➔ शुक्रजनन","अग्र पीयूष ग्रंथि ➔ हाइपोथैलेमस ➔ अंडाशय ➔ शुक्रजनन","सर्टोली कोशिका ➔ GnRH ➔ LH ➔ शुक्रजनन"],0,"GnRH अग्र पीयूष से LH व FSH को उद्दीपित करता है जो लीडिग व सर्टोली कोशिकाओं पर कार्य करते हैं।"],
+        ["स्त्री जनन पथ में वीर्यसेचन के बाद शुक्राणु के निषेचन स्थल तक पहुँचने का सही मार्ग क्या है?",["योनि ➔ ग्रीवा नाल ➔ गर्भाशय गुहा ➔ संकीर्ण पथ ➔ तुंबिका","योनि ➔ गर्भाशय ➔ ग्रीवा ➔ कीपक ➔ अंडाशय","अंडाशय ➔ तुंबिका ➔ गर्भाशय ➔ योनि","मूत्रमार्ग ➔ गर्भाशय ➔ तुंबिका"],0,"शुक्राणु योनि से ग्रीवा, फिर गर्भाशय और अंडवाहिनी के संकीर्ण पथ से होते हुए तुंबिका तक पहुँचते हैं।"],
+        ["निषेचन के समय शुक्राणु द्वारा अंडाणु की परतों को पार करने का बाहर से भीतर सही क्रम क्या है?",["कोरोना रेडिएटा ➔ जोना पेल्यूसिडा ➔ परिपीतक अवकाश ➔ अंडाणु की प्लाज्मा झिल्ली","जोना पेल्यूसिडा ➔ कोरोना रेडिएटा ➔ प्लाज्मा झिल्ली","परिपीतक अवकाश ➔ कोरोना रेडिएटा ➔ जोना पेल्यूसिडा","प्लाज्मा झिल्ली ➔ जोना पेल्यूसिडा ➔ कोरोना रेडिएटा"],0,"चित्र 2.10 के अनुसार बाहर से भीतर क्रम: कोरोना रेडिएटा ➔ जोना पेल्यूसिडा ➔ परिपीतक अवकाश ➔ अंडाणु प्लाज्मा झिल्ली।"],
+        ["प्रसव की क्रियाविधि का सही क्रम क्या है?",["पूर्ण विकसित गर्भ व अपरा से संकेत ➔ गर्भ उत्क्षेपन प्रतिवर्त ➔ पीयूष ग्रंथि से ऑक्सीटोसिन ➔ तीव्र गर्भाशय संकुचन ➔ शिशु जन्म","ऑक्सीटोसिन ➔ अंतर्रोपण ➔ गर्भ उत्क्षेपन प्रतिवर्त ➔ शिशु जन्म","स्तनपान ➔ ऑक्सीटोसिन ➔ प्रसव ➔ अपरा निर्माण","रजोदर्शन ➔ गर्भ उत्क्षेपन ➔ प्रसव"],0,"गर्भ व अपरा के संकेत से गर्भ उत्क्षेपन प्रतिवर्त, फिर ऑक्सीटोसिन स्रवण और तीव्र संकुचनों से प्रसव होता है।"],
+        ["शुक्राणु के अग्र सिरे से पश्च सिरे तक भागों का सही क्रम क्या है?",["अग्रपिंडक ➔ केंद्रक ➔ ग्रीवा ➔ मध्य खंड (सूत्रकणिका) ➔ पूँछ","केंद्रक ➔ अग्रपिंडक ➔ पूँछ ➔ ग्रीवा","ग्रीवा ➔ अग्रपिंडक ➔ मध्य खंड ➔ पूँछ","मध्य खंड ➔ शीर्ष ➔ ग्रीवा ➔ पूँछ"],0,"चित्र 2.6 में सबसे आगे अग्रपिंडक, फिर केंद्रक, ग्रीवा, मध्य खंड और अंत में पूँछ है।"],
+        ["जनन स्तरों के निर्माण के समय अंतर कोशिका समूह से स्तरों के प्रकट होने का क्रम क्या है?",["पहले बाह्यत्वचा व अंतस्त्वचा, फिर इनके बीच मध्यजनस्तर","पहले मध्यजनस्तर, फिर बाह्यत्वचा","केवल अंतस्त्वचा, फिर बाह्यत्वचा","तीनों के बाद पोषकोरक"],0,"पहले एक्टोडर्म व एंडोडर्म विभेदित होते हैं और जल्द ही उनके बीच मीजोडर्म प्रकट होता है।"],
+        ["स्पर्मिओजेनेसिस तथा स्पर्मिएशन के घटित होने का सही क्रम क्या है?",["पहले स्पर्मिओजेनेसिस, फिर शुक्राणु शीर्ष सर्टोली कोशिका में अंतःस्थापित, फिर स्पर्मिएशन","पहले स्पर्मिएशन, फिर स्पर्मिओजेनेसिस","पहले निषेचन, फिर स्पर्मिओजेनेसिस","दोनों अंडाशय में होते हैं"],0,"शुक्राणुप्रसू का शुक्राणु में रूपांतरण (स्पर्मिओजेनेसिस) पहले होता है, बाद में नलिका से मोचन (स्पर्मिएशन) होता है।"],
+        ["अंडोत्सर्ग के बाद अंडाशय में बनने वाली संरचना और उसके हार्मोन का सही क्रम क्या है?",["ग्राफी पुटक फटना ➔ पीत पिंड निर्माण ➔ प्रोजेस्टेरॉन स्रवण ➔ अंतःस्तर संरक्षण","पीत पिंड ➔ ग्राफी पुटक ➔ एस्ट्रोजन ➔ रक्तस्राव","प्राथमिक पुटक ➔ पीत पिंड ➔ LH सर्ज","अंतर्रोपण ➔ अंडोत्सर्ग ➔ पीत पिंड"],0,"अंडोत्सर्ग के बाद शेष ग्राफी पुटक पीत पिंड बनाता है जो प्रोजेस्टेरॉन द्वारा अंतःस्तर को बनाए रखता है।"],
+        ["शुक्राशय, प्रोस्टेट तथा बल्बोयूरेथ्रल ग्रंथियों की संख्या क्रमशः क्या होती है?",["2, 1, 2","1, 2, 1","2, 2, 2","1, 1, 2"],0,"एक जोड़ा शुक्राशय (2), एक पुरस्थ/प्रोस्टेट (1) तथा एक जोड़ा बल्बोयूरेथ्रल (2) ग्रंथियाँ होती हैं।"],
+        ["स्त्री जनन तंत्र में अंडाशय, अंडवाहिनी, गर्भाशय तथा स्तन ग्रंथि की संख्या क्रमशः क्या होती है?",["2, 2, 1, 2","1, 2, 1, 2","2, 1, 2, 2","2, 2, 2, 2"],0,"एक जोड़ा अंडाशय (2), एक जोड़ा अंडवाहिनी (2), एक गर्भाशय (1) तथा एक जोड़ा स्तन ग्रंथियाँ (2)।"],
+        ["अंडाशय की संरचना में बाहर से भीतर की ओर सही क्रम क्या है?",["पतली उपकला ➔ परिधीय वल्कुट ➔ आंतरिक मध्यांश","आंतरिक मध्यांश ➔ परिधीय वल्कुट ➔ उपकला","परिधीय वल्कुट ➔ पतली उपकला ➔ मध्यांश","मध्यांश ➔ उपकला ➔ वल्कुट"],0,"अंडाशय पतली उपकला से ढका है जिसके भीतर पीठिका का परिधीय वल्कुट और फिर आंतरिक मध्यांश होता है।"],
+        ["अंडजनन में ध्रुवीय पिंडों के बनने का सही समय क्रम क्या है?",["प्रथम ध्रुवीय पिंड (अंडोत्सर्ग से पूर्व) ➔ द्वितीय ध्रुवीय पिंड (निषेचन के समय)","प्रथम ध्रुवीय पिंड (निषेचन पर) ➔ द्वितीय ध्रुवीय पिंड (जन्म से पूर्व)","दोनों जन्म से पूर्व","दोनों प्रसव के समय"],0,"प्रथम अर्धसूत्री विभाजन (अंडोत्सर्ग पूर्व) से प्रथम ध्रुवीय पिंड और शुक्राणु प्रवेश (निषेचन) पर द्वितीय ध्रुवीय पिंड बनता है।"],
+        ["पुरुष के श्रोणि काट (चित्र 2.1 अ) में आगे से पीछे की ओर प्रमुख अंगों का क्रम क्या है?",["शिश्न ➔ मूत्राशय ➔ मलाशय","मलाशय ➔ मूत्राशय ➔ शिश्न","मूत्राशय ➔ शिश्न ➔ मलाशय","गुदा ➔ मूत्राशय ➔ शिश्न"],0,"चित्र 2.1 (अ) के पार्श्व काट में सबसे आगे शिश्न, मध्य में मूत्राशय और पीछे मलाशय व गुदा स्थित हैं।"],
+        ["स्त्री के श्रोणि काट (चित्र 2.3 अ) में आगे से पीछे की ओर तीन प्रमुख अंगों का क्रम क्या है?",["मूत्राशय ➔ गर्भाशय ➔ मलाशय","मलाशय ➔ गर्भाशय ➔ मूत्राशय","गर्भाशय ➔ मूत्राशय ➔ मलाशय","योनि ➔ मूत्राशय ➔ मलाशय"],0,"चित्र 2.3 (अ) में आगे जघन संधान व मूत्राशय, मध्य में गर्भाशय व योनि और पीछे मलाशय स्थित है।"],
+        ["आर्तव चक्र के 14वें दिन से 28वें दिन के बीच पीत पिंड की अवस्थाओं का सही क्रम क्या है (चित्र 2.9)?",["वर्धनशील पीत पिंड ➔ ह्रासी पीत पिंड","ह्रासी पीत पिंड ➔ वर्धनशील पीत पिंड","प्राथमिक पुटक ➔ वर्धनशील पीत पिंड","केवल ग्राफी पुटक"],0,"निषेचन न होने पर पहले वर्धनशील पीत पिंड बनता है और चक्र के अंत में वह ह्रासी पीत पिंड में बदल जाता है।"],
+
+        // 46-65: चित्र आधारित प्रश्न (चित्र 2.1 से 2.12)
+        ["चित्र 2.1 (ब) पुरुष जनन तंत्र के अनुदैर्ध्य काट में वृषण के भीतर पतले जाल जैसी संरचना क्या नामांकित है?",["वृषण जालिका","शुक्रवाहक","पुरस्थ ग्रंथि","अग्रच्छद"],0,"वृषण के अंदर वृषण पालिकाओं से निकलकर नलिकाएँ वृषण जालिका में मिलती हैं।"],
+        ["चित्र 2.2 (शुक्रजनक नलिकाओं का आरेखीय काट) में नलिकाओं के बाहर गुलाबी क्षेत्र में कौन-सी कोशिकाएँ नामांकित हैं?",["अंतराली कोशिकाएँ","सर्टोली कोशिकाएँ","शुक्राणुजन","शुक्राणु"],0,"चित्र 2.2 में शुक्रजनक नलिकाओं के बीच अंतराली कोशिकाएँ और भीतर शुक्राणुजन, सर्टोली कोशिकाएँ व शुक्राणु नामांकित हैं।"],
+        ["चित्र 2.5 (शुक्रजनक नलिका का वर्धित काट) में आधार से अवकाशिका (ल्यूमेन) की ओर कोशिकाओं का क्रम क्या दिखता है?",["शुक्राणुजन ➔ प्राथमिक शुक्रकोशिका ➔ द्वितीयक शुक्राणु कोशिका ➔ शुक्राणुप्रसू ➔ शुक्राणु","शुक्राणु ➔ शुक्राणुप्रसू ➔ शुक्राणुजन","सर्टोली कोशिका ➔ केवल शुक्राणु","द्वितीयक शुक्राणु कोशिका ➔ शुक्राणुजन ➔ शुक्राणु"],0,"आधार झिल्ली के पास शुक्राणुजन और अवकाशिका के पास परिपक्व शुक्राणु स्थित होते हैं।"],
+        ["चित्र 2.6 में किस कोशिकांग के सामने कोष्ठक में '(तैरने के लिए ऊर्जा का स्रोत)' लिखा है?",["अग्रपिंडक","सूत्रकणिका (माइटोकॉन्ड्रिया)","केंद्रक","ग्रीवा"],1,"चित्र 2.6 में मध्य खंड की सूत्रकणिकाओं के सामने 'तैरने के लिए ऊर्जा का स्रोत' अंकित है।"],
+        ["चित्र 2.7 (अंडाशय का आरेखीय काट) में किस पुटक के सामने '(गह्वर दर्शाता हुआ)' लिखा गया है?",["प्राथमिक पुटक","तृतीयक पुटक","पीत पिंड","द्वितीयक अंडक"],1,"चित्र 2.7 में 'तृतीयक पुटक (गह्वर दर्शाता हुआ)' स्पष्ट रूप से नामांकित है।"],
+        ["चित्र 2.8 में बायाँ भाग (अ) और दायाँ भाग (ब) क्रमशः किन प्रक्रियाओं को दर्शाते हैं?",["शुक्रजनन तथा अंडजनन","अंडजनन तथा शुक्रजनन","विदलन तथा अंतर्रोपण","प्रसव तथा दुग्धस्रवण"],0,"चित्र 2.8 (अ) शुक्रजनन तथा (ब) अंडजनन का आरेखीय निरूपण है, मध्य स्तंभ में गुणसूत्र संख्या 46, 23, 23 दी है।"],
+        ["चित्र 2.9 में सबसे ऊपर से सबसे नीचे तक चार क्षैतिज पट्टियों का सही क्रम क्या है?",["पीयूष हार्मोन स्तर ➔ अंडाशयी घटनाएँ ➔ अंडाशयी हार्मोन स्तर ➔ गर्भाशयी घटनाएँ","गर्भाशयी घटनाएँ ➔ पीयूष हार्मोन ➔ अंडाशयी घटनाएँ ➔ अंडाशयी हार्मोन","अंडाशयी हार्मोन ➔ पीयूष हार्मोन ➔ गर्भाशयी घटनाएँ ➔ अंडाशयी घटनाएँ","केवल दो पट्टियाँ"],0,"चित्र 2.9 में ऊपर से नीचे: पीयूष हार्मोन स्तर, अंडाशयी घटनाएँ, अंडाशयी हार्मोन स्तर और गर्भाशयी घटनाएँ दर्शाई गई हैं।"],
+        ["चित्र 2.9 में 14वें दिन पर नीली रेखा (LH) और लाल रेखा (FSH) में किसका शिखर अधिक ऊँचा है?",["LH का शिखर अधिक ऊँचा है","FSH का शिखर अधिक ऊँचा है","दोनों शून्य हैं","दोनों सीधी रेखा हैं"],0,"14वें दिन LH सर्ज के कारण LH का शिखर FSH की तुलना में काफी अधिक ऊँचा दर्शाया गया है।"],
+        ["चित्र 2.9 में आर्तव चक्र के किस भाग में गर्भाशय अंतःस्तर की मोटाई सबसे अधिक दिखती है?",["दिन 1–5 (ऋतुस्राव)","दिन 7–9","दिन 19–25 (स्रावी प्रावस्था)","दिन 1"],2,"प्रोजेस्टेरॉन के प्रभाव से स्रावी प्रावस्था (लगभग 19–25 दिन) में अंतःस्तर सर्वाधिक मोटा व रक्तवाहिका समृद्ध दिखता है।"],
+        ["चित्र 2.10 का शीर्षक क्या है?",["एक परिपक्व ग्राफी पुटक","कुछ शुक्राणुओं द्वारा घिरा हुआ अंडाणु","कोरकपुटी का रोपण","शुक्राणु की संरचना"],1,"चित्र 2.10 'कुछ शुक्राणुओं द्वारा घिरा हुआ अंडाणु' दर्शाता है।"],
+        ["चित्र 2.11 में (H) किस घटना को नामांकित करता है?",["अंडोत्सर्ग","निषेचन","कोरकपुटी रोपण (अंतर्रोपण)","तूतक"],2,"चित्र 2.11 में (H) गर्भाशय अंतःस्तर में 'कोरकपुटी रोपण' दर्शाता है।"],
+        ["चित्र 2.11 में (A) से (B) तक अंडाणु कहाँ से कहाँ जाता दिखता है?",["अंडाशय से अंडवाहिनी के तुंबिका क्षेत्र तक","गर्भाशय से योनि तक","योनि से अंडाशय तक","गर्भाशय से मूत्राशय तक"],0,"अंडोत्सर्ग के बाद (A) अंडाणु कीपक से होकर (B) तुंबिका तक पहुँचता है जहाँ निषेचन होता है।"],
+        ["चित्र 2.12 में गर्भाशय के भीतर भ्रूण से जुड़ी रस्सी जैसी संरचना क्या नामांकित है?",["वाहिनियों सहित नाभि रज्जु","अंडवाहिनी","शुक्रवाहक","ग्रीवा नाल"],0,"चित्र 2.12 में भ्रूण से अपरा को जोड़ने वाली संरचना 'वाहिनियों सहित नाभि रज्जु' नामांकित है।"],
+        ["चित्र 2.4 (स्तन ग्रंथि) में सबसे बाहर त्वचा के ठीक नीचे गुलाबी पिंडक रूप में क्या दिखाया गया है?",["वसा","पर्शुका","पेशियाँ","दुग्ध वाहिनी"],0,"स्तन ग्रंथि के आरेख में ग्रंथिल पालियों के चारों ओर वसा ऊतक दर्शाया गया है।"],
+        ["चित्र 2.3 (ब) में गर्भाशय ग्रीवा के भीतर की संकरी गुहा को क्या नामांकित किया गया है?",["ग्रीवा-नाल","संकीर्ण पथ","गर्भाशय बुघ्न","अंडाशय"],0,"गर्भाशय ग्रीवा की गुहा को चित्र 2.3 (ब) में ग्रीवा-नाल लिखा गया है।"],
+        ["चित्र 2.1 (अ) में मूत्रवाहिनी कहाँ खुलती दिखाई गई है?",["मूत्राशय में","शुक्राशय में","वृषण में","अधिवृषण में"],0,"मूत्रवाहिनी वृक्क से मूत्र लाकर मूत्राशय में खुलती है।"],
+        ["चित्र 2.8 (ब) में 'गर्भ-जीवन' के सामने कौन-सी दो कोशिका अवस्थाएँ दर्शाई गई हैं?",["अंडजननी व प्राथमिक अंडक","द्वितीयक अंडक व अंडाणु","प्रथम व द्वितीय ध्रुवीय पिंड","केवल अंडाणु"],0,"चित्र 2.8 (ब) में अंडजननी से समसूत्री विभाजन व विभेदन द्वारा प्राथमिक अंडक का निर्माण 'गर्भ-जीवन' अवधि में दिखाया गया है।"],
+        ["चित्र 2.8 (ब) में द्वितीयक अंडक से अंडाणु व द्वितीय ध्रुवीय पिंड किस आयु वर्ग में बनते दिखाए गए हैं?",["गर्भ-जीवन","बाल्यावस्था","प्रौढ़ जनन आयु","रजोनिवृत्ति"],2,"यौवनारंभ के बाद प्रौढ़ जनन आयु में प्रथम अर्धसूत्री पूर्ण होकर द्वितीयक अंडक और फिर अंडाणु बनता है।"],
+        ["चित्र 2.11 में (C) तथा (D) क्रमशः कितनी कोशिकीय अवस्थाओं को दर्शाते हैं?",["2-कोशीय तथा 4-कोशीय","8-कोशीय तथा 16-कोशीय","1-कोशीय तथा 32-कोशीय","64-कोशीय तथा 128-कोशीय"],0,"चित्र 2.11 में (C) दो-कोशीय और (D) चार-कोशीय विदलन अवस्था दर्शाते हैं।"],
+        ["चित्र 2.12 में अपरा की अंगुली जैसी उभरी हुई संरचनाएँ क्या नामांकित हैं?",["अपरा रसांकुर","झालर","कूपिका","स्तन पाली"],0,"चित्र 2.12 के शीर्ष पर गर्भाशय भित्ति में धँसे हुए भाग को 'अपरा रसांकुर' नामांकित किया गया है।"],
+
+        // 66-85: कथन-I / कथन-II, सत्य-असत्य व असंगत युग्म (NEET पैटर्न)
+        ["कथन I: वृषणकोष वृषणों का तापमान शरीर से 2–2.5°C कम रखता है। कथन II: यह कम तापमान शुक्राणुजनन के लिए आवश्यक है।",["दोनों कथन सत्य हैं और कथन II, कथन I की सही व्याख्या है","दोनों असत्य हैं","कथन I सत्य, II असत्य","कथन I असत्य, II सत्य"],0,"शुक्राणुजनन हेतु कम तापमान अनिवार्य होने के कारण वृषण उदर गुहा के बाहर वृषणकोष में रहते हैं।"],
+        ["कथन I: सर्टोली कोशिकाएँ पुंजन (एंड्रोजन) का उत्पादन करती हैं। कथन II: लीडिग कोशिकाएँ शुक्राणुओं को पोषण देती हैं।",["दोनों सत्य हैं","दोनों असत्य हैं","कथन I सत्य, II असत्य","कथन I असत्य, II सत्य"],1,"दोनों कथन उल्टे (असत्य) हैं: लीडिग कोशिकाएँ पुंजन बनाती हैं जबकि सर्टोली कोशिकाएँ जर्म कोशिकाओं को पोषण देती हैं।"],
+        ["कथन I: लीडिग कोशिकाएँ अंडाशय में पाई जाती हैं। कथन II: अंडजनन पीत पिंड में संपन्न होता है।",["दोनों सत्य हैं","दोनों असत्य हैं","केवल I सत्य","केवल II सत्य"],1,"दोनों असत्य हैं: लीडिग कोशिकाएँ वृषण के अंतराली अवकाश में होती हैं और अंडजनन अंडाशय के पुटकों में होता है।"],
+        ["कथन I: सगर्भता के दौरान आर्तव चक्र बंद हो जाता है। कथन II: योनिच्छद की उपस्थिति या अनुपस्थिति कौमार्य का विश्वसनीय सूचक नहीं है।",["दोनों कथन सत्य हैं","दोनों असत्य हैं","केवल I सत्य","केवल II सत्य"],0,"एनसीईआरटी अभ्यास 16 (च) व (छ) के अनुसार ये दोनों कथन पूर्णतः सत्य हैं।"],
+        ["निम्नलिखित में से कौन-सा युग्म असंगत (गलत सुमेलित) है?",["लीडिग कोशिकाएँ — एंड्रोजन स्रवण","सर्टोली कोशिकाएँ — जर्म कोशिकाओं को पोषण","पीत पिंड — प्रोजेस्टेरॉन स्रवण","अग्रपिंडक — तैरने हेतु ऊर्जा उत्पादन"],3,"तैरने हेतु ऊर्जा उत्पादन मध्य खंड की सूत्रकणिकाएँ करती हैं, जबकि अग्रपिंडक निषेचन हेतु एंजाइम रखता है।"],
+        ["निम्नलिखित में से कौन-सा युग्म सही सुमेलित नहीं है?",["hCG — अपरा","hPL — अपरा","रिलैक्सिन — अंडाशय","ऑक्सीटोसिन — अंडाशय"],3,"ऑक्सीटोसिन मातृ पीयूष ग्रंथि से स्रावित होता है, न कि अंडाशय से।"],
+        ["निम्नलिखित में से असत्य कथन चुनिए:",["अंडजनन भ्रूणीय अवस्था में शुरू होता है","जन्म के बाद नई अंडजननी नहीं बनती","प्राथमिक अंडक पूर्वावस्था-1 में अवरुद्ध होता है","यौवनारंभ पर प्रत्येक अंडाशय में 60 लाख प्राथमिक पुटक बचते हैं"],3,"यौवनारंभ पर प्रत्येक अंडाशय में 60 हजार से 80 हजार प्राथमिक पुटक शेष बचते हैं, न कि 60 लाख।"],
+        ["निम्नलिखित में से कौन-सा हार्मोन केवल सगर्भता में स्रावित होने वाले समूह में नहीं आता?",["hCG","hPL","रिलैक्सिन","प्रोजेस्टेरॉन"],3,"प्रोजेस्टेरॉन सामान्य आर्तव चक्र की पीत प्रावस्था में भी पीत पिंड से स्रावित होता है; hCG, hPL व रिलैक्सिन केवल सगर्भता में बनते हैं।"],
+        ["कथन I: मध्य चक्र में LH सर्ज से ग्राफी पुटक फटकर अंडोत्सर्ग करता है। कथन II: निषेचन न होने पर पीत पिंड ह्रासित हो जाता है।",["दोनों कथन सत्य हैं","दोनों असत्य हैं","कथन I सत्य, II असत्य","कथन I असत्य, II सत्य"],0,"दोनों कथन आर्तव चक्र की सही क्रियाविधि को दर्शाते हैं।"],
+        ["कथन I: पुरुष में एक जोड़ी पुरस्थ (प्रोस्टेट) ग्रंथियाँ होती हैं। कथन II: बल्बोयूरेथ्रल ग्रंथि का स्राव शिश्न में स्नेहन करता है।",["दोनों सत्य हैं","कथन I असत्य है, कथन II सत्य है","कथन I सत्य है, कथन II असत्य है","दोनों असत्य हैं"],1,"पुरस्थ (प्रोस्टेट) ग्रंथि एकल (केवल एक) होती है, जबकि शुक्राशय व बल्बोयूरेथ्रल ग्रंथियाँ एक-एक जोड़ी होती हैं।"],
+        ["निम्नलिखित में से कौन-सा युग्म सही सुमेलित है?",["प्रथम माह — पाद व अंगुलियाँ","दूसरा माह — हृदय निर्माण","पाँचवाँ माह — गर्भ की पहली गति व सिर पर बाल","12वाँ सप्ताह — पलकें अलग होना व बरौनियाँ"],2,"पाँचवें माह में पहली गति व सिर के बाल आते हैं; हृदय 1 माह, पाद 2 माह व पलकें 24 सप्ताह में बनती हैं।"],
+        ["कथन I: गर्भाशय अंतःस्तर में प्रसव के समय तेज संकुचन होते हैं। कथन II: गर्भाशय पेशीस्तर में आर्तव चक्र के दौरान चक्रीय परिवर्तन होते हैं।",["दोनों सत्य हैं","दोनों असत्य हैं","केवल I सत्य","केवल II सत्य"],1,"यह उल्टा लिखा है: चक्रीय परिवर्तन गर्भाशय अंतःस्तर में और प्रसव के संकुचन गर्भाशय पेशीस्तर में होते हैं।"],
+        ["निम्नलिखित में से असत्य कथन पहचानिए:",["मानव में निषेचन आंतरिक होता है","मानव सजीवप्रजक है","युग्मनज अगुणित होता है","नर व मादा युग्मक अगुणित होते हैं"],2,"दो अगुणित युग्मकों के संलयन से बना युग्मनज सदैव द्विगुणित (2n) होता है।"],
+        ["कथन I: अंतर कोशिका समूह भ्रूण बनाता है। कथन II: पोषकोरक गर्भाशय अंतःस्तर से संलग्न होता है और जरायु अंकुरक बनाता है।",["दोनों कथन सत्य हैं","दोनों असत्य हैं","कथन I सत्य, II असत्य","कथन I असत्य, II सत्य"],0,"कोरकपुटी में पोषकोरक अंतर्रोपण व जरायु अंकुरक बनाता है तथा अंतर कोशिका समूह भ्रूण में विभेदित होता है।"],
+        ["निम्नलिखित में से कौन-सा युग्म गलत है?",["गह्वर — तृतीयक पुटक","कोलोस्ट्रम — प्रतिरक्षी तत्व","नाभि रज्जु — भ्रूण व अपरा का संयोजन","झालर — शुक्राणु संग्रह"],3,"झालर (फिम्ब्री) अंडोत्सर्ग के दौरान अंडाणु को संग्रह करती हैं, न कि शुक्राणु को।"],
+        ["कथन I: पुरुष में LH सर्टोली कोशिकाओं पर और FSH लीडिग कोशिकाओं पर कार्य करता है। कथन II: GnRH अग्र पीयूष ग्रंथि से स्रावित होता है।",["दोनों सत्य हैं","दोनों असत्य हैं","केवल I सत्य","केवल II सत्य"],1,"दोनों असत्य हैं: LH लीडिग पर व FSH सर्टोली पर कार्य करता है, और GnRH हाइपोथैलेमस से स्रावित होता है।"],
+        ["निम्नलिखित में से कौन-सी संरचना पुरुष जनन तंत्र का भाग नहीं है?",["वृषण जालिका","अधिवृषण","बल्बोयूरेथ्रल ग्रंथि","कीपक"],3,"कीपक (इंफन्डीबुलम) स्त्री की अंडवाहिनी का भाग है।"],
+        ["निम्नलिखित में से कौन-सी संरचना स्त्री जनन तंत्र का भाग नहीं है?",["झालर","जघन शैल","भगशेफ","अग्रच्छद"],3,"अग्रच्छद (फोरस्किन) पुरुष के शिश्न मुंड को ढकने वाली ढीली त्वचा है।"],
+        ["कथन I: एक अंडाणु को एक से अधिक शुक्राणु निषेचित न करें, इसके लिए जोना पेल्यूसिडा में परिवर्तन होता है। कथन II: शुक्राणु प्रवेश पर द्वितीयक अंडक का द्वितीय अर्धसूत्री विभाजन पूरा होता है।",["दोनों कथन सत्य हैं","दोनों असत्य हैं","केवल I सत्य","केवल II सत्य"],0,"पृष्ठ 12 (अनुभाग 2.5) के अनुसार दोनों कथन पूर्णतः सत्य हैं।"],
+        ["सत्य कथन चुनिए:",["स्तन ग्रंथि में 250 स्तन पालियाँ होती हैं","वृषण में 15–20 वृषण पालिकाएँ होती हैं","प्रत्येक स्तन में 15–20 स्तन पालियाँ तथा प्रत्येक वृषण में ~250 वृषण पालिकाएँ होती हैं","दोनों में 100 पालिकाएँ होती हैं"],2,"वृषण में लगभग 250 वृषण पालिकाएँ और प्रत्येक स्तन में 15–20 स्तन पालियाँ होती हैं।"],
+
+        // 86-100: NCERT अभ्यास प्रश्न (रिक्त स्थान, कार्य, जुड़वाँ बच्चे व अनुप्रयोगात्मक प्रश्न)
+        ["अभ्यास प्रश्न 1 (ग): मानव में किस प्रकार का निषेचन होता है?",["बाह्य निषेचन","आंतरिक निषेचन","द्वि-निषेचन","त्रिसंलयन"],1,"मानव में निषेचन मादा शरीर के भीतर (अंडवाहिनी की तुंबिका में) होता है, अतः यह आंतरिक निषेचन है।"],
+        ["अभ्यास प्रश्न 1 (च): एक परिपक्व पुटक से अंडाणु (ओवम) के मोचित होने की प्रक्रिया को क्या कहते हैं?",["अंडजनन","अंडोत्सर्ग (ओव्यूलेशन)","अंतर्रोपण","प्रसव"],1,"परिपक्व ग्राफी पुटक से अंडाणु का मोचन अंडोत्सर्ग कहलाता है।"],
+        ["अभ्यास प्रश्न 1 (छ): अंडोत्सर्ग (ओव्यूलेशन) मुख्यतः किस हार्मोन द्वारा प्रेरित होता है?",["LH (पीत पिंडकर हार्मोन)","प्रोजेस्टेरॉन","प्रोलैक्टिन","ऑक्सीटोसिन"],0,"मध्य चक्र में LH सर्ज द्वारा अंडोत्सर्ग प्रेरित होता है।"],
+        ["अभ्यास प्रश्न 1 (झ): मानव में निषेचन किस संरचना में संपन्न होता है?",["गर्भाशय","योनि","अंडवाहिनी (फैलोपियन नलिका के तुंबिका भाग)","अंडाशय"],2,"निषेचन डिंबवाहिनी नलिका (अंडवाहिनी) के तुंबिका क्षेत्र में संपन्न होता है।"],
+        ["अभ्यास प्रश्न 1 (ञ): युग्मनज विभक्त होकर किसकी रचना करता है जो गर्भाशय में अंतर्रोपित होता है?",["तूतक","कोरकपुटी (ब्लास्टोसिस्ट)","अंडजननी","पीत पिंड"],1,"युग्मनज विदलन द्वारा कोरकपुटी बनाता है जो गर्भाशय अंतःस्तर में अंतर्रोपित होती है।"],
+        ["अभ्यास प्रश्न 1 (ट): भ्रूण और गर्भाशय के बीच संवहनी संपर्क बनाने वाली संरचना को क्या कहते हैं?",["अपरा (प्लैसेंटा)","झालर","कीपक","ग्रीवा"],0,"भ्रूण और मातृ गर्भाशय के बीच संवहनी व क्रियात्मक संपर्क अपरा बनाता है।"],
+        ["अभ्यास प्रश्न 19: हमारे समाज में लड़की के जन्म का दोष महिलाओं को देना वैज्ञानिक रूप से गलत क्यों है?",["क्योंकि माता सभी अंडाणुओं में केवल X गुणसूत्र देती है, जबकि पिता X या Y शुक्राणु देकर लिंग निर्धारण करता है","क्योंकि लिंग का निर्धारण भोजन से होता है","क्योंकि माता Y गुणसूत्र देती है","क्योंकि लिंग गर्भाशय तय करता है"],0,"माता के सभी अंडाणु X वाले हैं; पिता का X शुक्राणु मिलने पर लड़की (XX) और Y मिलने पर लड़का (XY) होता है।"],
+        ["अभ्यास प्रश्न 20 (भाग 1): एक माह में सामान्यतः मानव अंडाशय से कितने अंडे मोचित होते हैं?",["एक अंडा","दो अंडे","चार अंडे","छह अंडे"],0,"सामान्यतः प्रति आर्तव चक्र (प्रति माह) केवल एक अंडाणु मोचित होता है।"],
+        ["अभ्यास प्रश्न 20 (भाग 2): यदि माता ने समरूप जुड़वाँ (आइडेंटिकल ट्विंस) बच्चों को जन्म दिया हो, तो कितने अंडे मोचित हुए होंगे?",["केवल एक अंडा","दो अंडे","तीन अंडे","चार अंडे"],0,"समरूप (एकअंडज) जुड़वाँ एक ही निषेचित अंडे (युग्मनज) के प्रारंभिक विदलन में दो भागों में बंटने से बनते हैं।"],
+        ["अभ्यास प्रश्न 20 (भाग 3): यदि जन्मे हुए जुड़वाँ बच्चे द्विअंडज यमज (फ्रेटरनल ट्विंस) हों, तो कितने अंडे मोचित हुए होंगे?",["एक अंडा","दो अंडे","चार अंडे","शून्य"],1,"द्विअंडज यमज दो अलग-अलग मोचित अंडाणुओं के दो अलग-अलग शुक्राणुओं द्वारा निषेचित होने से बनते हैं।"],
+        ["अभ्यास प्रश्न 21: यदि एक कुतिया ने एक साथ 6 बच्चों को जन्म दिया है, तो उसके अंडाशयों से कितने अंडे मोचित हुए थे?",["एक अंडा","दो अंडे","छह अंडे","बारह अंडे"],2,"कुत्ते बहुप्रजक हैं; 6 अलग-अलग पिल्लों के जन्म के लिए 6 अंडाणु मोचित होकर 6 शुक्राणुओं से निषेचित हुए होंगे।"],
+        ["अभ्यास प्रश्न 15 के अनुसार निम्नलिखित में से किस संरचना का कार्य 'अंतःस्तर को बनाए रखने हेतु प्रोजेस्टेरॉन स्रावित करना' है?",["पीत पिंड (कॉर्पस ल्युटियम)","अग्रपिंडक","झालर","शुक्राणु पुच्छ"],0,"पीत पिंड भारी मात्रा में प्रोजेस्टेरॉन स्रावित करता है जो गर्भाशय अंतःस्तर को बनाए रखता है।"],
+        ["यदि किसी कारणवश पुरुष की शुक्रवाहिकाएँ (वास इफेरेंशिया) अवरुद्ध हो जाएँ, तो युग्मकों का परिवहन कहाँ से कहाँ रुक जाएगा?",["वृषण से अधिवृषण की ओर","अधिवृषण से शुक्रवाहक की ओर","अंडाशय से गर्भाशय की ओर","मूत्राशय से मूत्रमार्ग की ओर"],0,"शुक्र वाहिकाएँ वृषण जालिका से शुक्राणुओं को अधिवृषण तक ले जाती हैं, अतः वृषण से अधिवृषण परिवहन रुक जाएगा।"],
+        ["यदि किसी स्त्री के अंडोत्सर्ग के बाद पीत पिंड समय से पहले नष्ट हो जाए और निषेचन हो चुका हो, तो क्या संभावित परिणाम होगा?",["प्रोजेस्टेरॉन की कमी से गर्भाशय अंतःस्तर टूट जाएगा और सगर्भता बनी नहीं रह पाएगी","जुड़वाँ बच्चे होंगे","अंडोत्सर्ग दोगुना होगा","दुग्धस्रवण तुरंत शुरू होगा"],0,"प्रारंभिक सगर्भता में पीत पिंड का प्रोजेस्टेरॉन अंतःस्तर को बनाए रखने के लिए अनिवार्य है।"],
+        ["अंतिम मास्टर प्रश्न (400वाँ प्रश्न): मानव जनन में 'वीर्यसेचन' शब्द अध्याय में किन दो संदर्भों में प्रयुक्त हुआ है?",["(1) स्त्री जनन पथ में शुक्राणु स्थानांतरण (इंसेमिनेशन) तथा (2) शुक्रजनक नलिका से शुक्राणु मोचन (स्पर्मिएशन)","केवल अंडोत्सर्ग हेतु","केवल प्रसव हेतु","केवल दुग्धस्रवण हेतु"],0,"एनसीईआरटी हिंदी संस्करण में पृष्ठ 1 व 3 पर इंसेमिनेशन तथा पृष्ठ 7 पर स्पर्मिएशन दोनों के लिए 'वीर्यसेचन' शब्द आया है—अंग्रेजी कोष्ठक शब्दों पर ध्यान देना अत्यंत उपयोगी है।"]
+      ]
+    };
+
+    /* =========================================================================
+       एप्लिकेशन स्टेट एवं ऑफलाइन स्टोरेज (localStorage) प्रबंधन
+       ========================================================================= */
+    const STORAGE_KEY = "ncert_ch2_human_repro_offline_v1";
+    const OPT_LABELS = ["A", "B", "C", "D"];
+
+    let appData = loadStorage();
+    let currentLevel = 1;
+    let currentIndex = 0;
+    let selectedTempOption = null;
+    let timerInterval = null;
+    let modalCallback = null;
+
+    function createEmptyLevelState() {
+      return {
+        answers: {},      // { qIdx: { chosen: 0..3, isCorrect: bool } }
+        bookmarks: {},    // { qIdx: true }
+        lastIndex: 0,
+        elapsedSec: 0
+      };
+    }
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          [1, 2, 3, 4].forEach(id => {
+            if (!parsed[id]) parsed[id] = createEmptyLevelState();
+          });
+          return parsed;
+        }
+      } catch (err) {
+        console.warn("Storage load error:", err);
+      }
+      return {
+        1: createEmptyLevelState(),
+        2: createEmptyLevelState(),
+        3: createEmptyLevelState(),
+        4: createEmptyLevelState(),
+        theme: "light"
+      };
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (err) {
+        console.warn("Storage save error:", err);
+      }
+    }
+
+    /* =========================================================================
+       थीम (लाइट / डार्क मोड)
+       ========================================================================= */
+    function applyTheme() {
+      const isDark = appData.theme === "dark";
+      document.body.classList.toggle("dark", isDark);
+      const btn = document.getElementById("themeBtn");
+      btn.textContent = isDark ? "☀️ लाइट मोड" : "🌙 डार्क मोड";
+    }
+
+    function toggleTheme() {
+      appData.theme = appData.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveStorage();
+    }
+
+    /* =========================================================================
+       नेविगेशन एवं होम डैशबोर्ड
+       ========================================================================= */
+    function showView(viewId) {
+      ["homeView", "testView", "resultView"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      document.getElementById("homeNavBtn").classList.toggle("hidden", viewId === "homeView");
+      if (viewId !== "testView") stopTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      stopTimer();
+      renderHome();
+      showView("homeView");
+    }
+
+    function getLevelStats(levelId) {
+      const state = appData[levelId];
+      const total = QUESTION_BANK[levelId].length;
+      let attempted = 0, correct = 0, wrong = 0;
+      Object.values(state.answers).forEach(a => {
+        attempted++;
+        if (a.isCorrect) correct++;
+        else wrong++;
+      });
+      const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
+      return { total, attempted, correct, wrong, skipped: total - attempted, accuracy };
+    }
+
+    function renderHome() {
+      let totalAtt = 0, totalCor = 0;
+      const grid = document.getElementById("levelsGrid");
+      grid.innerHTML = "";
+
+      LEVELS_META.forEach(meta => {
+        const st = getLevelStats(meta.id);
+        totalAtt += st.attempted;
+        totalCor += st.correct;
+        const pct = Math.round((st.attempted / st.total) * 100);
+
+        const card = document.createElement("div");
+        card.className = "card level-card";
+        card.innerHTML = `
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <span class="badge" style="background:${meta.bg};color:${meta.color};">${meta.tag}</span>
+              <span style="font-size:0.82rem;font-weight:700;color:var(--text-muted);">सही: ${st.correct} / ${st.total}</span>
+            </div>
+            <h2 style="margin:0 0 6px;font-size:1.15rem;font-weight:800;">${meta.name}</h2>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">${meta.desc}</p>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;margin-bottom:6px;">
+              <span>प्रगति: ${st.attempted} / ${st.total} प्रश्न</span>
+              <span style="color:${meta.color};">${pct}%</span>
+            </div>
+            <div class="progress-track" style="margin-bottom:14px;">
+              <div class="progress-fill" style="width:${pct}%;background:${meta.color};"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" style="flex:1;background:${meta.color};" onclick="startLevel(${meta.id})">
+                ${st.attempted > 0 ? "▶ टेस्ट जारी रखें" : "🚀 टेस्ट शुरू करें"}
+              </button>
+              ${st.attempted > 0 ? `<button class="btn btn-outline" onclick="openResultForLevel(${meta.id})" title="परिणाम देखें">📊</button>` : ""}
+              ${st.attempted > 0 ? `<button class="btn btn-outline" onclick="askResetLevel(${meta.id})" title="रीसेट करें">🔄</button>` : ""}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById("overallAttempted").textContent = `${totalAtt} / 400`;
+      document.getElementById("overallCorrect").textContent = totalCor;
+      document.getElementById("overallAccuracy").textContent = totalAtt ? `${Math.round((totalCor / totalAtt) * 100)}%` : "0%";
+    }
+
+    /* =========================================================================
+       टेस्ट इंजन (प्रश्न प्रदर्शन, चयन, सबमिट एवं व्याख्या)
+       ========================================================================= */
+    function startLevel(levelId) {
+      currentLevel = levelId;
+      const state = appData[currentLevel];
+      currentIndex = Math.min(state.lastIndex || 0, QUESTION_BANK[currentLevel].length - 1);
+      selectedTempOption = null;
+
+      const meta = LEVELS_META.find(m => m.id === levelId);
+      const badge = document.getElementById("activeLevelBadge");
+      badge.textContent = meta.name;
+      badge.style.background = meta.bg;
+      badge.style.color = meta.color;
+
+      showView("testView");
+      renderQuestion();
+      renderPalette();
+      updateLiveHeader();
+      startTimer();
+    }
+
+    function resumeCurrentLevel() {
+      startLevel(currentLevel);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      document.getElementById("liveTimer").textContent = formatTime(appData[currentLevel].elapsedSec);
+      timerInterval = setInterval(() => {
+        appData[currentLevel].elapsedSec++;
+        document.getElementById("liveTimer").textContent = formatTime(appData[currentLevel].elapsedSec);
+        if (appData[currentLevel].elapsedSec % 5 === 0) saveStorage();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      saveStorage();
+    }
+
+    function updateLiveHeader() {
+      const st = getLevelStats(currentLevel);
+      document.getElementById("qCounterText").textContent = `प्रश्न ${currentIndex + 1} / ${st.total}`;
+      document.getElementById("liveCorrect").textContent = st.correct;
+      document.getElementById("liveWrong").textContent = st.wrong;
+      const pct = Math.round((st.attempted / st.total) * 100);
+      document.getElementById("testProgressFill").style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      const qList = QUESTION_BANK[currentLevel];
+      const [qText, options, correctIdx, explanation] = qList[currentIndex];
+      const state = appData[currentLevel];
+      state.lastIndex = currentIndex;
+      const savedAns = state.answers[currentIndex];
+      selectedTempOption = null;
+
+      document.getElementById("qNumberBadge").textContent = `प्रश्न #${currentIndex + 1}`;
+      document.getElementById("questionText").textContent = qText;
+
+      // बुकमार्क बटन
+      const isBookmarked = !!state.bookmarks[currentIndex];
+      const bmBtn = document.getElementById("bookmarkBtn");
+      bmBtn.textContent = isBookmarked ? "★ चिह्नित" : "☆ चिह्नित करें";
+      bmBtn.style.borderColor = isBookmarked ? "var(--warn)" : "";
+      bmBtn.style.color = isBookmarked ? "var(--warn)" : "";
+
+      // चार विकल्प रेंडर करें
+      const optBox = document.getElementById("optionsContainer");
+      optBox.innerHTML = "";
+
+      options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-item";
+
+        if (savedAns) {
+          btn.classList.add("locked");
+          if (idx === correctIdx) btn.classList.add("correct");
+          else if (idx === savedAns.chosen && !savedAns.isCorrect) btn.classList.add("wrong");
+        } else {
+          btn.onclick = () => selectOption(idx);
+        }
+
+        btn.innerHTML = `
+          <span class="opt-letter">${OPT_LABELS[idx]}</span>
+          <span style="flex:1;">${optText}</span>
+          ${savedAns && idx === correctIdx ? '<span style="font-weight:800;color:var(--correct);">✔</span>' : ''}
+          ${savedAns && idx === savedAns.chosen && !savedAns.isCorrect ? '<span style="font-weight:800;color:var(--wrong);">✘</span>' : ''}
+        `;
+        optBox.appendChild(btn);
+      });
+
+      // सबमिट बटन एवं व्याख्या बॉक्स
+      const submitBtn = document.getElementById("submitBtn");
+      const solBox = document.getElementById("solutionContainer");
+
+      if (savedAns) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "✔ सबमिट हो चुका";
+        solBox.classList.remove("hidden", "is-correct", "is-wrong");
+        solBox.classList.add(savedAns.isCorrect ? "is-correct" : "is-wrong");
+
+        document.getElementById("resultVerdict").innerHTML = savedAns.isCorrect
+          ? '<span style="color:var(--correct);">🎉 बिल्कुल सही उत्तर!</span>'
+          : '<span style="color:var(--wrong);">❌ आपका उत्तर गलत है।</span>';
+
+        document.getElementById("correctAnswerLine").innerHTML =
+          `सही विकल्प: <span style="color:var(--correct);">(${OPT_LABELS[correctIdx]}) ${options[correctIdx]}</span>`;
+
+        document.getElementById("explanationText").innerHTML =
+          `<strong>हल / व्याख्या:</strong> ${explanation}`;
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "✔ उत्तर सबमिट करें";
+        solBox.classList.add("hidden");
+      }
+
+      // पिछला व अगला बटन
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.textContent = currentIndex === qList.length - 1 ? "परिणाम देखें 📊" : "अगला प्रश्न ➡";
+
+      updateLiveHeader();
+      highlightPaletteCurrent();
+      saveStorage();
+    }
+
+    function selectOption(idx) {
+      if (appData[currentLevel].answers[currentIndex]) return;
+      selectedTempOption = idx;
+      const items = document.querySelectorAll("#optionsContainer .option-item");
+      items.forEach((el, i) => el.classList.toggle("selected", i === idx));
+      document.getElementById("submitBtn").disabled = false;
+    }
+
+    function submitCurrentAnswer() {
+      if (selectedTempOption === null) return;
+      const state = appData[currentLevel];
+      if (state.answers[currentIndex]) return;
+
+      const correctIdx = QUESTION_BANK[currentLevel][currentIndex][2];
+      const isCorrect = selectedTempOption === correctIdx;
+
+      state.answers[currentIndex] = {
+        chosen: selectedTempOption,
+        isCorrect
+      };
+
+      saveStorage();
+      renderQuestion();
+      renderPalette();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      const total = QUESTION_BANK[currentLevel].length;
+      if (currentIndex < total - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResultScreen();
+      }
+    }
+
+    function toggleBookmark() {
+      const state = appData[currentLevel];
+      if (state.bookmarks[currentIndex]) delete state.bookmarks[currentIndex];
+      else state.bookmarks[currentIndex] = true;
+      saveStorage();
+      renderQuestion();
+      renderPalette();
+    }
+
+    function jumpNextUnanswered() {
+      const total = QUESTION_BANK[currentLevel].length;
+      const answers = appData[currentLevel].answers;
+      for (let offset = 1; offset <= total; offset++) {
+        const idx = (currentIndex + offset) % total;
+        if (!answers[idx]) {
+          currentIndex = idx;
+          renderQuestion();
+          return;
+        }
+      }
+      openInfoModal("सभी प्रश्न हल!", "इस लेवल के सभी 100 प्रश्न हल किए जा चुके हैं। आप अब परिणाम देख सकते हैं।");
+    }
+
+    /* =========================================================================
+       प्रश्न पैलेट (1 से 100)
+       ========================================================================= */
+    function renderPalette() {
+      const grid = document.getElementById("paletteGrid");
+      const total = QUESTION_BANK[currentLevel].length;
+      const state = appData[currentLevel];
+      grid.innerHTML = "";
+
+      for (let i = 0; i < total; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pal-btn";
+        btn.textContent = i + 1;
+        btn.dataset.idx = i;
+
+        const ans = state.answers[i];
+        if (ans) btn.classList.add(ans.isCorrect ? "ans-correct" : "ans-wrong");
+        if (state.bookmarks[i]) btn.classList.add("bookmarked");
+        if (i === currentIndex) btn.classList.add("current");
+
+        btn.onclick = () => {
+          currentIndex = i;
+          renderQuestion();
+        };
+        grid.appendChild(btn);
+      }
+    }
+
+    function highlightPaletteCurrent() {
+      document.querySelectorAll("#paletteGrid .pal-btn").forEach(btn => {
+        btn.classList.toggle("current", Number(btn.dataset.idx) === currentIndex);
+      });
+    }
+
+    /* =========================================================================
+       परिणाम एवं समीक्षा स्क्रीन
+       ========================================================================= */
+    function finishTestPrompt() {
+      const st = getLevelStats(currentLevel);
+      if (st.skipped > 0) {
+        openConfirmModal(
+          "परिणाम देखना चाहते हैं?",
+          `आपने अभी तक ${st.attempted} / ${st.total} प्रश्न हल किए हैं (${st.skipped} अनुत्तरित)। क्या आप वर्तमान परिणाम और सभी व्याख्याएँ देखना चाहते हैं?`,
+          () => showResultScreen()
+        );
+      } else {
+        showResultScreen();
+      }
+    }
+
+    function openResultForLevel(levelId) {
+      currentLevel = levelId;
+      showResultScreen();
+    }
+
+    function showResultScreen() {
+      stopTimer();
+      const st = getLevelStats(currentLevel);
+      const meta = LEVELS_META.find(m => m.id === currentLevel);
+      const pct = Math.round((st.correct / st.total) * 100);
+
+      document.getElementById("resultTitle").textContent = `${meta.name} — परिणाम`;
+      let msg = "अभ्यास जारी रखें! हर प्रश्न की व्याख्या ध्यान से पढ़ें।";
+      let emoji = "📘";
+      if (pct >= 85) { msg = "उत्कृष्ट प्रदर्शन! इस लेवल पर आपकी पकड़ शानदार है।"; emoji = "🏆"; }
+      else if (pct >= 65) { msg = "बहुत बढ़िया! थोड़े और अभ्यास से आप 100% अंक पा सकते हैं।"; emoji = "🌟"; }
+      else if (pct >= 40) { msg = "अच्छा प्रयास! गलत हुए प्रश्नों के हल अवश्य दोहराएँ।"; emoji = "💪"; }
+
+      document.getElementById("resultEmoji").textContent = emoji;
+      document.getElementById("resultSub").textContent = msg;
+      document.getElementById("resCorrect").textContent = st.correct;
+      document.getElementById("resWrong").textContent = st.wrong;
+      document.getElementById("resSkipped").textContent = st.skipped;
+      document.getElementById("resPercent").textContent = `${pct}% (${formatTime(appData[currentLevel].elapsedSec)})`;
+
+      showView("resultView");
+      renderReview("all");
+    }
+
+    function renderReview(filter) {
+      document.querySelectorAll(".review-filter-btn").forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.style.background = active ? "var(--primary)" : "";
+        btn.style.color = active ? "#fff" : "";
+        btn.style.borderColor = active ? "var(--primary)" : "";
+      });
+
+      const list = document.getElementById("reviewList");
+      const qList = QUESTION_BANK[currentLevel];
+      const answers = appData[currentLevel].answers;
+      list.innerHTML = "";
+
+      let shownCount = 0;
+
+      qList.forEach((item, idx) => {
+        const [qText, options, correctIdx, explanation] = item;
+        const ans = answers[idx];
+        const status = !ans ? "skipped" : (ans.isCorrect ? "correct" : "wrong");
+
+        if (filter !== "all" && filter !== status) return;
+        shownCount++;
+
+        const badgeColor = status === "correct" ? "var(--correct)" : (status === "wrong" ? "var(--wrong)" : "var(--warn)");
+        const badgeText = status === "correct" ? "✔ सही" : (status === "wrong" ? "✘ गलत" : "⬜ अनुत्तरित");
+
+        const div = document.createElement("div");
+        div.className = "review-item";
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+            <strong>प्रश्न ${idx + 1}</strong>
+            <span style="font-size:0.82rem;font-weight:800;color:${badgeColor};">${badgeText}</span>
+          </div>
+          <div style="font-weight:700;margin-bottom:8px;">${qText}</div>
+          <div style="font-size:0.9rem;margin-bottom:4px;">
+            ${ans ? `आपका उत्तर: <strong style="color:${ans.isCorrect ? 'var(--correct)' : 'var(--wrong)'};">(${OPT_LABELS[ans.chosen]}) ${options[ans.chosen]}</strong>` : 'आपका उत्तर: <em style="color:var(--text-muted);">नहीं दिया गया</em>'}
+          </div>
+          <div style="font-size:0.9rem;margin-bottom:8px;">
+            सही उत्तर: <strong style="color:var(--correct);">(${OPT_LABELS[correctIdx]}) ${options[correctIdx]}</strong>
+          </div>
+          <div style="font-size:0.88rem;color:var(--text-muted);padding-top:8px;border-top:1px dashed var(--border);">
+            <strong style="color:var(--text);">व्याख्या:</strong> ${explanation}
+          </div>
+        `;
+        list.appendChild(div);
+      });
+
+      if (shownCount === 0) {
+        list.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:20px;">इस श्रेणी में कोई प्रश्न नहीं है।</p>`;
+      }
+    }
+
+    /* =========================================================================
+       रीसेट एवं कस्टम मॉडल प्रबंधन (alert/confirm रहित)
+       ========================================================================= */
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      const confirmBtn = document.getElementById("modalConfirmBtn");
+      confirmBtn.classList.remove("hidden");
+      modalCallback = onConfirm;
+      document.getElementById("customModal").classList.remove("hidden");
+    }
+
+    function openInfoModal(title, message) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      document.getElementById("modalConfirmBtn").classList.add("hidden");
+      modalCallback = null;
+      document.getElementById("customModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("customModal").classList.add("hidden");
+      modalCallback = null;
+    }
+
+    document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+      const cb = modalCallback;
+      closeModal();
+      if (typeof cb === "function") cb();
+    });
+
+    function askResetLevel(levelId) {
+      openConfirmModal(
+        `लेवल ${levelId} रीसेट करें?`,
+        "इस लेवल के सभी सहेजे गए उत्तर और समय शून्य हो जाएँगे। क्या आप जारी रखना चाहते हैं?",
+        () => {
+          appData[levelId] = createEmptyLevelState();
+          saveStorage();
+          renderHome();
+        }
+      );
+    }
+
+    function askRestartCurrentLevel() {
+      openConfirmModal(
+        `लेवल ${currentLevel} पुनः शुरू करें?`,
+        "इस लेवल की पिछली प्रगति मिटाकर प्रश्न 1 से नया टेस्ट शुरू किया जाएगा।",
+        () => {
+          appData[currentLevel] = createEmptyLevelState();
+          saveStorage();
+          startLevel(currentLevel);
+        }
+      );
+    }
+
+    function askResetAll() {
+      openConfirmModal(
+        "सभी 4 लेवल रीसेट करें?",
+        "चारों लेवल (400 प्रश्न) की सभी सहेजी गई प्रगति मिट जाएगी। क्या आप निश्चित हैं?",
+        () => {
+          [1, 2, 3, 4].forEach(id => appData[id] = createEmptyLevelState());
+          saveStorage();
+          renderHome();
+        }
+      );
+    }
+
+    /* =========================================================================
+       कीबोर्ड शॉर्टकट्स (डेस्कटॉप उपयोगकर्ताओं के लिए)
+       ========================================================================= */
+    document.addEventListener("keydown", (e) => {
+      const testVisible = !document.getElementById("testView").classList.contains("hidden");
+      const modalVisible = !document.getElementById("customModal").classList.contains("hidden");
+      if (!testVisible || modalVisible) return;
+
+      const key = e.key.toLowerCase();
+      if (["1", "2", "3", "4"].includes(key)) selectOption(Number(key) - 1);
+      else if (["a", "b", "c", "d"].includes(key)) selectOption(["a", "b", "c", "d"].indexOf(key));
+      else if (e.key === "Enter") {
+        if (!appData[currentLevel].answers[currentIndex] && selectedTempOption !== null) {
+          submitCurrentAnswer();
+        } else if (appData[currentLevel].answers[currentIndex]) {
+          nextQuestion();
+        }
+      } else if (e.key === "ArrowRight") nextQuestion();
+      else if (e.key === "ArrowLeft") prevQuestion();
+    });
+
+    /* =========================================================================
+       प्रारंभीकरण
+       ========================================================================= */
+    window.onload = function () {
+      applyTheme();
+      renderHome();
+    };
+  </script>
+</body>
+</html>
